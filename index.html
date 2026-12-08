@@ -1553,8 +1553,13 @@
       color: var(--ink-primary);
     }
 
+    .footer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .copy-btn {
-      width: 100%;
+      flex: 1;
       padding: 8px 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -1570,6 +1575,33 @@
     .copy-btn:hover {
       background: var(--bg-indigo-tint);
       border-color: var(--indigo);
+    }
+
+    .reset-btn {
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover {
+      background: var(--bg-vermilion-tint);
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+
+    .storage-note {
+      margin-top: 7px;
+      text-align: center;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
     }
 
     /* Checklist & Footer */
@@ -2582,7 +2614,11 @@
             <strong id="wf-delta">−¥3,550</strong>
           </div>
         </div>
-        <button type="button" class="copy-btn" id="copy-summary-btn">Copy Calculation Summary</button>
+        <div class="footer-actions">
+          <button type="button" class="copy-btn" id="copy-summary-btn">Copy Summary</button>
+          <button type="button" class="reset-btn" id="reset-saved-btn" title="Clear saved browser data and reset defaults">Reset</button>
+        </div>
+        <div class="storage-note" id="storage-note">Auto-saved locally in this browser only</div>
       </div>
     </aside>
   </div>
@@ -3681,6 +3717,8 @@
           $('mortgage-insight-title').textContent = 'No Housing Loan Deduction Entered';
           $('mortgage-insight-text').textContent = 'Without a Housing Loan Credit, One-Stop Exception and Final Tax Return produce the same upper limit. Try clicking the "Homeowner ¥7.0M" preset at the top (or entering a mortgage credit in the Detailed tab) to see how the two methods diverge.';
         }
+
+        saveToStorage();
       }
 
       // Event Wiring
@@ -3893,12 +3931,12 @@
         const btn = $('copy-summary-btn');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
-            btn.textContent = 'Copied to Clipboard ✓';
-            setTimeout(() => { btn.textContent = 'Copy Calculation Summary'; }, 1800);
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => { btn.textContent = 'Copy Summary'; }, 1800);
           });
         } else {
-          btn.textContent = 'Summary Ready';
-          setTimeout(() => { btn.textContent = 'Copy Calculation Summary'; }, 1800);
+          btn.textContent = 'Ready ✓';
+          setTimeout(() => { btn.textContent = 'Copy Summary'; }, 1800);
         }
       });
 
@@ -3918,10 +3956,83 @@
         sections.forEach((s) => io.observe(s));
       }
 
-      // Theme toggle (Auto follows system prefers-color-scheme, or force Light/Dark)
+      // Local Storage Persistence (100% client-side, never transmitted)
+      const STORAGE_KEY = 'furusato_nozei_2026_v1';
       const THEME_ORDER = ['auto', 'light', 'dark'];
       const THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
       let currentTheme = 'auto';
+      let storageReady = false;
+
+      function saveToStorage() {
+        if (!storageReady) return;
+        try {
+          const payload = {
+            salary: state.salary,
+            capitalGain: state.capitalGain,
+            dividend: state.dividend,
+            dividendMode: state.dividendMode,
+            socialAuto: state.socialAuto,
+            socialInsurance: state.socialInsurance,
+            spouseType: state.spouseType,
+            depGeneral: state.depGeneral,
+            depSpecific: state.depSpecific,
+            depElderlySep: state.depElderlySep,
+            depElderlyCohab: state.depElderlyCohab,
+            ideco: state.ideco,
+            lifeInsurance: state.lifeInsurance,
+            eqInsurance: state.eqInsurance,
+            medicalPaid: state.medicalPaid,
+            mortgageCredit: state.mortgageCredit,
+            hasRsu: state.hasRsu,
+            userPreferredFiling: state.userPreferredFiling,
+            filingMethod: state.filingMethod,
+            activePreset: state.activePreset,
+            theme: currentTheme
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Ignore storage errors (e.g., restricted private mode)
+        }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || typeof saved !== 'object') return;
+
+          const numFields = [
+            'salary', 'capitalGain', 'dividend', 'socialInsurance',
+            'ideco', 'lifeInsurance', 'eqInsurance', 'medicalPaid', 'mortgageCredit'
+          ];
+          numFields.forEach((k) => {
+            if (typeof saved[k] === 'number' && Number.isFinite(saved[k]) && saved[k] >= 0) {
+              state[k] = Math.floor(saved[k]);
+            }
+          });
+          ['depGeneral', 'depSpecific', 'depElderlySep', 'depElderlyCohab'].forEach((k) => {
+            if (typeof saved[k] === 'number' && Number.isFinite(saved[k])) {
+              state[k] = Math.min(10, Math.max(0, Math.floor(saved[k])));
+            }
+          });
+          if (typeof saved.socialAuto === 'boolean') state.socialAuto = saved.socialAuto;
+          if (typeof saved.hasRsu === 'boolean') state.hasRsu = saved.hasRsu;
+          if (['none', 'general', 'elderly'].includes(saved.spouseType)) state.spouseType = saved.spouseType;
+          if (['separate', 'comprehensive'].includes(saved.dividendMode)) state.dividendMode = saved.dividendMode;
+          if (['onestop', 'taxreturn'].includes(saved.userPreferredFiling)) state.userPreferredFiling = saved.userPreferredFiling;
+          if (['onestop', 'taxreturn'].includes(saved.filingMethod)) state.filingMethod = saved.filingMethod;
+          if (saved.activePreset === null || Object.prototype.hasOwnProperty.call(PRESETS, saved.activePreset)) {
+            state.activePreset = saved.activePreset;
+          }
+          if (THEME_ORDER.includes(saved.theme)) {
+            currentTheme = saved.theme;
+          }
+        } catch (_) {
+          // Ignore corrupt or blocked storage
+        }
+      }
+
       function applyTheme(mode) {
         currentTheme = mode;
         if (mode === 'auto') {
@@ -3930,13 +4041,40 @@
           document.documentElement.setAttribute('data-theme', mode);
         }
         $('theme-toggle-btn').textContent = THEME_LABELS[mode];
+        saveToStorage();
       }
+
       $('theme-toggle-btn').addEventListener('click', () => {
         const next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
         applyTheme(next);
       });
 
+      $('reset-saved-btn').addEventListener('click', () => {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        Object.assign(state, PRESETS.single5m, {
+          capitalGain: 0,
+          dividend: 0,
+          dividendMode: 'separate',
+          hasRsu: false,
+          userPreferredFiling: PRESETS.single5m.filingMethod,
+          activePreset: 'single5m',
+          userTouchedDonationSlider: false
+        });
+        storageReady = false;
+        applyTheme('auto');
+        renderAll();
+        storageReady = true;
+        const resetBtn = $('reset-saved-btn');
+        resetBtn.textContent = 'Reset ✓';
+        setTimeout(() => { resetBtn.textContent = 'Reset'; }, 1500);
+      });
+
+      loadFromStorage();
+      applyTheme(currentTheme);
       renderAll();
+      storageReady = true;
     })();
   </script>
 </body>
