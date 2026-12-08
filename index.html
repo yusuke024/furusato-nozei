@@ -261,7 +261,7 @@
     .chapter-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -272,10 +272,10 @@
 
     .chapter-nav a {
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 500;
       color: var(--ink-secondary);
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: var(--radius-sm);
       white-space: nowrap;
       transition: background-color 0.15s, color 0.15s;
@@ -2397,8 +2397,8 @@
             </div>
             <div style="margin-top:6px;">
               <select id="input-dividend-mode" aria-label="Dividend taxation method">
-                <option value="separate">Separate Taxation (申告分離 · 15.315% IT + 5% RT)</option>
-                <option value="comprehensive">Comprehensive Taxation (総合課税 · 5–45% IT + 10% RT)</option>
+                <option value="separate">Separate (申告分離 · 15.3% IT + 5% RT)</option>
+                <option value="comprehensive">Comprehensive (総合 · 5–45% IT + 10% RT)</option>
               </select>
             </div>
             <span class="field-hint" style="display:block;margin-top:4px;line-height:1.38;">Declared dividends only (foreign/RSU dividends or declared brokerage). High earners &amp; US stocks typically use Separate Taxation.</span>
@@ -3692,26 +3692,7 @@
         clearActivePreset();
         state.salary = Math.max(0, Number(e.target.value) || 0);
         state.userTouchedDonationSlider = false;
-  
-      // Theme preview toggle (Auto follows system prefers-color-scheme, or force Light/Dark)
-      const THEME_ORDER = ['auto', 'light', 'dark'];
-      const THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
-      let currentTheme = 'auto';
-      function applyTheme(mode) {
-        currentTheme = mode;
-        if (mode === 'auto') {
-          document.documentElement.removeAttribute('data-theme');
-        } else {
-          document.documentElement.setAttribute('data-theme', mode);
-        }
-        $('theme-toggle-btn').textContent = THEME_LABELS[mode];
-      }
-      $('theme-toggle-btn').addEventListener('click', () => {
-        const next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
-        applyTheme(next);
-      });
-
-      renderAll();
+        renderAll();
       });
 
       $('input-salary-range').addEventListener('input', (e) => {
@@ -3936,6 +3917,24 @@
         }, { rootMargin: '-20% 0px -65% 0px' });
         sections.forEach((s) => io.observe(s));
       }
+
+      // Theme toggle (Auto follows system prefers-color-scheme, or force Light/Dark)
+      const THEME_ORDER = ['auto', 'light', 'dark'];
+      const THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+      let currentTheme = 'auto';
+      function applyTheme(mode) {
+        currentTheme = mode;
+        if (mode === 'auto') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+        $('theme-toggle-btn').textContent = THEME_LABELS[mode];
+      }
+      $('theme-toggle-btn').addEventListener('click', () => {
+        const next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
+        applyTheme(next);
+      });
 
       renderAll();
     })();
