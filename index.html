@@ -2504,7 +2504,28 @@
                   <button type="button" data-dep="depElderlyCohab" data-delta="1" aria-label="Increase elderly cohabiting dependents">+</button>
                 </div>
               </div>
+              <div class="dep-box">
+                <label>Non-Res. 30–69 <span class="jp">(国外一般)</span></label>
+                <small>Abroad · ≥¥380k/yr remit</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depNonResGeneral" data-delta="-1" aria-label="Decrease non-resident general dependents">−</button>
+                  <span id="val-depNonResGeneral">0</span>
+                  <button type="button" data-dep="depNonResGeneral" data-delta="1" aria-label="Increase non-resident general dependents">+</button>
+                </div>
+              </div>
+              <div class="dep-box">
+                <label>Non-Res. 70+ <span class="jp">(国外老人)</span></label>
+                <small>Abroad 70+ · remit proof</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depNonResElderly" data-delta="-1" aria-label="Decrease non-resident elderly dependents">−</button>
+                  <span id="val-depNonResElderly">0</span>
+                  <button type="button" data-dep="depNonResElderly" data-delta="1" aria-label="Increase non-resident elderly dependents">+</button>
+                </div>
+              </div>
             </div>
+            <span class="field-hint" style="display:block; margin-top:7px; line-height:1.45;">
+              Non-resident dependents <span class="jp">(国外居住親族)</span> count as living apart (2026 income limit ≤ ¥620k). Ages 30–69 require ≥ ¥380k/yr remittance proof per person (¥380k IT / ¥330k RT ded.); 70+ abroad gets ¥480k IT / ¥380k RT; 19–22 students abroad use Specific above.
+            </span>
           </div>
 
           <div class="field">
@@ -2841,10 +2862,19 @@
         const depSpecific = Math.max(0, Math.floor(Number(input.depSpecific) || 0));
         const depElderlySep = Math.max(0, Math.floor(Number(input.depElderlySep) || 0));
         const depElderlyCohab = Math.max(0, Math.floor(Number(input.depElderlyCohab) || 0));
+        const depNonResGeneral = Math.max(0, Math.floor(Number(input.depNonResGeneral) || 0));
+        const depNonResElderly = Math.max(0, Math.floor(Number(input.depNonResElderly) || 0));
 
         const depIt = depGeneral * 380000 + depSpecific * 630000 + depElderlySep * 480000 + depElderlyCohab * 580000;
         const depRt = depGeneral * 330000 + depSpecific * 450000 + depElderlySep * 380000 + depElderlyCohab * 450000;
         const depDiff = depGeneral * 50000 + depSpecific * 180000 + depElderlySep * 100000 + depElderlyCohab * 130000;
+
+        // Non-resident dependents (国外居住親族) are always treated as living apart:
+        // Ages 30-69 (w/ >=¥380k/yr remittance) or 16-18/23-29: ¥380k IT / ¥330k RT (¥50k diff)
+        // Age 70+ abroad (w/ remittance proof): ¥480k IT / ¥380k RT (¥100k diff)
+        const nonResDepIt = depNonResGeneral * 380000 + depNonResElderly * 480000;
+        const nonResDepRt = depNonResGeneral * 330000 + depNonResElderly * 380000;
+        const nonResDepDiff = depNonResGeneral * 50000 + depNonResElderly * 100000;
 
         const ideco = Math.max(0, Math.floor(Number(input.ideco) || 0));
         const lifeIt = Math.min(120000, Math.max(0, Math.floor(Number(input.lifeInsurance) || 0)));
@@ -2864,6 +2894,7 @@
           { name: 'Social Insurance', jp: '社会保険料控除', it: social, rt: social, diff: 0 },
           { name: 'Spouse Deduction', jp: '配偶者控除等', it: spouse.it, rt: spouse.rt, diff: spouse.diff },
           { name: 'Dependents Deduction', jp: '扶養控除', it: depIt, rt: depRt, diff: depDiff },
+          { name: 'Non-Resident Dependents', jp: '国外居住扶養親族', it: nonResDepIt, rt: nonResDepRt, diff: nonResDepDiff },
           { name: 'iDeCo / Mutual Aid', jp: '小規模企業共済等', it: ideco, rt: ideco, diff: 0 },
           { name: 'Life Insurance', jp: '生命保険料控除', it: lifeIt, rt: lifeRt, diff: 0 },
           { name: 'Earthquake Insurance', jp: '地震保険料控除', it: eqIt, rt: eqRt, diff: 0 },
@@ -3195,6 +3226,8 @@
           depSpecific: 0,
           depElderlySep: 0,
           depElderlyCohab: 0,
+          depNonResGeneral: 0,
+          depNonResElderly: 0,
           ideco: 0,
           lifeInsurance: 0,
           eqInsurance: 0,
@@ -3211,6 +3244,8 @@
           depSpecific: 1,
           depElderlySep: 0,
           depElderlyCohab: 0,
+          depNonResGeneral: 0,
+          depNonResElderly: 0,
           ideco: 144000,
           lifeInsurance: 40000,
           eqInsurance: 0,
@@ -3227,6 +3262,8 @@
           depSpecific: 0,
           depElderlySep: 0,
           depElderlyCohab: 0,
+          depNonResGeneral: 0,
+          depNonResElderly: 0,
           ideco: 276000,
           lifeInsurance: 80000,
           eqInsurance: 0,
@@ -3243,6 +3280,8 @@
           depSpecific: 0,
           depElderlySep: 0,
           depElderlyCohab: 0,
+          depNonResGeneral: 0,
+          depNonResElderly: 0,
           ideco: 144000,
           lifeInsurance: 40000,
           eqInsurance: 20000,
@@ -3304,6 +3343,8 @@
         $('val-depSpecific').textContent = state.depSpecific;
         $('val-depElderlySep').textContent = state.depElderlySep;
         $('val-depElderlyCohab').textContent = state.depElderlyCohab;
+        $('val-depNonResGeneral').textContent = state.depNonResGeneral;
+        $('val-depNonResElderly').textContent = state.depNonResElderly;
 
         $('input-ideco').value = state.ideco;
         $('input-life').value = state.lifeInsurance;
@@ -3915,12 +3956,16 @@
       // Copy summary
       $('copy-summary-btn').addEventListener('click', () => {
         const { y2026: r26, y2025: r25 } = Engine.calculateAll(state);
+        const nonResParts = [];
+        if (state.depNonResGeneral > 0) nonResParts.push(`${state.depNonResGeneral} aged 30–69 (≥¥380k remit)`);
+        if (state.depNonResElderly > 0) nonResParts.push(`${state.depNonResElderly} aged 70+`);
         const text = [
           '2026 (Reiwa 8) Furusato Nozei Upper Limit Estimate',
           `Gross Salary: ${fmtYen(r26.salaryStep.salary)}`,
           `Salary Income: ${fmtYen(r26.salaryIncome)}`,
           ...(r26.capitalGain > 0 ? [`Declared Stock Capital Gains: ${fmtYen(r26.capitalGain)}`] : []),
           ...(r26.dividend > 0 ? [`Declared Stock Dividends (${r26.dividendMode}): ${fmtYen(r26.dividend)}`] : []),
+          ...(nonResParts.length > 0 ? [`Non-Resident Dependents: ${nonResParts.join(', ')}`] : []),
           `Resident Tax Levy: ${fmtYen(r26.residentTaxLevy)} (20% Cap: ${fmtYen(r26.specialCap)})`,
           `Marginal Income Tax Rate: ${Math.round(r26.marginalRate * 100)}%${r26.isSeparateOnlyRate ? ' (Separate)' : ''} (Special Ratio: ${fmtPct(r26.specialRatio, 3)})`,
           `Filing Method: ${state.filingMethod === 'onestop' ? 'One-Stop Exception' : 'Final Tax Return'}`,
@@ -3978,6 +4023,8 @@
             depSpecific: state.depSpecific,
             depElderlySep: state.depElderlySep,
             depElderlyCohab: state.depElderlyCohab,
+            depNonResGeneral: state.depNonResGeneral,
+            depNonResElderly: state.depNonResElderly,
             ideco: state.ideco,
             lifeInsurance: state.lifeInsurance,
             eqInsurance: state.eqInsurance,
@@ -4011,7 +4058,7 @@
               state[k] = Math.floor(saved[k]);
             }
           });
-          ['depGeneral', 'depSpecific', 'depElderlySep', 'depElderlyCohab'].forEach((k) => {
+          ['depGeneral', 'depSpecific', 'depElderlySep', 'depElderlyCohab', 'depNonResGeneral', 'depNonResElderly'].forEach((k) => {
             if (typeof saved[k] === 'number' && Number.isFinite(saved[k])) {
               state[k] = Math.min(10, Math.max(0, Math.floor(saved[k])));
             }

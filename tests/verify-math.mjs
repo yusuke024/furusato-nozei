@@ -253,4 +253,52 @@ assert.ok(Engine && typeof Engine.calculateAll === 'function', 'FurusatoEngine f
   console.log(`✓ Case 9 passed: Dividends verified (¥15M + ¥2M sep div = ¥${sepDiv.effectiveLimit.toLocaleString('en-US')}, comp div = ¥${compDiv.effectiveLimit.toLocaleString('en-US')})`);
 }
 
+// =========================================================================
+// Case 10: Non-Resident Dependents (国外居住親族, 30–69 w/ ¥380k remit & 70+ abroad)
+// =========================================================================
+{
+  const base10m = Engine.calculateYear({
+    salary: 10000000,
+    socialInsurance: Engine.estimateSocialInsurance(10000000)
+  }, 2026);
+  const withNonRes = Engine.calculateYear({
+    salary: 10000000,
+    socialInsurance: Engine.estimateSocialInsurance(10000000),
+    depNonResGeneral: 1,
+    depNonResElderly: 1
+  }, 2026);
+  const nonResRow = withNonRes.deductionItems.find((x) => x.name === 'Non-Resident Dependents');
+  assert.ok(nonResRow, 'Non-Resident Dependents row should exist in deductionItems');
+  assert.equal(nonResRow.it, 380000 + 480000, 'IT deduction should be ¥380k (30–69) + ¥480k (70+ abroad)');
+  assert.equal(nonResRow.rt, 330000 + 380000, 'RT deduction should be ¥330k (30–69) + ¥380k (70+ abroad)');
+  assert.equal(nonResRow.diff, 50000 + 100000, 'Personal diff should be ¥50k + ¥100k = ¥150k');
+  assert.equal(withNonRes.taxReturnReq.required, false, 'Non-resident dependents can be claimed via Year-End Adjustment without forcing Tax Return');
+  assert.equal(
+    withNonRes.totalItDeductions - base10m.totalItDeductions,
+    860000,
+    'Total IT deductions should increase by ¥860,000'
+  );
+  assert.equal(
+    withNonRes.totalRtDeductions - base10m.totalRtDeductions,
+    710000,
+    'Total RT deductions should increase by ¥710,000'
+  );
+  assert.equal(
+    withNonRes.personalDiffSum - base10m.personalDiffSum,
+    150000,
+    'Personal deduction diff sum should increase by ¥150,000'
+  );
+  // Matches domestic living-apart equivalents exactly
+  const domesticEquiv = Engine.calculateYear({
+    salary: 10000000,
+    socialInsurance: Engine.estimateSocialInsurance(10000000),
+    depGeneral: 1,
+    depElderlySep: 1
+  }, 2026);
+  assert.equal(withNonRes.residentTaxLevy, domesticEquiv.residentTaxLevy, 'Non-resident RT levy should match living-apart domestic equivalent');
+  assert.equal(withNonRes.effectiveLimit, domesticEquiv.effectiveLimit, 'Non-resident Furusato Nozei limit should match living-apart domestic equivalent');
+  assert.ok(withNonRes.effectiveLimit < base10m.effectiveLimit, 'Adding non-resident dependents lowers RT levy and Furusato Nozei limit');
+  console.log(`✓ Case 10 passed: Non-Resident Dependents verified (¥10M base = ¥${base10m.effectiveLimit.toLocaleString('en-US')} → w/ 1×30–69 + 1×70+ abroad = ¥${withNonRes.effectiveLimit.toLocaleString('en-US')})`);
+}
+
 console.log('\nAll automated tax-math and static-integrity checks passed!');
