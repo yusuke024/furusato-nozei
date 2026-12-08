@@ -142,8 +142,8 @@ assert.ok(Engine && typeof Engine.calculateAll === 'function', 'FurusatoEngine f
   const atLimit = r.simulateDonation(r.effectiveLimit, 'onestop');
   const over20k = r.simulateDonation(r.effectiveLimit + 20000, 'onestop');
 
-  assert.ok(Math.abs(atHalf.outOfPocket - 2000) <= 5, `Expected ~¥2,000 OOP at half limit, got ${atHalf.outOfPocket}`);
-  assert.ok(Math.abs(atLimit.outOfPocket - 2000) <= 5, `Expected ~¥2,000 OOP at limit, got ${atLimit.outOfPocket}`);
+  assert.equal(atHalf.outOfPocket, 2000, `Expected exact ¥2,000 OOP at half limit, got ${atHalf.outOfPocket}`);
+  assert.equal(atLimit.outOfPocket, 2000, `Expected exact ¥2,000 OOP at limit, got ${atLimit.outOfPocket}`);
   assert.ok(over20k.outOfPocket > 19000, `Expected steep OOP increase (+¥18k+) when over-donating ¥20k, got ${over20k.outOfPocket}`);
   console.log(`✓ Case 5 passed: Over-donation cliff verified (at limit OOP=¥${atLimit.outOfPocket}, +¥20k over OOP=¥${over20k.outOfPocket})`);
 }

@@ -2560,26 +2560,48 @@
 
           const deductible30 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.30)) - 2000);
           const deductible40 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.40)) - 2000);
-          const rawResidentBasic = Math.floor(deductible30 * 0.10);
-          const uncappedSpecial = Math.floor(deductible30 * specialRatio);
-          const rawResidentSpecial = Math.min(uncappedSpecial, specialCap);
-          const isOverSpecialCap = uncappedSpecial > specialCap;
+          const exactBasic = deductible30 * 0.10;
+          const exactSpecial = deductible30 * specialRatio;
+          const isOverSpecialCap = exactSpecial > specialCap + 1e-9;
+          const rawResidentBasic = Math.floor(exactBasic);
+          const rawResidentSpecial = Math.min(Math.floor(exactSpecial), specialCap);
 
           if (filingMethod === 'onestop') {
-            // One-Stop Exception: 100% through Resident Tax; Income-Tax-equivalent scales with Special Deduction
-            const rawOneStop = specialRatio > 0
-              ? Math.floor(rawResidentSpecial * (effectiveIncomeTaxRate / specialRatio))
+            // One-Stop Exception: 100% through Resident Tax; Income-Tax-equivalent scales with Special Deduction.
+            // Within the 20% cap, use largest-remainder rounding so the three buckets summing to 100% keep out-of-pocket at exactly ¥2,000.
+            let bBasic = rawResidentBasic;
+            let bSpecial = rawResidentSpecial;
+            let bOneStop = specialRatio > 0
+              ? (isOverSpecialCap
+                ? Math.round(bSpecial * (effectiveIncomeTaxRate / specialRatio))
+                : Math.floor(deductible30 * effectiveIncomeTaxRate))
               : 0;
-            const totalRequestedRt = rawResidentBasic + rawResidentSpecial + rawOneStop;
+
+            if (!isOverSpecialCap && deductible30 > 0) {
+              let deficit = deductible30 - (bBasic + bSpecial + bOneStop);
+              const parts = [
+                { key: 'special', rem: exactSpecial - Math.floor(exactSpecial) },
+                { key: 'onestop', rem: (deductible30 * effectiveIncomeTaxRate) - Math.floor(deductible30 * effectiveIncomeTaxRate) },
+                { key: 'basic', rem: exactBasic - Math.floor(exactBasic) }
+              ].sort((a, b) => b.rem - a.rem);
+              for (const p of parts) {
+                if (deficit <= 0) break;
+                if (p.key === 'special' && bSpecial < specialCap) { bSpecial++; deficit--; }
+                else if (p.key === 'onestop') { bOneStop++; deficit--; }
+                else if (p.key === 'basic') { bBasic++; deficit--; }
+              }
+            }
+
+            const totalRequestedRt = bBasic + bSpecial + bOneStop;
             const totalTaxSaved = Math.min(rtPayable0, totalRequestedRt);
             const scale = totalRequestedRt > 0 ? totalTaxSaved / totalRequestedRt : 0;
             const outOfPocket = D - totalTaxSaved;
             return {
               donation: D,
-              incomeTaxSaved: Math.round(rawOneStop * scale),
-              residentBasic: Math.round(rawResidentBasic * scale),
-              residentSpecial: Math.round(rawResidentSpecial * scale),
-              oneStopCredit: Math.round(rawOneStop * scale),
+              incomeTaxSaved: Math.round(bOneStop * scale),
+              residentBasic: Math.round(bBasic * scale),
+              residentSpecial: Math.round(bSpecial * scale),
+              oneStopCredit: Math.round(bOneStop * scale),
               totalTaxSaved,
               outOfPocket,
               isOverCap: isOverSpecialCap || totalRequestedRt > rtPayable0,
