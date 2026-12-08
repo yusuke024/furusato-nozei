@@ -16,46 +16,56 @@
     :root {
       color-scheme: light dark;
 
-      --bg-paper: #FAF8F4;
+      /* Google Material 3 Light Surfaces */
+      --bg-paper: #F8F9FA;
       --bg-surface: #FFFFFF;
-      --bg-tinted: #F3EFE8;
-      --bg-topbar: rgba(250, 248, 244, 0.94);
+      --bg-tinted: #F1F3F4;
+      --bg-topbar: rgba(255, 255, 255, 0.92);
       --bg-input: #FFFFFF;
-      --bg-highlight-grad: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
-      --bg-indigo-tint: #EEF2F7;
-      --bg-sage-tint: #EDF5F0;
-      --bg-vermilion-tint: #FDF1EE;
-      --bg-amber-tint: #FDF6E7;
+      --bg-highlight-grad: linear-gradient(180deg, #FFFFFF 0%, #F4F8FE 100%);
 
-      --ink-primary: #1A2230;
-      --ink-secondary: #4A5568;
-      --ink-muted: #6B7280;
+      /* Google 4-Color Brand & Accessible Tints */
+      --g-blue: #4285F4;
+      --g-red: #EA4335;
+      --g-yellow: #FBBC04;
+      --g-green: #34A853;
+      --g-ribbon: linear-gradient(90deg, #4285F4 0% 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75% 100%);
 
-      --indigo: #1B365D;
-      --indigo-light: #2B5187;
-      --indigo-soft: #DCE5F2;
-      --indigo-fill: #1B365D;
-      --vermilion: #C84B31;
-      --vermilion-dark: #A53821;
-      --sage: #2D6A4F;
-      --sage-light: #40916C;
-      --amber: #B4690E;
-      --border: #E5DFD5;
-      --border-strong: #D2C8B9;
-      --border-sage: #C3DFCE;
-      --border-vermilion: #F0CEC6;
-      --border-amber: #EED5A3;
+      --bg-indigo-tint: #E8F0FE;
+      --bg-sage-tint: #E6F4EA;
+      --bg-vermilion-tint: #FCE8E6;
+      --bg-amber-tint: #FEF7E0;
 
-      --svg-self: #C84B31;
-      --svg-b1: #1B365D;
-      --svg-b2: #3E6B9E;
-      --svg-b3: #2D6A4F;
+      --ink-primary: #202124;
+      --ink-secondary: #5F6368;
+      --ink-muted: #70757A;
 
-      --shadow-sm: 0 1px 2px rgba(26, 34, 48, 0.04);
-      --shadow-md: 0 6px 20px rgba(27, 54, 93, 0.06), 0 1px 3px rgba(26, 34, 48, 0.04);
-      --shadow-lg: 0 14px 36px rgba(27, 54, 93, 0.10), 0 2px 6px rgba(26, 34, 48, 0.05);
+      --indigo: #1A73E8;
+      --indigo-light: #1967D2;
+      --indigo-soft: #D2E3FC;
+      --indigo-fill: #1A73E8;
+      --vermilion: #D93025;
+      --vermilion-dark: #C5221F;
+      --sage: #188038;
+      --sage-light: #1E8E3E;
+      --amber: #B06000;
+      --border: #DADCE0;
+      --border-strong: #BDC1C6;
+      --border-sage: #CEEAD6;
+      --border-vermilion: #FAD2CF;
+      --border-amber: #FDE293;
 
-      --radius-sm: 6px;
+      /* SVG 4-Bucket Bar Fills = Pure Google 4 Colors */
+      --svg-self: #EA4335;
+      --svg-b1: #4285F4;
+      --svg-b2: #FBBC04;
+      --svg-b3: #34A853;
+
+      --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.08);
+      --shadow-md: 0 4px 14px rgba(60, 64, 67, 0.10), 0 1px 3px rgba(60, 64, 67, 0.06);
+      --shadow-lg: 0 12px 32px rgba(60, 64, 67, 0.14), 0 2px 6px rgba(60, 64, 67, 0.08);
+
+      --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
 
@@ -63,50 +73,96 @@
       --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif;
       --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --topbar-h: 60px;
+      --topbar-h: 62px;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-paper: #11151B;
-        --bg-surface: #181E27;
-        --bg-tinted: #202733;
-        --bg-topbar: rgba(17, 21, 27, 0.92);
-        --bg-input: #131820;
-        --bg-highlight-grad: linear-gradient(180deg, #1B2330 0%, #161D28 100%);
-        --bg-indigo-tint: #1C2A3E;
-        --bg-sage-tint: #152921;
-        --bg-vermilion-tint: #331D1A;
-        --bg-amber-tint: #2E2312;
+      :root:not([data-theme="light"]) {
+        --bg-paper: #131314;
+        --bg-surface: #1E1F20;
+        --bg-tinted: #282A2C;
+        --bg-topbar: rgba(19, 19, 20, 0.92);
+        --bg-input: #131314;
+        --bg-highlight-grad: linear-gradient(180deg, #1E242E 0%, #191E26 100%);
+        --bg-indigo-tint: #1F2E46;
+        --bg-sage-tint: #173021;
+        --bg-vermilion-tint: #3C1E1C;
+        --bg-amber-tint: #362C14;
 
-        --ink-primary: #F2EFE9;
-        --ink-secondary: #BCC4D0;
-        --ink-muted: #8C96A6;
+        --ink-primary: #E8EAED;
+        --ink-secondary: #BDC1C6;
+        --ink-muted: #9AA0A6;
 
         --indigo: #8AB4F8;
-        --indigo-light: #A8C7FA;
-        --indigo-soft: #2C4160;
-        --indigo-fill: #1F3A61;
-        --vermilion: #E87A64;
-        --vermilion-dark: #F28B76;
-        --sage: #57B889;
-        --sage-light: #6FC99E;
-        --amber: #F0B45A;
-        --border: #2A3342;
-        --border-strong: #3B4659;
-        --border-sage: #274D3C;
-        --border-vermilion: #592F2A;
-        --border-amber: #57411F;
+        --indigo-light: #AECBFA;
+        --indigo-soft: #2D466E;
+        --indigo-fill: #1A56B8;
+        --vermilion: #F28B82;
+        --vermilion-dark: #F6AEA9;
+        --sage: #81C995;
+        --sage-light: #A8DAB5;
+        --amber: #FDD663;
+        --border: #3C4043;
+        --border-strong: #5F6368;
+        --border-sage: #27573A;
+        --border-vermilion: #6B2E29;
+        --border-amber: #665018;
 
-        --svg-self: #D9624B;
-        --svg-b1: #2F588F;
-        --svg-b2: #4D82BD;
-        --svg-b3: #348562;
+        --svg-self: #EA4335;
+        --svg-b1: #4285F4;
+        --svg-b2: #FBBC04;
+        --svg-b3: #34A853;
 
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.2);
-        --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.24);
+        --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
       }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-paper: #131314;
+      --bg-surface: #1E1F20;
+      --bg-tinted: #282A2C;
+      --bg-topbar: rgba(19, 19, 20, 0.92);
+      --bg-input: #131314;
+      --bg-highlight-grad: linear-gradient(180deg, #1E242E 0%, #191E26 100%);
+      --bg-indigo-tint: #1F2E46;
+      --bg-sage-tint: #173021;
+      --bg-vermilion-tint: #3C1E1C;
+      --bg-amber-tint: #362C14;
+
+      --ink-primary: #E8EAED;
+      --ink-secondary: #BDC1C6;
+      --ink-muted: #9AA0A6;
+
+      --indigo: #8AB4F8;
+      --indigo-light: #AECBFA;
+      --indigo-soft: #2D466E;
+      --indigo-fill: #1A56B8;
+      --vermilion: #F28B82;
+      --vermilion-dark: #F6AEA9;
+      --sage: #81C995;
+      --sage-light: #A8DAB5;
+      --amber: #FDD663;
+      --border: #3C4043;
+      --border-strong: #5F6368;
+      --border-sage: #27573A;
+      --border-vermilion: #6B2E29;
+      --border-amber: #665018;
+
+      --svg-self: #EA4335;
+      --svg-b1: #4285F4;
+      --svg-b2: #FBBC04;
+      --svg-b3: #34A853;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.24);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
     }
 
     *, *::before, *::after {
@@ -267,6 +323,90 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--g-ribbon);
+    }
+
+    .g-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+
+    .g-dots i {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .g-dots i:nth-child(1) { background: var(--g-blue); }
+    .g-dots i:nth-child(2) { background: var(--g-red); }
+    .g-dots i:nth-child(3) { background: var(--g-yellow); }
+    .g-dots i:nth-child(4) { background: var(--g-green); }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--bg-indigo-tint);
+    }
+
+    .preset-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .preset-dot.blue { background: var(--g-blue); }
+    .preset-dot.green { background: var(--g-green); }
+    .preset-dot.yellow { background: var(--g-yellow); }
+    .preset-dot.red { background: var(--g-red); }
+
+    .inspector::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: var(--g-ribbon);
+      flex-shrink: 0;
+    }
+
+    /* Tasteful 4-color step cadence */
+    #step-1 .chapter-num { color: var(--indigo); }
+    #step-2 .chapter-num { color: var(--vermilion); }
+    #step-3 .chapter-num { color: var(--amber); }
+    #step-4 .chapter-num { color: var(--sage); }
+    #step-5 .chapter-num { color: var(--indigo); }
+    #step-6 .chapter-num { color: var(--sage); }
 
     /* Main Shell Layout */
     .page-shell {
@@ -1551,7 +1691,7 @@
         text-overflow: ellipsis;
       }
 
-      .brand-year {
+      .brand-year, .g-dots {
         display: none;
       }
 
@@ -1570,6 +1710,11 @@
 
       .topbar-limit-pill span {
         display: none;
+      }
+
+      .theme-btn {
+        padding: 4px 8px;
+        font-size: 0.72rem;
       }
 
       .mobile-inspector-btn {
@@ -1634,6 +1779,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
+        <span class="g-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="brand-title">Furusato Nozei Limit</span>
         <span class="brand-year">2026 / 令和8年</span>
       </a>
@@ -1648,6 +1794,7 @@
       </nav>
 
       <div class="topbar-metric">
+        <button type="button" class="theme-btn" id="theme-toggle-btn" title="Switch color theme (Auto / Light / Dark)">◐ Auto</button>
         <div class="topbar-limit-pill" aria-live="polite">
           <span>2026 Limit</span>
           <strong id="topbar-limit">¥57,480</strong>
@@ -1678,19 +1825,19 @@
           <div class="preset-label">Try a Sample Profile (or customize your numbers in the calculator)</div>
           <div class="preset-grid" role="group" aria-label="Sample taxpayer profiles">
             <button type="button" class="preset-btn active" id="preset-single5m" data-preset="single5m">
-              <span class="preset-name">Single ¥5.0M</span>
+              <span class="preset-name"><i class="preset-dot blue"></i>Single ¥5.0M</span>
               <span class="preset-meta">2026 reform benchmark · 5% bracket</span>
             </button>
             <button type="button" class="preset-btn" id="preset-family8m" data-preset="family8m">
-              <span class="preset-name">Married + Student</span>
+              <span class="preset-name"><i class="preset-dot green"></i>Married + Student</span>
               <span class="preset-meta">¥8.0M · Spouse &amp; 19–22 dependent</span>
             </button>
             <button type="button" class="preset-btn" id="preset-high15m" data-preset="high15m">
-              <span class="preset-name">High Earner ¥15M</span>
+              <span class="preset-name"><i class="preset-dot yellow"></i>High Earner ¥15M</span>
               <span class="preset-meta">Max salary deduction · 33% bracket</span>
             </button>
             <button type="button" class="preset-btn" id="preset-mortgage7m" data-preset="mortgage7m">
-              <span class="preset-name">Homeowner ¥7.0M</span>
+              <span class="preset-name"><i class="preset-dot red"></i>Homeowner ¥7.0M</span>
               <span class="preset-meta">¥320k mortgage credit · iDeCo</span>
             </button>
           </div>
@@ -3188,7 +3335,7 @@
             valColor: 'var(--indigo)',
             textColor: '#FFFFFF'
           },
-          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, barColor: 'var(--svg-b2)', valColor: 'var(--indigo-light)', textColor: '#FFFFFF' },
+          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, barColor: 'var(--svg-b2)', valColor: 'var(--amber)', textColor: '#202124' },
           { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2) + ' · Local Tax', val: sim.residentSpecial, barColor: 'var(--svg-b3)', valColor: 'var(--sage)', textColor: '#FFFFFF' }
         ];
 
@@ -3545,7 +3692,26 @@
         clearActivePreset();
         state.salary = Math.max(0, Number(e.target.value) || 0);
         state.userTouchedDonationSlider = false;
-        renderAll();
+  
+      // Theme preview toggle (Auto follows system prefers-color-scheme, or force Light/Dark)
+      const THEME_ORDER = ['auto', 'light', 'dark'];
+      const THEME_LABELS = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+      let currentTheme = 'auto';
+      function applyTheme(mode) {
+        currentTheme = mode;
+        if (mode === 'auto') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', mode);
+        }
+        $('theme-toggle-btn').textContent = THEME_LABELS[mode];
+      }
+      $('theme-toggle-btn').addEventListener('click', () => {
+        const next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
+        applyTheme(next);
+      });
+
+      renderAll();
       });
 
       $('input-salary-range').addEventListener('input', (e) => {
