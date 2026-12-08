@@ -215,4 +215,42 @@ assert.ok(Engine && typeof Engine.calculateAll === 'function', 'FurusatoEngine f
   console.log(`✓ Case 8 passed: Stock capital gains verified (cap-only ¥5M = ¥62,520; ¥15M+¥5M = ¥${combined.effectiveLimit.toLocaleString('en-US')}; >¥25M phaseout verified)`);
 }
 
+// 12. Reference Case 9: Declared Stock Dividends (Separate 5% RT vs Comprehensive 10% RT)
+{
+  const base15m = Engine.calculateYear({ salary: 15000000, socialInsurance: Engine.estimateSocialInsurance(15000000) }, 2026);
+  const sepDiv = Engine.calculateYear({
+    salary: 15000000,
+    dividend: 2000000,
+    dividendMode: 'separate',
+    socialInsurance: Engine.estimateSocialInsurance(15000000),
+    filingMethod: 'onestop'
+  }, 2026);
+  assert.equal(sepDiv.taxReturnReq.required, true);
+  assert.equal(sepDiv.activeFiling, 'taxreturn');
+  assert.equal(sepDiv.residentTaxLevy - base15m.residentTaxLevy, 100000, 'Separate dividend ¥2M should add ¥100k (5%) to Resident Tax levy');
+
+  const compDiv = Engine.calculateYear({
+    salary: 15000000,
+    dividend: 2000000,
+    dividendMode: 'comprehensive',
+    socialInsurance: Engine.estimateSocialInsurance(15000000),
+    filingMethod: 'onestop'
+  }, 2026);
+  assert.equal(compDiv.taxReturnReq.required, true);
+  assert.equal(compDiv.residentTaxLevy - base15m.residentTaxLevy, 200000, 'Comprehensive dividend ¥2M should add ¥200k (10%) to Resident Tax levy');
+  assert.ok(compDiv.effectiveLimit > sepDiv.effectiveLimit, 'Comprehensive 10% RT yields higher Furusato Nozei limit than Separate 5% RT');
+
+  const allThree = Engine.calculateYear({
+    salary: 15000000,
+    capitalGain: 3000000,
+    dividend: 2000000,
+    dividendMode: 'separate',
+    socialInsurance: Engine.estimateSocialInsurance(15000000)
+  }, 2026);
+  assert.equal(allThree.sepIncome, 5000000);
+  assert.equal(allThree.rtCapGainLevy, 250000);
+  assert.equal(allThree.totalIncome, 18050000);
+  console.log(`✓ Case 9 passed: Dividends verified (¥15M + ¥2M sep div = ¥${sepDiv.effectiveLimit.toLocaleString('en-US')}, comp div = ¥${compDiv.effectiveLimit.toLocaleString('en-US')})`);
+}
+
 console.log('\nAll automated tax-math and static-integrity checks passed!');
