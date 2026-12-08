@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furusato Nozei Upper Limit — Interactive 2026 Calculation Tutorial</title>
+  <meta name="description" content="A step-by-step interactive tutorial and 2026 (Reiwa 8) tax calculator explaining how to calculate Japan's Furusato Nozei deduction upper limit, complete with live formulas, Gensen Choshuhyo guide, over-donation simulator, and 2025 vs 2026 tax reform comparison.">
+  <meta property="og:title" content="Furusato Nozei Upper Limit — Interactive 2026 Calculation Tutorial">
+  <meta property="og:description" content="Learn every step of Japan's Furusato Nozei upper-limit formula interactively with your own numbers, updated for the 2026 (Reiwa 8) tax reform.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-tinted: #F3EFE8;
+      --bg-indigo-tint: #EEF2F7;
+      --bg-sage-tint: #EDF5F0;
+      --bg-vermilion-tint: #FDF1EE;
+      --bg-amber-tint: #FDF6E7;
+
+      --ink-primary: #1A2230;
+      --ink-secondary: #4A5568;
+      --ink-muted: #6B7280;
+
+      --indigo: #1B365D;
+      --indigo-light: #2B5187;
+      --indigo-soft: #DCE5F2;
+      --vermilion: #C84B31;
+      --vermilion-dark: #A53821;
+      --sage: #2D6A4F;
+      --sage-light: #40916C;
+      --amber: #B4690E;
+      --border: #E5DFD5;
+      --border-strong: #D2C8B9;
+
+      --shadow-sm: 0 1px 2px rgba(26, 34, 48, 0.04);
+      --shadow-md: 0 6px 20px rgba(27, 54, 93, 0.06), 0 1px 3px rgba(26, 34, 48, 0.04);
+      --shadow-lg: 0 14px 36px rgba(27, 54, 93, 0.10), 0 2px 6px rgba(26, 34, 48, 0.05);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      --font-serif: 'Newsreader', Georgia, 'Hiragino Mincho ProN', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --topbar-h: 60px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-h) + 24px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jp {
+      font-size: 0.88em;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    a {
+      color: var(--indigo-light);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--vermilion);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Navigation & Live Summary Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--topbar-h);
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--indigo);
+      background: var(--bg-indigo-tint);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chapter-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .chapter-nav a:hover, .chapter-nav a.active {
+      background: var(--bg-tinted);
+      color: var(--indigo);
+    }
+
+    .topbar-metric {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .topbar-limit-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .topbar-limit-pill strong {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .mobile-inspector-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Shell Layout */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 368px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .tutorial-column {
+      min-width: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vermilion);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    /* Persona Presets */
+    .preset-section {
+      margin-bottom: 28px;
+    }
+
+    .preset-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s, background-color 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .preset-btn.active {
+      background: var(--bg-indigo-tint);
+      border-color: var(--indigo);
+      box-shadow: inset 0 0 0 1px var(--indigo);
+    }
+
+    .preset-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .preset-meta {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    /* Hero Concept Diagram Card */
+    .diagram-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .diagram-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .diagram-subtitle {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Chapter Sections */
+    .chapter {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-header {
+      margin-bottom: 18px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin: 26px 0 10px;
+      color: var(--ink-primary);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+    }
+
+    p strong {
+      color: var(--ink-primary);
+    }
+
+    /* Live Inline Variable Chips */
+    .chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--bg-indigo-tint);
+      color: var(--indigo);
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+
+    .chip.sage {
+      background: var(--bg-sage-tint);
+      color: var(--sage);
+    }
+
+    .chip.vermilion {
+      background: var(--bg-vermilion-tint);
+      color: var(--vermilion-dark);
+    }
+
+    .chip.amber {
+      background: var(--bg-amber-tint);
+      color: var(--amber);
+    }
+
+    /* Live Equation Box */
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin: 20px 0 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .formula-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .formula-math {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .term {
+      display: inline-flex;
+      flex-direction: column;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-width: 96px;
+    }
+
+    .term.result {
+      background: var(--bg-indigo-tint);
+      border-color: var(--indigo-soft);
+    }
+
+    .term.result-sage {
+      background: var(--bg-sage-tint);
+      border-color: #C3DFCE;
+    }
+
+    .term.result-vermilion {
+      background: var(--bg-vermilion-tint);
+      border-color: #F0CEC6;
+    }
+
+    .term-label {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .term-value {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink-primary);
+    }
+
+    .term.result .term-value {
+      color: var(--indigo);
+    }
+
+    .term.result-sage .term-value {
+      color: var(--sage);
+    }
+
+    .term.result-vermilion .term-value {
+      color: var(--vermilion-dark);
+    }
+
+    .op {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+
+    .formula-note {
+      margin: 12px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-tinted);
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.num, th.num {
+      text-align: right;
+    }
+
+    tr.active-row {
+      background: var(--bg-indigo-tint);
+      font-weight: 600;
+    }
+
+    tr.active-row td {
+      color: var(--indigo);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      background: var(--bg-tinted);
+      font-size: 0.92rem;
+    }
+
+    .callout.info {
+      background: var(--bg-indigo-tint);
+      border-color: var(--indigo-soft);
+    }
+
+    .callout.warn {
+      background: var(--bg-vermilion-tint);
+      border-color: #F0CEC6;
+    }
+
+    .callout.good {
+      background: var(--bg-sage-tint);
+      border-color: #C3DFCE;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout.warn .callout-title { color: var(--vermilion-dark); }
+    .callout.good .callout-title { color: var(--sage); }
+    .callout.info .callout-title { color: var(--indigo); }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Interactive Gensen Choshuhyo Replica */
+    .gensen-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gensen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink-primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gensen-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .gensen-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .gensen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .gensen-cell {
+      border-right: 1px solid var(--ink-primary);
+      padding: 10px 12px;
+      background: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .gensen-cell:last-child {
+      border-right: none;
+    }
+
+    .gensen-cell:hover {
+      background: var(--bg-indigo-tint);
+    }
+
+    .gensen-cell.selected {
+      background: var(--bg-indigo-tint);
+      box-shadow: inset 0 0 0 2px var(--indigo);
+    }
+
+    .gensen-cell-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--indigo);
+      color: #FFF;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .gensen-cell-jp {
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .gensen-cell-en {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .gensen-cell-val {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--indigo);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .gensen-detail {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .gensen-detail strong {
+      color: var(--ink-primary);
+    }
+
+    /* Progressive Bracket Visual */
+    .bracket-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin: 16px 0 8px;
+    }
+
+    .bracket-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-tinted);
+      border-right: 1px solid #FFFFFF;
+      transition: background-color 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    .bracket-seg:last-child {
+      border-right: none;
+    }
+
+    .bracket-seg.passed {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .bracket-seg.current {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    /* Concept-Check Quiz */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin: 24px 0;
+    }
+
+    .quiz-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--indigo);
+      background: var(--bg-indigo-tint);
+    }
+
+    .quiz-opt.correct {
+      background: var(--bg-sage-tint);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--bg-vermilion-tint);
+      border-color: var(--vermilion);
+      color: var(--vermilion-dark);
+    }
+
+    .quiz-feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tinted);
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    /* Over-Donation Simulator */
+    .sim-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sim-controls {
+      margin: 16px 0 20px;
+      padding: 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .sim-slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-donation-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .sim-status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sim-status-badge.safe {
+      background: var(--bg-sage-tint);
+      color: var(--sage);
+    }
+
+    .sim-status-badge.over {
+      background: var(--bg-vermilion-tint);
+      color: var(--vermilion-dark);
+    }
+
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .sim-metric {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .sim-metric-label {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .sim-metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .sim-metric.oop-over {
+      background: var(--bg-vermilion-tint);
+      border-color: #F0CEC6;
+    }
+
+    .sim-metric.oop-over .sim-metric-val {
+      color: var(--vermilion-dark);
+    }
+
+    .sim-metric.oop-safe {
+      background: var(--bg-sage-tint);
+      border-color: #C3DFCE;
+    }
+
+    .sim-metric.oop-safe .sim-metric-val {
+      color: var(--sage);
+    }
+
+    /* Comparison Cards (2025 vs 2026, One-Stop vs Tax Return) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .compare-card.highlight {
+      border-color: var(--indigo);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
+    }
+
+    .compare-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .compare-year {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .compare-big {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 4px 0 12px;
+    }
+
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .compare-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-top: 1px solid var(--bg-tinted);
+    }
+
+    /* Right Sticky Calculator Inspector */
+    .inspector {
+      position: sticky;
+      top: calc(var(--topbar-h) + 20px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: calc(100vh - var(--topbar-h) - 36px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inspector-hero {
+      background: var(--indigo);
+      color: #FFFFFF;
+      padding: 18px 20px;
+    }
+
+    .inspector-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .inspector-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      opacity: 0.84;
+      font-weight: 600;
+    }
+
+    .inspector-close-mobile {
+      display: none;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .inspector-limit {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .inspector-sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      opacity: 0.9;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-tinted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inspector-tab {
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .inspector-tab.active {
+      color: var(--indigo);
+      background: var(--bg-surface);
+      border-bottom-color: var(--indigo);
+    }
+
+    .inspector-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+    }
+
+    select {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .yen-input {
+      position: relative;
+      flex: 1;
+    }
+
+    .yen-input span {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .yen-input input {
+      padding-left: 24px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo);
+      cursor: pointer;
+      margin: 6px 0 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .dep-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dep-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .dep-box label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .dep-box small {
+      display: block;
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stepper button {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .stepper button:hover {
+      background: var(--bg-indigo-tint);
+      border-color: var(--indigo);
+    }
+
+    .stepper span {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-tinted);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inspector-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-paper);
+      padding: 12px 20px;
+    }
+
+    .waterfall-mini {
+      display: grid;
+      gap: 4px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .waterfall-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-secondary);
+    }
+
+    .waterfall-row strong {
+      font-family: var(--font-mono);
+      color: var(--ink-primary);
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--indigo);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-indigo-tint);
+      border-color: var(--indigo);
+    }
+
+    /* Checklist & Footer */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px 12px 40px;
+      position: relative;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .checklist li strong {
+      color: var(--ink-primary);
+    }
+
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* SVG helpers */
+    .svg-responsive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 34, 48, 0.45);
+      z-index: 90;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .chapter-nav {
+        display: none;
+      }
+
+      .mobile-inspector-btn {
+        display: inline-flex;
+      }
+
+      .inspector {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        max-height: 85vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        transform: translateY(105%);
+        transition: transform 0.25s ease;
+      }
+
+      .inspector.open {
+        transform: translateY(0);
+      }
+
+      .inspector-close-mobile {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .brand {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+      }
+
+      .brand-title {
+        font-size: 0.92rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand-year {
+        display: none;
+      }
+
+      .topbar-metric {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .topbar-limit-pill {
+        padding: 5px 10px;
+      }
+
+      .topbar-limit-pill strong {
+        font-size: 0.84rem;
+      }
+
+      .topbar-limit-pill span {
+        display: none;
+      }
+
+      .mobile-inspector-btn {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+
+      .page-shell {
+        padding: 24px 16px 64px;
+      }
+
+      .preset-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gensen-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gensen-cell {
+        border-bottom: 1px solid var(--ink-primary);
+      }
+
+      .gensen-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .gensen-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .sim-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .topbar, .inspector, .preset-section, .quiz-card, .mobile-inspector-btn, .backdrop {
+        display: none !important;
+      }
+      .page-shell {
+        display: block;
+        padding: 0;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .diagram-card, .formula-box, .sim-card, .gensen-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation & Live Limit Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-title">Furusato Nozei Limit</span>
+        <span class="brand-year">2026 / 令和8年</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Tutorial Chapters">
+        <a href="#step-1">1. Income</a>
+        <a href="#step-2">2. Deductions</a>
+        <a href="#step-3">3. Resident Tax</a>
+        <a href="#step-4">4. Tax Rate</a>
+        <a href="#step-5">5. 20% Cliff</a>
+        <a href="#step-6">6. 2026 &amp; Mortgage</a>
+      </nav>
+
+      <div class="topbar-metric">
+        <div class="topbar-limit-pill" aria-live="polite">
+          <span>2026 Limit</span>
+          <strong id="topbar-limit">¥57,480</strong>
+        </div>
+        <button type="button" class="mobile-inspector-btn" id="open-inspector-btn" aria-controls="calculator-inspector" aria-expanded="false">
+          Edit Inputs
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="inspector-backdrop"></div>
+
+  <div class="page-shell" id="top">
+    <!-- Left / Main Editorial Interactive Tutorial -->
+    <main class="tutorial-column">
+
+      <!-- HERO -->
+      <section class="hero">
+        <p class="hero-kicker">Interactive Tax Walkthrough · Updated for 2026 (Reiwa 8) Reform</p>
+        <h1>How Japan's Furusato Nozei Upper Limit Actually Works</h1>
+        <p class="hero-lead">
+          Furusato Nozei <span class="jp">(ふるさと納税)</span> lets you redirect part of your future taxes to Japanese municipalities in exchange for regional gifts—for a flat <strong>¥2,000</strong> out-of-pocket fee. Every formula on this page updates live with your numbers so you can see <em>exactly</em> where your ceiling comes from, why the 2026 tax reform changes it, and what happens if you over-donate.
+        </p>
+
+        <!-- Persona Presets -->
+        <div class="preset-section">
+          <div class="preset-label">Try a Sample Profile (or customize your numbers in the calculator)</div>
+          <div class="preset-grid" role="group" aria-label="Sample taxpayer profiles">
+            <button type="button" class="preset-btn active" id="preset-single5m" data-preset="single5m">
+              <span class="preset-name">Single ¥5.0M</span>
+              <span class="preset-meta">2026 reform benchmark · 5% bracket</span>
+            </button>
+            <button type="button" class="preset-btn" id="preset-family8m" data-preset="family8m">
+              <span class="preset-name">Married + Student</span>
+              <span class="preset-meta">¥8.0M · Spouse &amp; 19–22 dependent</span>
+            </button>
+            <button type="button" class="preset-btn" id="preset-high15m" data-preset="high15m">
+              <span class="preset-name">High Earner ¥15M</span>
+              <span class="preset-meta">Max salary deduction · 33% bracket</span>
+            </button>
+            <button type="button" class="preset-btn" id="preset-mortgage7m" data-preset="mortgage7m">
+              <span class="preset-name">Homeowner ¥7.0M</span>
+              <span class="preset-meta">¥320k mortgage credit · iDeCo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Concept Diagram: The ¥2,000 Out-of-Pocket Machine -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h2 class="diagram-title" style="font-size:1.18rem;">The ¥2,000 Out-of-Pocket Machine (At Your Limit)</h2>
+            <p class="diagram-subtitle">How a <span class="chip" id="hero-chip-limit">¥57,480</span> donation is paid back by your taxes</p>
+          </div>
+          <svg id="hero-machine-svg" class="svg-responsive" viewBox="0 0 680 182" role="img" aria-label="Diagram breaking down a Furusato Nozei donation into 2,000 yen out of pocket and three tax deduction buckets"></svg>
+          <p class="formula-note" id="hero-machine-note">
+            Every yen above ¥2,000 comes back via <strong>three tax buckets</strong>—until Bucket ③ hits its hard statutory ceiling of <strong>20% of your Resident Tax Income Levy</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 1 -->
+      <section class="chapter" id="step-1">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 1 of 6</span>
+          <h2>Convert Gross Salary to Salary Income <span class="jp">(給与収入 → 給与所得)</span></h2>
+        </div>
+
+        <p>
+          Japanese taxes are never calculated directly on your gross annual salary <span class="jp">(給与収入)</span>. First, the National Tax Agency automatically subtracts a standardized work-expense allowance called the <strong>Salary Income Deduction</strong> <span class="jp">(給与所得控除)</span>.
+        </p>
+        <p>
+          Under the <strong>2026 (Reiwa 8) tax reform</strong>, the minimum guaranteed Salary Income Deduction rose from ¥650,000 to <strong>¥740,000</strong> for earners up to ¥2,200,000, while the top cap remains <strong>¥1,950,000</strong> above ¥8,500,000. For your gross salary of <span class="chip" id="s1-salary-inline">¥5,000,000</span>, your deduction is <span class="chip" id="s1-ded-inline">¥1,440,000</span>, leaving a Salary Income of <span class="chip sage" id="s1-income-inline">¥3,560,000</span>.
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-caption">
+            <span>Step 1 Live Formula</span>
+            <span class="jp">給与所得 = 給与収入 − 給与所得控除</span>
+          </div>
+          <div class="formula-math">
+            <div class="term">
+              <span class="term-label">Gross Salary (給与収入)</span>
+              <span class="term-value" id="s1-f-salary">¥5,000,000</span>
+            </div>
+            <span class="op">−</span>
+            <div class="term">
+              <span class="term-label">Salary Deduction (給与所得控除)</span>
+              <span class="term-value" id="s1-f-ded">¥1,440,000</span>
+            </div>
+            <span class="op">=</span>
+            <div class="term result">
+              <span class="term-label">Salary Income (給与所得)</span>
+              <span class="term-value" id="s1-f-income">¥3,560,000</span>
+            </div>
+          </div>
+          <p class="formula-note" id="s1-bracket-note">Active 2026 tier: ¥3,600,001 – ¥6,600,000 → Gross Salary × 20% + ¥440,000.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="2026 Salary Income Deduction brackets">
+            <thead>
+              <tr>
+                <th>Gross Salary Band (2026 / 令和8年分)</th>
+                <th>Salary Income Deduction Formula</th>
+              </tr>
+            </thead>
+            <tbody id="s1-bracket-tbody">
+              <tr data-tier="0"><td>Up to ¥2,200,000</td><td class="mono">¥740,000 (minimum guarantee; raised from ¥650k)</td></tr>
+              <tr data-tier="1"><td>¥2,200,001 – ¥3,600,000</td><td class="mono">Salary × 30% + ¥80,000</td></tr>
+              <tr data-tier="2"><td>¥3,600,001 – ¥6,600,000</td><td class="mono">Salary × 20% + ¥440,000</td></tr>
+              <tr data-tier="3"><td>¥6,600,001 – ¥8,500,000</td><td class="mono">Salary × 10% + ¥1,100,000</td></tr>
+              <tr data-tier="4"><td>Over ¥8,500,000</td><td class="mono">¥1,950,000 (fixed cap)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="chapter" id="step-2">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 2 of 6</span>
+          <h2>Subtract Income Deductions <span class="jp">(所得控除)</span> — Two Parallel Totals</h2>
+        </div>
+
+        <p>
+          Next, subtract your personal and insurance deductions <span class="jp">(所得控除)</span>—such as Social Insurance, Basic Deduction, Spouse/Dependents, iDeCo, Life Insurance, and Medical Expenses—from your Salary Income.
+        </p>
+        <p>
+          Here is the single biggest reason manual estimates go wrong: <strong>Income Tax and Resident Tax use different deduction amounts</strong>. In 2026, your Income Tax Basic Deduction <span class="jp">(所得税の基礎控除)</span> is <span class="chip" id="s2-it-basic-inline">¥1,040,000</span>, while your Resident Tax Basic Deduction <span class="jp">(住民税の基礎控除)</span> remains <span class="chip amber" id="s2-rt-basic-inline">¥430,000</span>. Family and life-insurance deductions are also slightly smaller for Resident Tax.
+        </p>
+
+        <div class="table-wrap">
+          <table aria-label="Comparison of Income Tax and Resident Tax deductions">
+            <thead>
+              <tr>
+                <th>Deduction Item <span class="jp">(所得控除)</span></th>
+                <th class="num">Income Tax (2026)</th>
+                <th class="num">Resident Tax</th>
+                <th class="num">Personal Diff <span class="jp">(人的控除差)</span></th>
+              </tr>
+            </thead>
+            <tbody id="s2-deductions-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-caption">
+            <span>Resulting Taxable Incomes (Floored to ¥1,000)</span>
+            <span class="jp">課税所得金額 (千円未満切捨て)</span>
+          </div>
+          <div class="formula-math">
+            <div class="term result">
+              <span class="term-label">Resident Taxable Income (住民税)</span>
+              <span class="term-value" id="s2-rt-taxable">¥2,380,000</span>
+            </div>
+            <span class="op" style="font-size:0.85rem;">vs.</span>
+            <div class="term result-sage">
+              <span class="term-label">Income Tax Taxable Income (所得税)</span>
+              <span class="term-value" id="s2-it-taxable">¥1,770,000</span>
+            </div>
+          </div>
+          <p class="formula-note">
+            Notice that your <strong>Resident Taxable Income</strong> is usually higher than your <strong>Income Tax Taxable Income</strong>. In Step 3, we use Resident Taxable Income to find your tax levy; in Step 4, we use Income Tax Taxable Income to find your marginal tax rate.
+          </p>
+        </div>
+
+        <!-- Interactive Gensen Choshuhyo Guide -->
+        <h3>Where to Find These Numbers on Your <em>Gensen Choshuhyo</em> <span class="jp">(源泉徴収票)</span></h3>
+        <p>
+          If you have last year's (or this December's) Withholding Tax Slip from your employer, click any of the four highlighted boxes below to see how it maps into the calculator.
+        </p>
+        <div class="gensen-card">
+          <div class="gensen-header">
+            <span class="gensen-title">令和8年分 給与所得の源泉徴収票 <span class="jp">(Withholding Tax Slip)</span></span>
+            <span class="gensen-hint">Click a box to inspect</span>
+          </div>
+          <div class="gensen-grid" role="tablist" aria-label="Gensen Choshuhyo fields">
+            <button type="button" class="gensen-cell selected" data-gensen="1" id="gensen-box-1" role="tab" aria-selected="true">
+              <span class="gensen-cell-badge">1</span>
+              <span class="gensen-cell-en">Gross Salary</span>
+              <span class="gensen-cell-jp">支払金額</span>
+              <span class="gensen-cell-val" id="g-val-1">¥5,000,000</span>
+            </button>
+            <button type="button" class="gensen-cell" data-gensen="2" id="gensen-box-2" role="tab" aria-selected="false">
+              <span class="gensen-cell-badge">2</span>
+              <span class="gensen-cell-en">Salary Income</span>
+              <span class="gensen-cell-jp">給与所得控除後の金額</span>
+              <span class="gensen-cell-val" id="g-val-2">¥3,560,000</span>
+            </button>
+            <button type="button" class="gensen-cell" data-gensen="3" id="gensen-box-3" role="tab" aria-selected="false">
+              <span class="gensen-cell-badge">3</span>
+              <span class="gensen-cell-en">Total Deductions</span>
+              <span class="gensen-cell-jp">所得控除の額の合計額</span>
+              <span class="gensen-cell-val" id="g-val-3">¥1,790,000</span>
+            </button>
+            <button type="button" class="gensen-cell" data-gensen="4" id="gensen-box-4" role="tab" aria-selected="false">
+              <span class="gensen-cell-badge">4</span>
+              <span class="gensen-cell-en">Social Insurance</span>
+              <span class="gensen-cell-jp">社会保険料等の金額</span>
+              <span class="gensen-cell-val" id="g-val-4">¥750,000</span>
+            </button>
+          </div>
+          <div class="gensen-detail" id="gensen-detail" role="tabpanel">
+            <strong>Box ① 支払金額 (Gross Salary):</strong> Your total pre-tax salary and bonuses for Jan–Dec. Enter this directly into the <em>Annual Gross Salary</em> field in the calculator.
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="chapter" id="step-3">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 3 of 6</span>
+          <h2>Calculate Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></h2>
+        </div>
+
+        <p>
+          Unlike national Income Tax, Resident Tax <span class="jp">(住民税)</span> has a flat <strong>10%</strong> rate (6% municipal + 4% prefectural) on your Resident Taxable Income. To prevent double-taxation from the statutory gap in personal deductions between national and local taxes, municipalities subtract a small <strong>Adjustment Deduction</strong> <span class="jp">(調整控除)</span>—typically 5% of your personal deduction difference (at least ¥2,500 when Resident Taxable Income exceeds ¥2,000,000).
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-caption">
+            <span>Step 3 Live Formula</span>
+            <span class="jp">住民税所得割額 = 住民税課税所得 × 10% − 調整控除</span>
+          </div>
+          <div class="formula-math">
+            <div class="term">
+              <span class="term-label">Resident Taxable Income</span>
+              <span class="term-value" id="s3-rt-taxable">¥2,380,000</span>
+            </div>
+            <span class="op">×</span>
+            <div class="term" style="min-width:68px;">
+              <span class="term-label">Flat Rate</span>
+              <span class="term-value">10%</span>
+            </div>
+            <span class="op">−</span>
+            <div class="term">
+              <span class="term-label">Adjustment (調整控除)</span>
+              <span class="term-value" id="s3-adj">¥2,500</span>
+            </div>
+            <span class="op">=</span>
+            <div class="term result">
+              <span class="term-label">Resident Tax Levy (所得割額)</span>
+              <span class="term-value" id="s3-levy">¥235,500</span>
+            </div>
+          </div>
+          <p class="formula-note" id="s3-note">
+            Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>¥47,100</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)
+          </p>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-title">Why the Adjustment Deduction still uses ¥50,000 for Basic Deduction in 2026</div>
+          <p>
+            Even though the 2026 Income Tax Basic Deduction rose to ¥1,040,000 (¥610,000 above Resident Tax's ¥430,000), the statutory <em>Adjustment Deduction (調整控除)</em> was designed for the 2007 tax-source transfer and keeps the Basic Deduction personal difference fixed at <strong>¥50,000</strong>. The extra 2025/2026 Basic Deduction increase is instead applied when determining your <em>marginal Income Tax rate</em> in Step 4.
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="chapter" id="step-4">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 4 of 6</span>
+          <h2>Find Your Marginal Income Tax Rate <span class="jp">(所得税率 × 1.021)</span></h2>
+        </div>
+
+        <p>
+          Japan's national Income Tax <span class="jp">(所得税)</span> is progressive across 7 tiers from <strong>5% to 45%</strong>. Until 2037, every tier is also multiplied by <strong>1.021</strong> for the 2.1% Reconstruction Special Income Tax <span class="jp">(復興特別所得税)</span>.
+        </p>
+        <p>
+          With an Income Tax Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your marginal bracket is <span class="chip" id="s4-rate-inline">5%</span>, giving an effective marginal rate of <span class="chip" id="s4-eff-rate-inline">5.105%</span>. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Resident Tax's Special Deduction bucket.
+        </p>
+
+        <div class="bracket-bar" id="s4-bracket-bar" aria-label="Progressive Income Tax brackets">
+          <div class="bracket-seg" data-rate="0.05" style="flex:1.2">5%</div>
+          <div class="bracket-seg" data-rate="0.10" style="flex:1.1">10%</div>
+          <div class="bracket-seg" data-rate="0.20" style="flex:1.4">20%</div>
+          <div class="bracket-seg" data-rate="0.23" style="flex:1">23%</div>
+          <div class="bracket-seg" data-rate="0.33" style="flex:1.4">33%</div>
+          <div class="bracket-seg" data-rate="0.40" style="flex:1.2">40%</div>
+          <div class="bracket-seg" data-rate="0.45" style="flex:1">45%</div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Income tax rate brackets and Special Deduction ratios">
+            <thead>
+              <tr>
+                <th>Taxable Income <span class="jp">(課税所得)</span></th>
+                <th class="num">Income Tax Rate</th>
+                <th class="num">With 2.1% Surtax</th>
+                <th class="num">Special Ratio <span class="jp">(90% − Rate×1.021)</span></th>
+              </tr>
+            </thead>
+            <tbody id="s4-rates-tbody">
+              <tr data-rate="0.05"><td>¥1,000 – ¥1,949,000</td><td class="num mono">5%</td><td class="num mono">5.105%</td><td class="num mono">84.895%</td></tr>
+              <tr data-rate="0.10"><td>¥1,950,000 – ¥3,299,000</td><td class="num mono">10%</td><td class="num mono">10.210%</td><td class="num mono">79.790%</td></tr>
+              <tr data-rate="0.20"><td>¥3,300,000 – ¥6,949,000</td><td class="num mono">20%</td><td class="num mono">20.420%</td><td class="num mono">69.580%</td></tr>
+              <tr data-rate="0.23"><td>¥6,950,000 – ¥8,999,000</td><td class="num mono">23%</td><td class="num mono">23.483%</td><td class="num mono">66.517%</td></tr>
+              <tr data-rate="0.33"><td>¥9,000,000 – ¥17,999,000</td><td class="num mono">33%</td><td class="num mono">33.693%</td><td class="num mono">56.307%</td></tr>
+              <tr data-rate="0.40"><td>¥18,000,000 – ¥39,999,000</td><td class="num mono">40%</td><td class="num mono">40.840%</td><td class="num mono">49.160%</td></tr>
+              <tr data-rate="0.45"><td>¥40,000,000+</td><td class="num mono">45%</td><td class="num mono">45.945%</td><td class="num mono">44.055%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Concept-Check Quiz 1 -->
+        <div class="quiz-card" id="quiz-1">
+          <div class="quiz-tag">Concept Check</div>
+          <p class="quiz-q">Suppose two people have the exact same Resident Tax Levy (¥235,500), but Person A is in the 5% Income Tax bracket and Person B is in the 10% bracket. Who has the <em>higher</em> Furusato Nozei upper limit?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">Person A (5% bracket) — lower income tax leaves more room to donate</button>
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="true">Person B (10% bracket) — Income Tax absorbs more of the donation, so the 20% Resident Tax cap stretches further</button>
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">They have the exact same limit because their Resident Tax Levy is identical</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-1-feedback"></div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="chapter" id="step-5">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 5 of 6</span>
+          <h2>The 3-Bucket Mechanism &amp; The 20% Special Deduction Cliff</h2>
+        </div>
+
+        <p>
+          When you donate an amount <span class="mono">D</span>, the deductible portion <span class="mono">(D − ¥2,000)</span> is refunded across three buckets whose percentages always add up to exactly <strong>100%</strong>:
+        </p>
+        <p>
+          ① <strong>Income Tax Refund</strong>: <span class="mono">(D − 2,000) × (Rate × 1.021)</span><br>
+          ② <strong>Resident Tax Basic</strong> <span class="jp">(基本分)</span>: <span class="mono">(D − 2,000) × 10%</span><br>
+          ③ <strong>Resident Tax Special</strong> <span class="jp">(特例分)</span>: <span class="mono">(D − 2,000) × (90% − Rate × 1.021)</span>
+        </p>
+        <p>
+          Bucket ③ has a hard statutory ceiling: it can never exceed <strong>20% of your Resident Tax Income Levy</strong> <span class="jp">(住民税所得割額の20%)</span>. Solving <span class="mono">(D − 2,000) × Special Ratio = Levy × 20%</span> for <span class="mono">D</span> gives the exact Furusato Nozei upper limit!
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-caption">
+            <span>The Master Upper-Limit Formula</span>
+            <span class="jp">控除上限額 = (所得割額 × 20%) ÷ 特例控除割合 + 2,000円</span>
+          </div>
+          <div class="formula-math">
+            <div class="term">
+              <span class="term-label">20% Special Cap (所得割×20%)</span>
+              <span class="term-value" id="s5-cap">¥47,100</span>
+            </div>
+            <span class="op">÷</span>
+            <div class="term">
+              <span class="term-label">Special Ratio (特例割合)</span>
+              <span class="term-value" id="s5-ratio">84.895%</span>
+            </div>
+            <span class="op">+</span>
+            <div class="term" style="min-width:80px;">
+              <span class="term-label">Self-Burden</span>
+              <span class="term-value">¥2,000</span>
+            </div>
+            <span class="op">=</span>
+            <div class="term result-sage">
+              <span class="term-label">2026 Formula Limit</span>
+              <span class="term-value" id="s5-limit">¥57,480</span>
+            </div>
+          </div>
+          <p class="formula-note" id="s5-guardrail-note">
+            Statutory 30%/40% total-income guardrails also checked (30% of your Salary Income is ¥1,068,000, so the 20% Special Deduction cap is the binding limit).
+          </p>
+        </div>
+
+        <!-- Interactive Over-Donation Simulator -->
+        <div class="sim-card">
+          <div class="diagram-header">
+            <h3 style="margin:0;">Interactive Experiment: What Happens If You Over-Donate?</h3>
+            <p class="diagram-subtitle">Drag the donation slider past your <strong id="sim-limit-ref">¥57,480</strong> ceiling to watch the cliff</p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="sim-slider-row">
+              <div>
+                <span style="font-size:0.82rem;color:var(--ink-muted);display:block;">Test Donation Amount <span class="jp">(寄附金額)</span></span>
+                <span class="sim-donation-val" id="sim-donation-display">¥57,000</span>
+              </div>
+              <span class="sim-status-badge safe" id="sim-status-badge">Within Limit · ¥2,000 net cost</span>
+            </div>
+            <input type="range" id="sim-donation-slider" min="0" max="110000" step="1000" value="57000" aria-label="Test donation amount">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--ink-muted);font-family:var(--font-mono);">
+              <span>¥0</span>
+              <span id="sim-slider-mid" style="color:var(--sage);font-weight:600;">Limit: ¥57,480</span>
+              <span id="sim-slider-max">¥110,000</span>
+            </div>
+          </div>
+
+          <!-- SVG Out-of-Pocket Curve + Stacked Split -->
+          <svg id="overdonate-svg" class="svg-responsive" viewBox="0 0 680 230" role="img" aria-label="Chart of out-of-pocket cost versus donation amount showing flat 2,000 yen line up to the upper limit and steep increase afterward"></svg>
+
+          <div class="sim-metrics">
+            <div class="sim-metric">
+              <span class="sim-metric-label" id="sim-b1-label">Income Tax Refund</span>
+              <span class="sim-metric-val" id="sim-b1-val">¥2,859</span>
+            </div>
+            <div class="sim-metric">
+              <span class="sim-metric-label">Resident Basic (10%)</span>
+              <span class="sim-metric-val" id="sim-b2-val">¥5,500</span>
+            </div>
+            <div class="sim-metric">
+              <span class="sim-metric-label">Resident Special (Cap 20%)</span>
+              <span class="sim-metric-val" id="sim-b3-val">¥46,692</span>
+            </div>
+            <div class="sim-metric oop-safe" id="sim-oop-card">
+              <span class="sim-metric-label">Your Net Out-of-Pocket</span>
+              <span class="sim-metric-val" id="sim-oop-val">¥2,000</span>
+            </div>
+          </div>
+          <p class="formula-note" id="sim-filing-note">
+            Currently simulating <strong>One-Stop Exception (ワンストップ特例)</strong>. Notice that past the 20% cliff, One-Stop caps the Income-Tax-equivalent credit too—making over-donation cost ~90% per extra yen!
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 6 -->
+      <section class="chapter" id="step-6">
+        <div class="chapter-header">
+          <span class="chapter-num">Step 6 of 6</span>
+          <h2>Real-World Adjustments: 2026 Reform, Mortgage Credit &amp; Filing Choice</h2>
+        </div>
+
+        <h3>1. How the 2026 (Reiwa 8) Tax Reform Affects Your Limit</h3>
+        <p>
+          Many taxpayers expect the higher 2026 Basic Deduction (up to <strong>¥1,040,000</strong>) to <em>increase</em> their Furusato Nozei limit. In reality, because Resident Tax's Basic Deduction stayed at ¥430,000, the reform either leaves your limit unchanged—or <strong>reduces it</strong> if the larger deduction drops you into a lower Income Tax bracket (or if your salary is below ¥2.2M where the higher ¥740,000 Salary Income Deduction lowers Resident Tax too).
+        </p>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-card-head">
+              <span class="compare-year">2025 Rules <span class="jp">(令和7年分)</span></span>
+            </div>
+            <div class="compare-big" id="c2025-limit">¥61,030</div>
+            <ul class="compare-list">
+              <li><span>Income Tax Basic Ded.</span><strong class="mono" id="c2025-basic">¥680,000</strong></li>
+              <li><span>Income Tax Rate</span><strong class="mono" id="c2025-rate">10%</strong></li>
+              <li><span>Special Ratio</span><strong class="mono" id="c2025-ratio">79.790%</strong></li>
+              <li><span>Resident Tax Levy</span><strong class="mono" id="c2025-levy">¥235,500</strong></li>
+            </ul>
+          </div>
+          <div class="compare-card highlight">
+            <div class="compare-card-head">
+              <span class="compare-year">2026 Rules <span class="jp">(令和8年分)</span></span>
+              <span class="chip" id="c-diff-badge">−¥3,550</span>
+            </div>
+            <div class="compare-big" id="c2026-limit">¥57,480</div>
+            <ul class="compare-list">
+              <li><span>Income Tax Basic Ded.</span><strong class="mono" id="c2026-basic">¥1,040,000</strong></li>
+              <li><span>Income Tax Rate</span><strong class="mono" id="c2026-rate">5%</strong></li>
+              <li><span>Special Ratio</span><strong class="mono" id="c2026-ratio">84.895%</strong></li>
+              <li><span>Resident Tax Levy</span><strong class="mono" id="c2026-levy">¥235,500</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout" id="reform-insight-box">
+          <div class="callout-title" id="reform-insight-title">Your 2026 Impact</div>
+          <p id="reform-insight-text">Loading comparison...</p>
+        </div>
+
+        <h3>2. One-Stop Exception <span class="jp">(ワンストップ特例)</span> vs. Final Tax Return <span class="jp">(確定申告)</span> &amp; Mortgage Credit</h3>
+        <p>
+          For most salaried employees without a mortgage credit, both filing methods yield virtually the same limit. However, if you claim a <strong>Housing Loan Deduction</strong> <span class="jp">(住宅ローン控除)</span>, filing method matters enormously:
+        </p>
+
+        <div class="compare-grid">
+          <div class="compare-card" id="filing-card-onestop">
+            <div class="compare-card-head">
+              <span class="compare-year">One-Stop Exception <span class="jp">(ワンストップ特例)</span></span>
+            </div>
+            <div class="compare-big" id="filing-onestop-limit">¥57,480</div>
+            <p style="font-size:0.84rem;margin:0;">
+              100% deducted from next year's Resident Tax. Does <strong>not</strong> touch your Income Tax, so it preserves your full Housing Loan Income Tax credit. Requires ≤ 5 municipalities and no other Tax Return.
+            </p>
+          </div>
+          <div class="compare-card" id="filing-card-taxreturn">
+            <div class="compare-card-head">
+              <span class="compare-year">Final Tax Return <span class="jp">(確定申告)</span></span>
+            </div>
+            <div class="compare-big" id="filing-taxreturn-limit">¥57,480</div>
+            <p style="font-size:0.84rem;margin:0;">
+              Deducted from Income Tax first, then Resident Tax. If your Housing Loan Credit already spills over into Resident Tax and hits the <strong>¥97,500</strong> Resident Tax cap, extra Income Tax deductions can be wasted.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout info" id="mortgage-insight-box">
+          <div class="callout-title" id="mortgage-insight-title">Housing Loan Deduction Status</div>
+          <p id="mortgage-insight-text">Enter a Housing Loan Deduction in the Detailed tab (or click the "Homeowner ¥7.0M" preset) to see how One-Stop vs. Tax Return affects your effective ceiling.</p>
+        </div>
+
+        <!-- Concept-Check Quiz 2 -->
+        <div class="quiz-card" id="quiz-2">
+          <div class="quiz-tag">Concept Check</div>
+          <p class="quiz-q">You are in Year 2 of a Housing Loan Deduction (handled via year-end adjustment), have a ¥200,000 mortgage credit that already maxes out the ¥97,500 Resident Tax spillover cap, and plan to donate to 3 municipalities. Which filing method protects your Furusato Nozei limit?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">One-Stop Exception (ワンストップ特例) — because it avoids reducing Income Tax before the mortgage credit is applied</button>
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Final Tax Return (確定申告) — because getting an Income Tax refund always maximizes total savings</button>
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Neither works — homeowners with a mortgage cannot use Furusato Nozei</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-2-feedback"></div>
+        </div>
+
+        <div class="callout" style="margin-top:24px;">
+          <div class="callout-title">Heads-Up for Ultra-High Earners: Upcoming 2027 (令和9年分) Cap</div>
+          <p>
+            Starting with donations made in <strong>2027</strong> (FY2028 Resident Tax), the Reiwa 8 tax reform introduces a fixed <strong>¥1,930,000 cap on the Resident Tax Special Deduction</strong> <span class="jp">(特例控除額上限)</span>, capping effective Furusato Nozei donations around ~¥4.2M–¥4.4M (affecting annual incomes roughly above ¥100M). It does <em>not</em> apply to 2026 donations.
+          </p>
+        </div>
+
+        <h3>Practical Year-End Checklist</h3>
+        <ul class="checklist">
+          <li><strong>Leave a ¥1,000–¥3,000 safety buffer:</strong> Exact municipal rounding, mid-year bonuses, or slight social insurance differences can nudge your final limit. Aim for our <em>Recommended Safe Target</em> (<span class="mono" id="checklist-safe">¥55,000</span>) rather than the last yen.</li>
+          <li><strong>Payment deadline is December 31 (23:59 JST):</strong> Your credit card payment or bank transfer must settle within the 2026 calendar year to count for 2026 taxes.</li>
+          <li><strong>One-Stop Exception deadline is January 10, 2027:</strong> Must arrive at each municipality (or be submitted online via My Number Card) by Jan 10, and you must donate to <strong>5 or fewer unique municipalities</strong> (multiple donations to the same city count as 1).</li>
+          <li><strong>If you file a Tax Return for anything else (medical expenses, Year 1 mortgage, side income):</strong> Any One-Stop applications are automatically voided—you must re-include <em>all</em> Furusato Nozei donations on your Final Tax Return by March 15, 2027.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Right Sticky Live Calculator & Input Inspector -->
+    <aside class="inspector" id="calculator-inspector" aria-label="Interactive Furusato Nozei Calculator">
+      <div class="inspector-hero">
+        <div class="inspector-hero-top">
+          <span class="inspector-kicker">Your 2026 Upper Limit</span>
+          <button type="button" class="inspector-close-mobile" id="close-inspector-btn">Done</button>
+        </div>
+        <div class="inspector-limit" id="insp-limit" aria-live="polite">¥57,480</div>
+        <div class="inspector-sub">
+          <span>Safe target: <strong class="mono" id="insp-safe">¥55,000</strong></span>
+          <span>Tax bracket: <strong class="mono" id="insp-bracket">5%</strong></span>
+        </div>
+      </div>
+
+      <div class="inspector-tabs" role="tablist">
+        <button type="button" class="inspector-tab active" id="tab-quick-btn" data-tab="quick" role="tab" aria-selected="true">Quick Inputs</button>
+        <button type="button" class="inspector-tab" id="tab-detail-btn" data-tab="detail" role="tab" aria-selected="false">Detailed &amp; Mortgage</button>
+      </div>
+
+      <div class="inspector-body">
+        <!-- Quick Inputs Tab -->
+        <div class="tab-pane active" id="pane-quick" role="tabpanel">
+          <div class="field">
+            <div class="field-head">
+              <label for="input-salary">Annual Gross Salary <span class="jp">(給与収入)</span></label>
+              <span class="field-hint mono" id="salary-man-hint">500万円</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-salary" min="0" max="100000000" step="100000" value="5000000">
+            </div>
+            <input type="range" id="input-salary-range" min="1500000" max="25000000" step="100000" value="5000000" aria-label="Annual Gross Salary Slider">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-social">Social Insurance <span class="jp">(社会保険料)</span></label>
+              <span class="field-hint" id="social-pct-hint">15.0% of salary</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-social" min="0" max="10000000" step="10000" value="750000">
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="input-social-auto">
+              <span>Auto-estimate from salary (Japan standard rates)</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-spouse">Spouse Deduction <span class="jp">(配偶者控除)</span></label>
+            </div>
+            <select id="input-spouse">
+              <option value="none">None (Single / Dual-income &gt; ¥2.07M)</option>
+              <option value="general">Dependent Spouse (under 70, income ≤ ¥1.69M)</option>
+              <option value="elderly">Elderly Dependent Spouse (70+, income ≤ ¥1.36M)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label>Dependents <span class="jp">(扶養親族, age 16+)</span></label>
+              <span class="field-hint">Under 16 = ¥0 tax ded.</span>
+            </div>
+            <div class="dep-grid">
+              <div class="dep-box">
+                <label>General <span class="jp">(一般)</span></label>
+                <small>Age 16–18 or 23–69</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depGeneral" data-delta="-1" aria-label="Decrease general dependents">−</button>
+                  <span id="val-depGeneral">0</span>
+                  <button type="button" data-dep="depGeneral" data-delta="1" aria-label="Increase general dependents">+</button>
+                </div>
+              </div>
+              <div class="dep-box">
+                <label>Specific <span class="jp">(特定)</span></label>
+                <small>Age 19–22 (Univ.)</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depSpecific" data-delta="-1" aria-label="Decrease specific dependents">−</button>
+                  <span id="val-depSpecific">0</span>
+                  <button type="button" data-dep="depSpecific" data-delta="1" aria-label="Increase specific dependents">+</button>
+                </div>
+              </div>
+              <div class="dep-box">
+                <label>Elderly <span class="jp">(別居70+)</span></label>
+                <small>70+ living apart</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depElderlySep" data-delta="-1" aria-label="Decrease elderly separate dependents">−</button>
+                  <span id="val-depElderlySep">0</span>
+                  <button type="button" data-dep="depElderlySep" data-delta="1" aria-label="Increase elderly separate dependents">+</button>
+                </div>
+              </div>
+              <div class="dep-box">
+                <label>Elderly <span class="jp">(同居70+)</span></label>
+                <small>70+ cohabiting</small>
+                <div class="stepper">
+                  <button type="button" data-dep="depElderlyCohab" data-delta="-1" aria-label="Decrease elderly cohabiting dependents">−</button>
+                  <span id="val-depElderlyCohab">0</span>
+                  <button type="button" data-dep="depElderlyCohab" data-delta="1" aria-label="Increase elderly cohabiting dependents">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label>Filing Method</label>
+            </div>
+            <div class="seg-control" role="group" aria-label="Filing method">
+              <button type="button" class="seg-btn active" id="filing-onestop-btn" data-filing="onestop">One-Stop (ワンストップ)</button>
+              <button type="button" class="seg-btn" id="filing-taxreturn-btn" data-filing="taxreturn">Tax Return (確定申告)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed & Mortgage Tab -->
+        <div class="tab-pane" id="pane-detail" role="tabpanel">
+          <div class="field">
+            <div class="field-head">
+              <label for="input-ideco">iDeCo / Mutual Aid <span class="jp">(小規模企業共済等)</span></label>
+              <span class="field-hint">Annual total</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-ideco" min="0" max="816000" step="12000" value="0">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-life">Life Insurance Ded. <span class="jp">(生命保険料控除)</span></label>
+              <span class="field-hint">Max ¥120,000 (IT)</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-life" min="0" max="120000" step="5000" value="0">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-eq">Earthquake Insurance <span class="jp">(地震保険料控除)</span></label>
+              <span class="field-hint">Max ¥50,000 (IT)</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-eq" min="0" max="50000" step="5000" value="0">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-medical">Annual Medical Paid <span class="jp">(年間医療費)</span></label>
+              <span class="field-hint">Deducts amount &gt; ¥100k</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-medical" min="0" max="5000000" step="10000" value="0">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-mortgage">Housing Loan Credit <span class="jp">(住宅ローン控除額)</span></label>
+              <span class="field-hint">Annual tax credit</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-mortgage" min="0" max="500000" step="10000" value="0">
+            </div>
+          </div>
+
+          <p class="field-hint" style="margin-top:8px;line-height:1.45;">
+            Note: Entering medical expenses (&gt; ¥100,000) legally requires a Final Tax Return <span class="jp">(確定申告)</span>. Resident Tax Life &amp; Earthquake Insurance deductions are automatically scaled from your Income Tax values.
+          </p>
+        </div>
+      </div>
+
+      <div class="inspector-footer">
+        <div class="waterfall-mini">
+          <div class="waterfall-row">
+            <span>Salary Income (給与所得)</span>
+            <strong id="wf-salary-income">¥3,560,000</strong>
+          </div>
+          <div class="waterfall-row">
+            <span>Resident Tax Levy (所得割額)</span>
+            <strong id="wf-rt-levy">¥235,500</strong>
+          </div>
+          <div class="waterfall-row">
+            <span>20% Special Cap (特例上限)</span>
+            <strong id="wf-special-cap">¥47,100</strong>
+          </div>
+          <div class="waterfall-row">
+            <span>2025 vs 2026 Delta</span>
+            <strong id="wf-delta">−¥3,550</strong>
+          </div>
+        </div>
+        <button type="button" class="copy-btn" id="copy-summary-btn">Copy Calculation Summary</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div>
+      <strong>Disclaimer:</strong> This interactive tutorial models salaried employment income <span class="jp">(給与所得)</span> under Japan's 2026 (Reiwa 8) national and local tax statutes (NTA Tax Answers No. 1410, 1199, 2260, 1155 &amp; MIC Furusato Nozei guidelines). Figures are educational estimates; actual municipal tax assessments may vary slightly due to rounding, multiple income sources, capital gains, or special tax credits.
+    </div>
+    <div style="white-space:nowrap;">
+      <a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" target="_blank" rel="noopener">MIC Official Guide</a> ·
+      <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm" target="_blank" rel="noopener">NTA No. 1155</a>
+    </div>
+  </footer>
+
+  <!-- Pure JS Tax Calculation Engine (isolated namespace for automated verification) -->
+  <script id="furusato-engine">
+    (function (root) {
+      'use strict';
+
+      const INCOME_TAX_BRACKETS = [
+        { max: 1949000, rate: 0.05, quickDed: 0, label: '¥1,000 – ¥1,949,000' },
+        { max: 3299000, rate: 0.10, quickDed: 97500, label: '¥1,950,000 – ¥3,299,000' },
+        { max: 6949000, rate: 0.20, quickDed: 427500, label: '¥3,300,000 – ¥6,949,000' },
+        { max: 8999000, rate: 0.23, quickDed: 636000, label: '¥6,950,000 – ¥8,999,000' },
+        { max: 17999000, rate: 0.33, quickDed: 1536000, label: '¥9,000,000 – ¥17,999,000' },
+        { max: 39999000, rate: 0.40, quickDed: 2796000, label: '¥18,000,000 – ¥39,999,000' },
+        { max: Infinity, rate: 0.45, quickDed: 4796000, label: '¥40,000,000+' }
+      ];
+
+      function floorTo(value, unit) {
+        return Math.floor(Math.max(0, value) / unit) * unit;
+      }
+
+      function estimateSocialInsurance(salary) {
+        const s = Math.max(0, Number(salary) || 0);
+        const health = Math.min(s, 16680000) * 0.05;
+        const pension = Math.min(s, 7800000) * 0.0915;
+        const employment = s * 0.006;
+        return Math.round((health + pension + employment) / 1000) * 1000;
+      }
+
+      function calcSalaryIncome(salary, year) {
+        const s = Math.max(0, Math.floor(Number(salary) || 0));
+        let income = 0;
+        let tierIndex = 0;
+        let formulaText = '';
+
+        if (year === 2025) {
+          if (s <= 650000) {
+            income = 0;
+            tierIndex = 0;
+            formulaText = 'Up to ¥1,900,000 → ¥650,000 minimum guarantee (2025)';
+          } else if (s <= 1900000) {
+            income = s - 650000;
+            tierIndex = 0;
+            formulaText = 'Up to ¥1,900,000 → ¥650,000 minimum guarantee (2025)';
+          } else if (s <= 3600000) {
+            income = s - Math.floor(s * 0.30 + 80000);
+            tierIndex = 1;
+            formulaText = '¥1,900,001 – ¥3,600,000 → Gross Salary × 30% + ¥80,000';
+          } else if (s <= 6600000) {
+            income = s - Math.floor(s * 0.20 + 440000);
+            tierIndex = 2;
+            formulaText = '¥3,600,001 – ¥6,600,000 → Gross Salary × 20% + ¥440,000';
+          } else if (s <= 8500000) {
+            income = s - Math.floor(s * 0.10 + 1100000);
+            tierIndex = 3;
+            formulaText = '¥6,600,001 – ¥8,500,000 → Gross Salary × 10% + ¥1,100,000';
+          } else {
+            income = s - 1950000;
+            tierIndex = 4;
+            formulaText = 'Over ¥8,500,000 → Fixed cap of ¥1,950,000';
+          }
+        } else {
+          // 2026 (Reiwa 8) NTA No. 1410
+          if (s < 741000) {
+            income = 0;
+            tierIndex = 0;
+            formulaText = 'Up to ¥2,200,000 → ¥740,000 minimum guarantee (2026 reform)';
+          } else if (s < 2191000) {
+            income = s - 740000;
+            tierIndex = 0;
+            formulaText = 'Up to ¥2,200,000 → ¥740,000 minimum guarantee (2026 reform)';
+          } else if (s < 2193000) {
+            income = 1451000;
+            tierIndex = 0;
+            formulaText = '¥2,191,000 – ¥2,192,999 → Statutory transition table (¥1,451,000)';
+          } else if (s < 2196000) {
+            income = 1453000;
+            tierIndex = 0;
+            formulaText = '¥2,193,000 – ¥2,195,999 → Statutory transition table (¥1,453,000)';
+          } else if (s < 2200000) {
+            income = 1456000;
+            tierIndex = 0;
+            formulaText = '¥2,196,000 – ¥2,199,999 → Statutory transition table (¥1,456,000)';
+          } else if (s === 2200000) {
+            income = 1460000;
+            tierIndex = 0;
+            formulaText = 'Up to ¥2,200,000 → ¥740,000 minimum guarantee (2026 reform)';
+          } else if (s <= 3600000) {
+            income = s - Math.floor(s * 0.30 + 80000);
+            tierIndex = 1;
+            formulaText = '¥2,200,001 – ¥3,600,000 → Gross Salary × 30% + ¥80,000';
+          } else if (s <= 6600000) {
+            income = s - Math.floor(s * 0.20 + 440000);
+            tierIndex = 2;
+            formulaText = '¥3,600,001 – ¥6,600,000 → Gross Salary × 20% + ¥440,000';
+          } else if (s <= 8500000) {
+            income = s - Math.floor(s * 0.10 + 1100000);
+            tierIndex = 3;
+            formulaText = '¥6,600,001 – ¥8,500,000 → Gross Salary × 10% + ¥1,100,000';
+          } else {
+            income = s - 1950000;
+            tierIndex = 4;
+            formulaText = 'Over ¥8,500,000 → Fixed cap of ¥1,950,000';
+          }
+        }
+
+        const deduction = Math.max(0, s - income);
+        return { salary: s, deduction, salaryIncome: income, tierIndex, formulaText };
+      }
+
+      function calcBasicDeductions(totalIncome, year) {
+        let it = 0;
+        if (year === 2025) {
+          if (totalIncome <= 1320000) it = 950000;
+          else if (totalIncome <= 3360000) it = 880000;
+          else if (totalIncome <= 4890000) it = 680000;
+          else if (totalIncome <= 6550000) it = 630000;
+          else if (totalIncome <= 23500000) it = 580000;
+          else if (totalIncome <= 24000000) it = 480000;
+          else if (totalIncome <= 24500000) it = 320000;
+          else if (totalIncome <= 25000000) it = 160000;
+          else it = 0;
+        } else {
+          // 2026 (Reiwa 8) NTA No. 1199
+          if (totalIncome <= 4890000) it = 1040000;
+          else if (totalIncome <= 6550000) it = 670000;
+          else if (totalIncome <= 23500000) it = 620000;
+          else if (totalIncome <= 24000000) it = 480000;
+          else if (totalIncome <= 24500000) it = 320000;
+          else if (totalIncome <= 25000000) it = 160000;
+          else it = 0;
+        }
+
+        let rt = 0;
+        let adjDiff = 0;
+        if (totalIncome <= 24000000) {
+          rt = 430000;
+          adjDiff = 50000;
+        } else if (totalIncome <= 24500000) {
+          rt = 290000;
+          adjDiff = 30000;
+        } else if (totalIncome <= 25000000) {
+          rt = 150000;
+          adjDiff = 10000;
+        }
+
+        return { it, rt, adjDiff };
+      }
+
+      function calcSpouseDeduction(spouseType, totalIncome) {
+        if (spouseType === 'none' || totalIncome > 10000000) {
+          return { it: 0, rt: 0, diff: 0 };
+        }
+        if (spouseType === 'elderly') {
+          if (totalIncome <= 9000000) return { it: 480000, rt: 380000, diff: 100000 };
+          if (totalIncome <= 9500000) return { it: 320000, rt: 260000, diff: 60000 };
+          return { it: 160000, rt: 130000, diff: 30000 };
+        }
+        // general dependent spouse
+        if (totalIncome <= 9000000) return { it: 380000, rt: 330000, diff: 50000 };
+        if (totalIncome <= 9500000) return { it: 260000, rt: 220000, diff: 40000 };
+        return { it: 130000, rt: 110000, diff: 20000 };
+      }
+
+      function getIncomeTaxBracket(taxableIncome) {
+        if (taxableIncome <= 0) {
+          return { max: 0, rate: 0, quickDed: 0, label: 'Tax-free (¥0)' };
+        }
+        for (const b of INCOME_TAX_BRACKETS) {
+          if (taxableIncome <= b.max) return b;
+        }
+        return INCOME_TAX_BRACKETS[INCOME_TAX_BRACKETS.length - 1];
+      }
+
+      function calcIncomeTaxWithSurtax(taxableIncome) {
+        const ti = floorTo(taxableIncome, 1000);
+        if (ti <= 0) return 0;
+        const b = getIncomeTaxBracket(ti);
+        const baseTax = Math.max(0, Math.floor(ti * b.rate - b.quickDed));
+        return Math.floor(baseTax * 1.021);
+      }
+
+      function calculateYear(input, year) {
+        const salaryStep = calcSalaryIncome(input.salary, year);
+        const salaryIncome = salaryStep.salaryIncome;
+
+        const social = Math.max(0, Math.floor(Number(input.socialInsurance) || 0));
+        const basic = calcBasicDeductions(salaryIncome, year);
+        const spouse = calcSpouseDeduction(input.spouseType || 'none', salaryIncome);
+
+        const depGeneral = Math.max(0, Math.floor(Number(input.depGeneral) || 0));
+        const depSpecific = Math.max(0, Math.floor(Number(input.depSpecific) || 0));
+        const depElderlySep = Math.max(0, Math.floor(Number(input.depElderlySep) || 0));
+        const depElderlyCohab = Math.max(0, Math.floor(Number(input.depElderlyCohab) || 0));
+
+        const depIt = depGeneral * 380000 + depSpecific * 630000 + depElderlySep * 480000 + depElderlyCohab * 580000;
+        const depRt = depGeneral * 330000 + depSpecific * 450000 + depElderlySep * 380000 + depElderlyCohab * 450000;
+        const depDiff = depGeneral * 50000 + depSpecific * 180000 + depElderlySep * 100000 + depElderlyCohab * 130000;
+
+        const ideco = Math.max(0, Math.floor(Number(input.ideco) || 0));
+        const lifeIt = Math.min(120000, Math.max(0, Math.floor(Number(input.lifeInsurance) || 0)));
+        const lifeRt = lifeIt <= 80000
+          ? Math.min(70000, Math.round(lifeIt * 0.7))
+          : Math.min(70000, Math.round(lifeIt * (70 / 120)));
+
+        const eqIt = Math.min(50000, Math.max(0, Math.floor(Number(input.eqInsurance) || 0)));
+        const eqRt = Math.min(25000, Math.floor(eqIt * 0.5));
+
+        const medicalPaid = Math.max(0, Math.floor(Number(input.medicalPaid) || 0));
+        const medicalThreshold = Math.min(100000, Math.floor(salaryIncome * 0.05));
+        const medicalDed = Math.min(2000000, Math.max(0, medicalPaid - medicalThreshold));
+
+        const deductionItems = [
+          { name: 'Basic Deduction', jp: '基礎控除', it: basic.it, rt: basic.rt, diff: basic.adjDiff },
+          { name: 'Social Insurance', jp: '社会保険料控除', it: social, rt: social, diff: 0 },
+          { name: 'Spouse Deduction', jp: '配偶者控除等', it: spouse.it, rt: spouse.rt, diff: spouse.diff },
+          { name: 'Dependents Deduction', jp: '扶養控除', it: depIt, rt: depRt, diff: depDiff },
+          { name: 'iDeCo / Mutual Aid', jp: '小規模企業共済等', it: ideco, rt: ideco, diff: 0 },
+          { name: 'Life Insurance', jp: '生命保険料控除', it: lifeIt, rt: lifeRt, diff: 0 },
+          { name: 'Earthquake Insurance', jp: '地震保険料控除', it: eqIt, rt: eqRt, diff: 0 },
+          { name: 'Medical Expenses', jp: '医療費控除', it: medicalDed, rt: medicalDed, diff: 0 }
+        ];
+
+        const totalItDeductions = deductionItems.reduce((sum, x) => sum + x.it, 0);
+        const totalRtDeductions = deductionItems.reduce((sum, x) => sum + x.rt, 0);
+        const personalDiffSum = deductionItems.reduce((sum, x) => sum + x.diff, 0);
+
+        const rtTaxableIncome = floorTo(Math.max(0, salaryIncome - totalRtDeductions), 1000);
+        const itTaxableIncome = floorTo(Math.max(0, salaryIncome - totalItDeductions), 1000);
+
+        let adjustmentDeduction = 0;
+        if (salaryIncome <= 25000000 && rtTaxableIncome > 0) {
+          if (rtTaxableIncome <= 2000000) {
+            adjustmentDeduction = Math.floor(Math.min(personalDiffSum, rtTaxableIncome) * 0.05);
+          } else {
+            adjustmentDeduction = Math.floor(Math.max(personalDiffSum - (rtTaxableIncome - 2000000), 50000) * 0.05);
+          }
+        }
+
+        const residentTaxLevy = Math.max(0, Math.floor(rtTaxableIncome * 0.10) - adjustmentDeduction);
+        const specialCap = Math.floor(residentTaxLevy * 0.20);
+
+        const bracket = getIncomeTaxBracket(itTaxableIncome);
+        const marginalRate = bracket.rate;
+        const effectiveIncomeTaxRate = marginalRate * 1.021;
+        const specialRatio = 0.90 - effectiveIncomeTaxRate;
+
+        // Analytical base upper limit (20% special cap + ¥2,000, subject to 30% total income rule)
+        let formulaLimit = 0;
+        if (residentTaxLevy > 0 && specialRatio > 0) {
+          const rawLimit = Math.floor(specialCap / specialRatio) + 2000;
+          const totalIncomeGuardrail = Math.floor(salaryIncome * 0.30);
+          formulaLimit = Math.min(rawLimit, totalIncomeGuardrail);
+          if (formulaLimit <= 2000) formulaLimit = 0;
+        }
+
+        const mortgageCredit = Math.max(0, Math.floor(Number(input.mortgageCredit) || 0));
+        const baseIncomeTax = calcIncomeTaxWithSurtax(itTaxableIncome);
+        const rtMortgageCap0 = Math.min(Math.floor(itTaxableIncome * 0.05), 97500);
+        const itMortgageUsed0 = Math.min(baseIncomeTax, mortgageCredit);
+        const itPayable0 = baseIncomeTax - itMortgageUsed0;
+        const rtMortgageUsed0 = Math.min(mortgageCredit - itMortgageUsed0, rtMortgageCap0, residentTaxLevy);
+        const rtPayable0 = Math.max(0, residentTaxLevy - rtMortgageUsed0);
+        const totalTax0 = itPayable0 + rtPayable0;
+
+        function simulateDonation(donation, filingMethod) {
+          const D = Math.max(0, Math.floor(Number(donation) || 0));
+          if (D <= 2000 || residentTaxLevy <= 0) {
+            return {
+              donation: D,
+              incomeTaxSaved: 0,
+              residentBasic: 0,
+              residentSpecial: 0,
+              oneStopCredit: 0,
+              totalTaxSaved: 0,
+              outOfPocket: D,
+              isOverCap: D > 2000 && residentTaxLevy <= 0,
+              mortgageLost: 0
+            };
+          }
+
+          const deductible30 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.30)) - 2000);
+          const deductible40 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.40)) - 2000);
+          const rawResidentBasic = Math.floor(deductible30 * 0.10);
+          const uncappedSpecial = Math.floor(deductible30 * specialRatio);
+          const rawResidentSpecial = Math.min(uncappedSpecial, specialCap);
+          const isOverSpecialCap = uncappedSpecial > specialCap;
+
+          if (filingMethod === 'onestop') {
+            // One-Stop Exception: 100% through Resident Tax; Income-Tax-equivalent scales with Special Deduction
+            const rawOneStop = specialRatio > 0
+              ? Math.floor(rawResidentSpecial * (effectiveIncomeTaxRate / specialRatio))
+              : 0;
+            const totalRequestedRt = rawResidentBasic + rawResidentSpecial + rawOneStop;
+            const totalTaxSaved = Math.min(rtPayable0, totalRequestedRt);
+            const scale = totalRequestedRt > 0 ? totalTaxSaved / totalRequestedRt : 0;
+            const outOfPocket = D - totalTaxSaved;
+            return {
+              donation: D,
+              incomeTaxSaved: Math.round(rawOneStop * scale),
+              residentBasic: Math.round(rawResidentBasic * scale),
+              residentSpecial: Math.round(rawResidentSpecial * scale),
+              oneStopCredit: Math.round(rawOneStop * scale),
+              totalTaxSaved,
+              outOfPocket,
+              isOverCap: isOverSpecialCap || totalRequestedRt > rtPayable0,
+              mortgageLost: 0
+            };
+          }
+
+          // Final Tax Return (確定申告)
+          const itTaxableD = floorTo(Math.max(0, salaryIncome - totalItDeductions - deductible40), 1000);
+          const baseIncomeTaxD = calcIncomeTaxWithSurtax(itTaxableD);
+          const itMortgageUsedD = Math.min(baseIncomeTaxD, mortgageCredit);
+          const itPayableD = baseIncomeTaxD - itMortgageUsedD;
+
+          const rtMortgageCapD = Math.min(Math.floor(itTaxableD * 0.05), 97500);
+          const rtMortgageUsedD = Math.min(mortgageCredit - itMortgageUsedD, rtMortgageCapD, residentTaxLevy);
+          const rtAvailableAfterMortgage = Math.max(0, residentTaxLevy - rtMortgageUsedD);
+
+          const rtFurusatoSaved = Math.min(rtAvailableAfterMortgage, rawResidentBasic + rawResidentSpecial);
+          const rtPayableD = rtAvailableAfterMortgage - rtFurusatoSaved;
+          const totalTaxD = itPayableD + rtPayableD;
+
+          const totalTaxSaved = Math.max(0, totalTax0 - totalTaxD);
+          const incomeTaxSaved = Math.max(0, (itPayable0 - itPayableD) + (rtMortgageUsedD - rtMortgageUsed0));
+          const mortgageUsed0 = itMortgageUsed0 + rtMortgageUsed0;
+          const mortgageUsedD = itMortgageUsedD + rtMortgageUsedD;
+          const mortgageLost = Math.max(0, mortgageUsed0 - mortgageUsedD);
+          const outOfPocket = D - totalTaxSaved;
+
+          return {
+            donation: D,
+            incomeTaxSaved,
+            residentBasic: Math.min(rawResidentBasic, rtFurusatoSaved),
+            residentSpecial: Math.max(0, rtFurusatoSaved - Math.min(rawResidentBasic, rtFurusatoSaved)),
+            oneStopCredit: 0,
+            totalTaxSaved,
+            outOfPocket,
+            isOverCap: isOverSpecialCap || mortgageLost > 0 || (rawResidentBasic + rawResidentSpecial) > rtAvailableAfterMortgage,
+            mortgageLost
+          };
+        }
+
+        function findEffectiveLimit(filingMethod) {
+          if (formulaLimit <= 2000) return 0;
+          if (mortgageCredit === 0) {
+            return formulaLimit;
+          }
+          // Check if formulaLimit itself is fully supported without exceeding ¥2,000 net cost (+ small rounding buffer)
+          const atFormula = simulateDonation(formulaLimit, filingMethod);
+          if (atFormula.mortgageLost === 0 && atFormula.outOfPocket <= 2400) {
+            return formulaLimit;
+          }
+          // Binary search highest donation where mortgage isn't lost and resident tax capacity suffices
+          let lo = 2000;
+          let hi = formulaLimit;
+          let best = 0;
+          while (lo <= hi) {
+            const mid = Math.floor((lo + hi) / 2);
+            const res = simulateDonation(mid, filingMethod);
+            if (res.mortgageLost === 0 && res.outOfPocket <= 2400) {
+              best = mid;
+              lo = mid + 100;
+            } else {
+              hi = mid - 100;
+            }
+          }
+          return best <= 2000 ? 0 : best;
+        }
+
+        const oneStopLimit = findEffectiveLimit('onestop');
+        const taxReturnLimit = findEffectiveLimit('taxreturn');
+        const activeFiling = input.filingMethod === 'taxreturn' ? 'taxreturn' : 'onestop';
+        const effectiveLimit = activeFiling === 'taxreturn' ? taxReturnLimit : oneStopLimit;
+        const safeTarget = effectiveLimit >= 5000
+          ? Math.floor((effectiveLimit - Math.min(2500, Math.max(1000, effectiveLimit * 0.03))) / 1000) * 1000
+          : Math.floor(effectiveLimit / 1000) * 1000;
+
+        return {
+          year,
+          salaryStep,
+          salaryIncome,
+          deductionItems,
+          basic,
+          social,
+          totalItDeductions,
+          totalRtDeductions,
+          personalDiffSum,
+          rtTaxableIncome,
+          itTaxableIncome,
+          adjustmentDeduction,
+          residentTaxLevy,
+          specialCap,
+          bracket,
+          marginalRate,
+          effectiveIncomeTaxRate,
+          specialRatio,
+          formulaLimit,
+          oneStopLimit,
+          taxReturnLimit,
+          effectiveLimit,
+          safeTarget,
+          mortgage: {
+            credit: mortgageCredit,
+            baseIncomeTax,
+            itMortgageUsed0,
+            rtMortgageCap0,
+            rtMortgageUsed0,
+            rtPayable0
+          },
+          simulateDonation
+        };
+      }
+
+      function calculateAll(input) {
+        const y2026 = calculateYear(input, 2026);
+        const y2025 = calculateYear(input, 2025);
+        return { y2026, y2025 };
+      }
+
+      const api = {
+        INCOME_TAX_BRACKETS,
+        estimateSocialInsurance,
+        calcSalaryIncome,
+        calcBasicDeductions,
+        calcIncomeTaxWithSurtax,
+        calculateYear,
+        calculateAll
+      };
+
+      if (typeof module !== 'undefined' && module.exports) {
+        module.exports = api;
+      } else {
+        root.FurusatoEngine = api;
+      }
+    })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <!-- UI Controller & Interactive Visualizations -->
+  <script>
+    (function () {
+      'use strict';
+
+      const Engine = window.FurusatoEngine;
+
+      const PRESETS = {
+        single5m: {
+          salary: 5000000,
+          socialAuto: false,
+          socialInsurance: 750000,
+          spouseType: 'none',
+          depGeneral: 0,
+          depSpecific: 0,
+          depElderlySep: 0,
+          depElderlyCohab: 0,
+          ideco: 0,
+          lifeInsurance: 0,
+          eqInsurance: 0,
+          medicalPaid: 0,
+          mortgageCredit: 0,
+          filingMethod: 'onestop'
+        },
+        family8m: {
+          salary: 8000000,
+          socialAuto: true,
+          socialInsurance: Engine.estimateSocialInsurance(8000000),
+          spouseType: 'general',
+          depGeneral: 0,
+          depSpecific: 1,
+          depElderlySep: 0,
+          depElderlyCohab: 0,
+          ideco: 144000,
+          lifeInsurance: 40000,
+          eqInsurance: 0,
+          medicalPaid: 0,
+          mortgageCredit: 0,
+          filingMethod: 'onestop'
+        },
+        high15m: {
+          salary: 15000000,
+          socialAuto: true,
+          socialInsurance: Engine.estimateSocialInsurance(15000000),
+          spouseType: 'none',
+          depGeneral: 0,
+          depSpecific: 0,
+          depElderlySep: 0,
+          depElderlyCohab: 0,
+          ideco: 276000,
+          lifeInsurance: 80000,
+          eqInsurance: 0,
+          medicalPaid: 0,
+          mortgageCredit: 0,
+          filingMethod: 'onestop'
+        },
+        mortgage7m: {
+          salary: 7000000,
+          socialAuto: true,
+          socialInsurance: Engine.estimateSocialInsurance(7000000),
+          spouseType: 'general',
+          depGeneral: 0,
+          depSpecific: 0,
+          depElderlySep: 0,
+          depElderlyCohab: 0,
+          ideco: 144000,
+          lifeInsurance: 40000,
+          eqInsurance: 20000,
+          medicalPaid: 0,
+          mortgageCredit: 320000,
+          filingMethod: 'onestop'
+        }
+      };
+
+      const state = Object.assign({}, PRESETS.single5m, {
+        activePreset: 'single5m',
+        testDonation: 57000,
+        userTouchedDonationSlider: false,
+        selectedGensenBox: '1'
+      });
+
+      const fmtYen = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
+      const fmtSignedYen = (n) => {
+        const v = Math.round(Number(n) || 0);
+        if (v === 0) return '¥0 (No change)';
+        return (v > 0 ? '+' : '−') + '¥' + Math.abs(v).toLocaleString('en-US');
+      };
+      const fmtPct = (r, digits = 3) => (r * 100).toFixed(digits) + '%';
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function syncInputsFromState() {
+        $('input-salary').value = state.salary;
+        $('input-salary-range').value = Math.min(25000000, Math.max(1500000, state.salary));
+        $('salary-man-hint').textContent = (state.salary / 10000).toLocaleString('en-US') + '万円';
+
+        if (state.socialAuto) {
+          state.socialInsurance = Engine.estimateSocialInsurance(state.salary);
+        }
+        $('input-social').value = state.socialInsurance;
+        $('input-social').disabled = state.socialAuto;
+        $('input-social-auto').checked = state.socialAuto;
+        const pct = state.salary > 0 ? ((state.socialInsurance / state.salary) * 100).toFixed(1) : '0.0';
+        $('social-pct-hint').textContent = pct + '% of salary';
+
+        $('input-spouse').value = state.spouseType;
+        $('val-depGeneral').textContent = state.depGeneral;
+        $('val-depSpecific').textContent = state.depSpecific;
+        $('val-depElderlySep').textContent = state.depElderlySep;
+        $('val-depElderlyCohab').textContent = state.depElderlyCohab;
+
+        $('input-ideco').value = state.ideco;
+        $('input-life').value = state.lifeInsurance;
+        $('input-eq').value = state.eqInsurance;
+        $('input-medical').value = state.medicalPaid;
+        $('input-mortgage').value = state.mortgageCredit;
+
+        $('filing-onestop-btn').classList.toggle('active', state.filingMethod === 'onestop');
+        $('filing-taxreturn-btn').classList.toggle('active', state.filingMethod === 'taxreturn');
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
+        });
+      }
+
+      function renderHeroMachine(r26) {
+        const svg = $('hero-machine-svg');
+        const limit = r26.effectiveLimit;
+        $('hero-chip-limit').textContent = fmtYen(limit);
+
+        if (limit <= 2000) {
+          svg.innerHTML = `
+            <rect x="0" y="20" width="680" height="120" rx="12" fill="#FDF1EE" stroke="#F0CEC6"></rect>
+            <text x="340" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#A53821">Your estimated 2026 Furusato Nozei upper limit is ¥0</text>
+            <text x="340" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#4A5568">With your current salary &amp; deductions, Resident Tax Levy (or available credit room) is too low to recover the ¥2,000 fee.</text>
+          `;
+          return;
+        }
+
+        const sim = r26.simulateDonation(limit, state.filingMethod);
+        const total = Math.max(1, limit);
+        const wTotal = 640;
+        const x0 = 20;
+        const barY = 44;
+        const barH = 44;
+
+        const segs = [
+          { label: 'Self-Burden', sub: 'Fixed fee', val: sim.outOfPocket, color: '#C84B31', textColor: '#FFF' },
+          {
+            label: state.filingMethod === 'onestop' ? '① One-Stop Credit' : '① Income Tax Refund',
+            sub: fmtPct(r26.effectiveIncomeTaxRate, 2),
+            val: sim.incomeTaxSaved,
+            color: '#1B365D',
+            textColor: '#FFF'
+          },
+          { label: '② Resident Basic', sub: '10.0%', val: sim.residentBasic, color: '#3E6B9E', textColor: '#FFF' },
+          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2), val: sim.residentSpecial, color: '#2D6A4F', textColor: '#FFF' }
+        ];
+
+        // Visual width with min width for readability
+        let widths = segs.map((s) => Math.max(s.val > 0 ? 34 : 0, (s.val / total) * wTotal));
+        const sumW = widths.reduce((a, b) => a + b, 0);
+        widths = widths.map((w) => (w / sumW) * wTotal);
+
+        let curX = x0;
+        let barsHtml = '';
+        let legendHtml = '';
+        const colW = 160;
+
+        segs.forEach((s, i) => {
+          const w = widths[i];
+          const rx = i === 0 ? 8 : (i === segs.length - 1 ? 8 : 0);
+          barsHtml += `
+            <rect x="${curX.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" rx="${rx > 0 ? 6 : 0}" fill="${s.color}"></rect>
+          `;
+          if (w > 64) {
+            barsHtml += `
+              <text x="${(curX + w / 2).toFixed(1)}" y="${barY + 27}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="${s.textColor}">${fmtYen(s.val)}</text>
+            `;
+          }
+          const lx = x0 + i * colW;
+          legendHtml += `
+            <g transform="translate(${lx}, 116)">
+              <rect x="0" y="2" width="12" height="12" rx="3" fill="${s.color}"></rect>
+              <text x="18" y="12" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A2230">${escapeHtml(s.label)}</text>
+              <text x="18" y="30" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="${s.color}">${fmtYen(s.val)}</text>
+              <text x="18" y="46" font-family="Inter, sans-serif" font-size="10.5" fill="#6B7280">${escapeHtml(s.sub)}</text>
+            </g>
+          `;
+          curX += w;
+        });
+
+        svg.innerHTML = `
+          <text x="${x0}" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4A5568">Total Donation at 2026 Limit: ${fmtYen(limit)}</text>
+          <text x="${x0 + wTotal}" y="24" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#2D6A4F">Tax Recovered: ${fmtYen(sim.totalTaxSaved)}</text>
+          ${barsHtml}
+          ${legendHtml}
+        `;
+      }
+
+      function renderOverDonationChart(r26) {
+        const svg = $('overdonate-svg');
+        const limit = r26.effectiveLimit;
+        const maxD = Math.max(40000, Math.ceil((limit * 1.8) / 10000) * 10000);
+
+        const slider = $('sim-donation-slider');
+        slider.max = maxD;
+        slider.step = maxD > 400000 ? 5000 : 1000;
+
+        if (!state.userTouchedDonationSlider) {
+          state.testDonation = Math.min(maxD, Math.max(0, Math.round(limit / Number(slider.step)) * Number(slider.step)));
+        } else if (state.testDonation > maxD) {
+          state.testDonation = maxD;
+        }
+        slider.value = state.testDonation;
+
+        $('sim-limit-ref').textContent = fmtYen(limit);
+        $('sim-slider-mid').textContent = 'Limit: ' + fmtYen(limit);
+        $('sim-slider-max').textContent = fmtYen(maxD);
+        $('sim-donation-display').textContent = fmtYen(state.testDonation);
+
+        const sim = r26.simulateDonation(state.testDonation, state.filingMethod);
+        const isOver = state.testDonation > limit && state.testDonation > 2000;
+
+        const badge = $('sim-status-badge');
+        badge.className = 'sim-status-badge ' + (isOver ? 'over' : 'safe');
+        if (state.testDonation <= 2000) {
+          badge.textContent = 'Below ¥2,000 minimum threshold';
+        } else if (isOver) {
+          badge.textContent = 'Over Limit by ' + fmtYen(state.testDonation - limit) + ' · Paying extra out of pocket!';
+        } else {
+          badge.textContent = 'Within Limit · ~¥2,000 net cost';
+        }
+
+        $('sim-b1-label').textContent = state.filingMethod === 'onestop' ? 'One-Stop IT-Equiv.' : 'Income Tax Refund';
+        $('sim-b1-val').textContent = fmtYen(sim.incomeTaxSaved);
+        $('sim-b2-val').textContent = fmtYen(sim.residentBasic);
+        $('sim-b3-val').textContent = fmtYen(sim.residentSpecial);
+        $('sim-oop-val').textContent = fmtYen(sim.outOfPocket);
+
+        const oopCard = $('sim-oop-card');
+        oopCard.classList.toggle('oop-over', isOver || sim.outOfPocket > 2400);
+        oopCard.classList.toggle('oop-safe', !(isOver || sim.outOfPocket > 2400));
+
+        $('sim-filing-note').innerHTML = state.filingMethod === 'onestop'
+          ? 'Currently simulating <strong>One-Stop Exception (ワンストップ特例)</strong>. Past the 20% cliff, both the Special Deduction and the Income-Tax-equivalent credit freeze—so every extra ¥1,000 costs <strong>¥900</strong> out of pocket.'
+          : 'Currently simulating <strong>Final Tax Return (確定申告)</strong>. Past the 20% cliff, Resident Tax Special freezes at 20%, so every extra ¥1,000 costs <strong>' + fmtYen(1000 * r26.specialRatio) + '</strong> out of pocket (only Income Tax + 10% Basic continue).';
+
+        // Build SVG line chart of Out-of-Pocket vs Donation
+        const padL = 62, padR = 24, padT = 22, padB = 38;
+        const chartW = 680 - padL - padR;
+        const chartH = 230 - padT - padB;
+
+        const samples = 48;
+        const pts = [];
+        let maxY = 10000;
+        for (let i = 0; i <= samples; i++) {
+          const d = Math.round((maxD * i) / samples);
+          const s = r26.simulateDonation(d, state.filingMethod);
+          pts.push({ d, oop: s.outOfPocket });
+          if (s.outOfPocket > maxY) maxY = s.outOfPocket;
+        }
+        // Include exact limit point for sharp knee
+        if (limit > 0 && limit < maxD) {
+          pts.push({ d: limit, oop: r26.simulateDonation(limit, state.filingMethod).outOfPocket });
+          pts.sort((a, b) => a.d - b.d);
+        }
+        maxY = Math.ceil((maxY * 1.12) / 5000) * 5000;
+
+        const sx = (d) => padL + (d / maxD) * chartW;
+        const sy = (y) => padT + chartH - (y / maxY) * chartH;
+
+        const pathD = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${sx(p.d).toFixed(1)} ${sy(p.oop).toFixed(1)}`).join(' ');
+        const areaD = pathD + ` L ${sx(maxD).toFixed(1)} ${(padT + chartH).toFixed(1)} L ${sx(0).toFixed(1)} ${(padT + chartH).toFixed(1)} Z`;
+
+        const limitX = sx(Math.min(limit, maxD));
+        const curX = sx(state.testDonation);
+        const curY = sy(sim.outOfPocket);
+
+        // Y-axis ticks
+        let gridLines = '';
+        for (let t = 0; t <= 4; t++) {
+          const val = Math.round((maxY * t) / 4);
+          const y = sy(val);
+          gridLines += `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + chartW}" y2="${y.toFixed(1)}" stroke="#E5DFD5" stroke-dasharray="${t === 0 ? '' : '3 3'}"></line>
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B7280">${val === 0 ? '¥0' : '¥' + Math.round(val / 1000) + 'k'}</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          <rect x="${padL}" y="${padT}" width="${Math.max(0, limitX - padL).toFixed(1)}" height="${chartH}" fill="#EDF5F0" opacity="0.65"></rect>
+          <rect x="${limitX.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + chartW - limitX).toFixed(1)}" height="${chartH}" fill="#FDF1EE" opacity="0.65"></rect>
+          ${gridLines}
+          <path d="${areaD}" fill="#1B365D" opacity="0.08"></path>
+          <path d="${pathD}" fill="none" stroke="#1B365D" stroke-width="2.5"></path>
+          <line x1="${limitX.toFixed(1)}" y1="${padT}" x2="${limitX.toFixed(1)}" y2="${padT + chartH}" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="5 4"></line>
+          <text x="${Math.min(padL + chartW - 60, Math.max(padL + 60, limitX)).toFixed(1)}" y="${padT - 6}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2D6A4F">20% Cliff (${fmtYen(limit)})</text>
+          <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="${padT + chartH}" stroke="${isOver ? '#C84B31' : '#1B365D'}" stroke-width="1.2" stroke-dasharray="2 2"></line>
+          <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="${isOver ? '#C84B31' : '#2D6A4F'}" stroke="#FFFFFF" stroke-width="2"></circle>
+          <text x="${padL}" y="${padT + chartH + 24}" font-family="Inter, sans-serif" font-size="11" fill="#6B7280">¥0</text>
+          <text x="${padL + chartW / 2}" y="${padT + chartH + 24}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4A5568">Annual Furusato Nozei Donation Amount</text>
+          <text x="${padL + chartW}" y="${padT + chartH + 24}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B7280">${fmtYen(maxD)}</text>
+          <text x="14" y="${padT + chartH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + chartH / 2})" font-family="Inter, sans-serif" font-size="11" fill="#4A5568">Out-of-Pocket Cost</text>
+        `;
+      }
+
+      function renderGensenDetail(r26) {
+        $('g-val-1').textContent = fmtYen(r26.salaryStep.salary);
+        $('g-val-2').textContent = fmtYen(r26.salaryIncome);
+        $('g-val-3').textContent = fmtYen(r26.totalItDeductions);
+        $('g-val-4').textContent = fmtYen(r26.social);
+
+        const explanations = {
+          '1': `<strong>Box ① 支払金額 (Gross Salary = ${fmtYen(r26.salaryStep.salary)}):</strong> Your total pre-tax salary and bonuses for Jan–Dec. Enter this directly into <em>Annual Gross Salary</em> in the calculator.`,
+          '2': `<strong>Box ② 給与所得控除後の金額 (Salary Income = ${fmtYen(r26.salaryIncome)}):</strong> Your salary after subtracting the automatic Salary Income Deduction (${fmtYen(r26.salaryStep.deduction)}). This is the Step 1 output.`,
+          '3': `<strong>Box ③ 所得控除の額の合計額 (Total Income Tax Deductions = ${fmtYen(r26.totalItDeductions)}):</strong> Sum of your Income Tax deductions (Social Insurance, Basic Deduction ${fmtYen(r26.basic.it)}, Spouse, Dependents, iDeCo, Insurance). Remember: Resident Tax deductions (${fmtYen(r26.totalRtDeductions)}) are smaller!`,
+          '4': `<strong>Box ④ 社会保険料等の金額 (Social Insurance = ${fmtYen(r26.social)}):</strong> Total Health Insurance, Pension, and Employment Insurance withheld—plus any iDeCo paid via salary deduction. Uncheck Auto-estimate in the calculator to enter this exact number.`
+        };
+
+        document.querySelectorAll('.gensen-cell').forEach((cell) => {
+          const isSel = cell.dataset.gensen === state.selectedGensenBox;
+          cell.classList.toggle('selected', isSel);
+          cell.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        });
+        $('gensen-detail').innerHTML = explanations[state.selectedGensenBox];
+      }
+
+      function renderAll() {
+        syncInputsFromState();
+        const { y2026: r26, y2025: r25 } = Engine.calculateAll(state);
+
+        // Topbar & Inspector
+        $('topbar-limit').textContent = fmtYen(r26.effectiveLimit);
+        $('insp-limit').textContent = fmtYen(r26.effectiveLimit);
+        $('insp-safe').textContent = fmtYen(r26.safeTarget);
+        $('insp-bracket').textContent = Math.round(r26.marginalRate * 100) + '%';
+        $('wf-salary-income').textContent = fmtYen(r26.salaryIncome);
+        $('wf-rt-levy').textContent = fmtYen(r26.residentTaxLevy);
+        $('wf-special-cap').textContent = fmtYen(r26.specialCap);
+
+        const delta26 = r26.effectiveLimit - r25.effectiveLimit;
+        $('wf-delta').textContent = fmtSignedYen(delta26);
+        $('checklist-safe').textContent = fmtYen(r26.safeTarget);
+
+        // Hero Machine
+        renderHeroMachine(r26);
+
+        // Step 1
+        $('s1-salary-inline').textContent = fmtYen(r26.salaryStep.salary);
+        $('s1-ded-inline').textContent = fmtYen(r26.salaryStep.deduction);
+        $('s1-income-inline').textContent = fmtYen(r26.salaryIncome);
+        $('s1-f-salary').textContent = fmtYen(r26.salaryStep.salary);
+        $('s1-f-ded').textContent = fmtYen(r26.salaryStep.deduction);
+        $('s1-f-income').textContent = fmtYen(r26.salaryIncome);
+        $('s1-bracket-note').textContent = 'Active 2026 tier: ' + r26.salaryStep.formulaText + '.';
+        document.querySelectorAll('#s1-bracket-tbody tr').forEach((tr) => {
+          tr.classList.toggle('active-row', Number(tr.dataset.tier) === r26.salaryStep.tierIndex);
+        });
+
+        // Step 2
+        $('s2-it-basic-inline').textContent = fmtYen(r26.basic.it);
+        $('s2-rt-basic-inline').textContent = fmtYen(r26.basic.rt);
+        const dedTbody = $('s2-deductions-tbody');
+        let rowsHtml = '';
+        r26.deductionItems.forEach((item) => {
+          if (item.it === 0 && item.rt === 0 && item.name !== 'Basic Deduction' && item.name !== 'Social Insurance') return;
+          rowsHtml += `
+            <tr>
+              <td>${escapeHtml(item.name)} <span class="jp">(${escapeHtml(item.jp)})</span></td>
+              <td class="num mono">${fmtYen(item.it)}</td>
+              <td class="num mono">${fmtYen(item.rt)}</td>
+              <td class="num mono">${item.diff > 0 ? fmtYen(item.diff) : '—'}</td>
+            </tr>
+          `;
+        });
+        rowsHtml += `
+          <tr class="active-row">
+            <td>Total Deductions <span class="jp">(所得控除合計)</span></td>
+            <td class="num mono">${fmtYen(r26.totalItDeductions)}</td>
+            <td class="num mono">${fmtYen(r26.totalRtDeductions)}</td>
+            <td class="num mono">${fmtYen(r26.personalDiffSum)}</td>
+          </tr>
+        `;
+        dedTbody.innerHTML = rowsHtml;
+
+        $('s2-rt-taxable').textContent = fmtYen(r26.rtTaxableIncome);
+        $('s2-it-taxable').textContent = fmtYen(r26.itTaxableIncome);
+        renderGensenDetail(r26);
+
+        // Step 3
+        $('s3-rt-taxable').textContent = fmtYen(r26.rtTaxableIncome);
+        $('s3-adj').textContent = fmtYen(r26.adjustmentDeduction);
+        $('s3-levy').textContent = fmtYen(r26.residentTaxLevy);
+        $('s3-note').innerHTML = `Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>${fmtYen(r26.specialCap)}</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)`;
+
+        // Step 4
+        $('s4-it-taxable-inline').textContent = fmtYen(r26.itTaxableIncome);
+        $('s4-rate-inline').textContent = Math.round(r26.marginalRate * 100) + '%';
+        $('s4-eff-rate-inline').textContent = fmtPct(r26.effectiveIncomeTaxRate, 3);
+        $('s4-spec-ratio-inline').textContent = fmtPct(r26.specialRatio, 3);
+
+        document.querySelectorAll('#s4-bracket-bar .bracket-seg').forEach((seg) => {
+          const r = Number(seg.dataset.rate);
+          seg.classList.toggle('current', r === r26.marginalRate);
+          seg.classList.toggle('passed', r < r26.marginalRate);
+        });
+        document.querySelectorAll('#s4-rates-tbody tr').forEach((tr) => {
+          tr.classList.toggle('active-row', Number(tr.dataset.rate) === r26.marginalRate);
+        });
+
+        // Step 5
+        $('s5-cap').textContent = fmtYen(r26.specialCap);
+        $('s5-ratio').textContent = fmtPct(r26.specialRatio, 3);
+        $('s5-limit').textContent = fmtYen(r26.formulaLimit);
+        const cap30 = Math.floor(r26.salaryIncome * 0.30);
+        $('s5-guardrail-note').textContent = r26.formulaLimit === cap30 && cap30 > 0
+          ? `Statutory 30% total-income guardrail (${fmtYen(cap30)}) is binding for your profile.`
+          : `Statutory 30%/40% total-income guardrails checked (30% of Salary Income = ${fmtYen(cap30)}, so the 20% Special Deduction cap is the binding limit).`;
+
+        renderOverDonationChart(r26);
+
+        // Step 6: 2025 vs 2026
+        $('c2025-limit').textContent = fmtYen(r25.effectiveLimit);
+        $('c2025-basic').textContent = fmtYen(r25.basic.it);
+        $('c2025-rate').textContent = Math.round(r25.marginalRate * 100) + '%';
+        $('c2025-ratio').textContent = fmtPct(r25.specialRatio, 3);
+        $('c2025-levy').textContent = fmtYen(r25.residentTaxLevy);
+
+        $('c2026-limit').textContent = fmtYen(r26.effectiveLimit);
+        $('c2026-basic').textContent = fmtYen(r26.basic.it);
+        $('c2026-rate').textContent = Math.round(r26.marginalRate * 100) + '%';
+        $('c2026-ratio').textContent = fmtPct(r26.specialRatio, 3);
+        $('c2026-levy').textContent = fmtYen(r26.residentTaxLevy);
+
+        const diffBadge = $('c-diff-badge');
+        diffBadge.textContent = fmtSignedYen(delta26);
+        diffBadge.className = 'chip ' + (delta26 < 0 ? 'vermilion' : (delta26 > 0 ? 'sage' : ''));
+
+        const reformBox = $('reform-insight-box');
+        if (delta26 < 0 && r26.marginalRate < r25.marginalRate) {
+          reformBox.className = 'callout warn';
+          $('reform-insight-title').textContent = `2026 Reform Lowered Your Limit by ${fmtYen(Math.abs(delta26))}`;
+          $('reform-insight-text').textContent = `Because the 2026 Basic Deduction expanded from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, your Income Tax bracket dropped from ${Math.round(r25.marginalRate * 100)}% to ${Math.round(r26.marginalRate * 100)}%. You pay less Income Tax overall (higher take-home pay!), but your Resident Tax Special Ratio rose from ${fmtPct(r25.specialRatio, 3)} to ${fmtPct(r26.specialRatio, 3)}, shrinking your Furusato Nozei ceiling.`;
+        } else if (delta26 < 0) {
+          reformBox.className = 'callout warn';
+          $('reform-insight-title').textContent = `2026 Reform Lowered Your Limit by ${fmtYen(Math.abs(delta26))}`;
+          $('reform-insight-text').textContent = `For gross salaries under ¥2,200,000, the higher ¥740,000 Salary Income Deduction lowers both Income Tax and Resident Tax, reducing your Resident Tax Levy and Furusato Nozei limit.`;
+        } else {
+          reformBox.className = 'callout good';
+          $('reform-insight-title').textContent = 'Your 2026 Limit Is Unchanged from 2025';
+          $('reform-insight-text').textContent = `Although the 2026 Income Tax Basic Deduction rose from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, your marginal Income Tax bracket stayed at ${Math.round(r26.marginalRate * 100)}% and your Resident Tax Levy stayed at ${fmtYen(r26.residentTaxLevy)}, so your Furusato Nozei ceiling didn't drop.`;
+        }
+
+        // Step 6: Filing Method & Mortgage Credit
+        $('filing-onestop-limit').textContent = fmtYen(r26.oneStopLimit);
+        $('filing-taxreturn-limit').textContent = fmtYen(r26.taxReturnLimit);
+        $('filing-card-onestop').classList.toggle('highlight', state.filingMethod === 'onestop');
+        $('filing-card-taxreturn').classList.toggle('highlight', state.filingMethod === 'taxreturn');
+
+        const mortBox = $('mortgage-insight-box');
+        if (state.mortgageCredit > 0) {
+          const m = r26.mortgage;
+          const diff = r26.oneStopLimit - r26.taxReturnLimit;
+          if (diff > 1000) {
+            mortBox.className = 'callout warn';
+            $('mortgage-insight-title').textContent = `Mortgage Credit Alert: One-Stop Saves ${fmtYen(diff)} More Limit Than Tax Return`;
+            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} Housing Loan Credit already wipes out your ${fmtYen(m.baseIncomeTax)} Income Tax and spills ${fmtYen(m.rtMortgageUsed0)} into Resident Tax (cap ${fmtYen(m.rtMortgageCap0)}). Filing a Final Tax Return reduces Income Tax first, wasting mortgage credit and shrinking your limit to ${fmtYen(r26.taxReturnLimit)}. Using One-Stop Exception keeps your full ${fmtYen(r26.oneStopLimit)} limit!`;
+          } else {
+            mortBox.className = 'callout good';
+            $('mortgage-insight-title').textContent = 'Mortgage Credit Compatible with Both Filing Methods';
+            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} Housing Loan Credit (${fmtYen(m.itMortgageUsed0)} on Income Tax, ${fmtYen(m.rtMortgageUsed0)} spillover to Resident Tax vs. ${fmtYen(m.rtMortgageCap0)} cap) still leaves enough tax room for your full ${fmtYen(r26.effectiveLimit)} Furusato Nozei limit.`;
+          }
+        } else {
+          mortBox.className = 'callout info';
+          $('mortgage-insight-title').textContent = 'No Housing Loan Deduction Entered';
+          $('mortgage-insight-text').textContent = 'Without a Housing Loan Credit, One-Stop Exception and Final Tax Return produce the same upper limit. Try clicking the "Homeowner ¥7.0M" preset at the top (or entering a mortgage credit in the Detailed tab) to see how the two methods diverge.';
+        }
+      }
+
+      // Event Wiring
+      function clearActivePreset() {
+        state.activePreset = null;
+      }
+
+      $('input-salary').addEventListener('input', (e) => {
+        clearActivePreset();
+        state.salary = Math.max(0, Number(e.target.value) || 0);
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
+      $('input-salary-range').addEventListener('input', (e) => {
+        clearActivePreset();
+        state.salary = Number(e.target.value) || 0;
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
+      $('input-social').addEventListener('input', (e) => {
+        clearActivePreset();
+        state.socialAuto = false;
+        state.socialInsurance = Math.max(0, Number(e.target.value) || 0);
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
+      $('input-social-auto').addEventListener('change', (e) => {
+        clearActivePreset();
+        state.socialAuto = e.target.checked;
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
+      $('input-spouse').addEventListener('change', (e) => {
+        clearActivePreset();
+        state.spouseType = e.target.value;
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-dep]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearActivePreset();
+          const key = btn.dataset.dep;
+          const delta = Number(btn.dataset.delta);
+          state[key] = Math.min(10, Math.max(0, state[key] + delta));
+          state.userTouchedDonationSlider = false;
+          renderAll();
+        });
+      });
+
+      ['ideco', 'life', 'eq', 'medical', 'mortgage'].forEach((shortKey) => {
+        const map = {
+          ideco: 'ideco',
+          life: 'lifeInsurance',
+          eq: 'eqInsurance',
+          medical: 'medicalPaid',
+          mortgage: 'mortgageCredit'
+        };
+        $('input-' + shortKey).addEventListener('input', (e) => {
+          clearActivePreset();
+          state[map[shortKey]] = Math.max(0, Number(e.target.value) || 0);
+          if (shortKey === 'medical' && state.medicalPaid > 100000) {
+            state.filingMethod = 'taxreturn';
+          }
+          state.userTouchedDonationSlider = false;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-filing]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filingMethod = btn.dataset.filing;
+          renderAll();
+        });
+      });
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.preset;
+          Object.assign(state, PRESETS[key], {
+            activePreset: key,
+            userTouchedDonationSlider: false
+          });
+          renderAll();
+        });
+      });
+
+      // Over-donation slider
+      $('sim-donation-slider').addEventListener('input', (e) => {
+        state.testDonation = Number(e.target.value) || 0;
+        state.userTouchedDonationSlider = true;
+        const { y2026 } = Engine.calculateAll(state);
+        renderOverDonationChart(y2026);
+      });
+
+      // Gensen Choshuhyo tabs
+      document.querySelectorAll('.gensen-cell').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          state.selectedGensenBox = cell.dataset.gensen;
+          const { y2026 } = Engine.calculateAll(state);
+          renderGensenDetail(y2026);
+        });
+      });
+
+      // Inspector tabs
+      document.querySelectorAll('.inspector-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.inspector-tab').forEach((t) => {
+            const active = t.dataset.tab === target;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          $('pane-quick').classList.toggle('active', target === 'quick');
+          $('pane-detail').classList.toggle('active', target === 'detail');
+        });
+      });
+
+      // Mobile drawer
+      function setDrawer(open) {
+        $('calculator-inspector').classList.toggle('open', open);
+        $('inspector-backdrop').classList.toggle('open', open);
+        $('open-inspector-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      $('open-inspector-btn').addEventListener('click', () => setDrawer(true));
+      $('close-inspector-btn').addEventListener('click', () => setDrawer(false));
+      $('inspector-backdrop').addEventListener('click', () => setDrawer(false));
+
+      // Quizzes
+      const QUIZ_EXPLANATIONS = {
+        '1': {
+          correct: 'Spot on! Because Person B gets a 10.21% Income Tax refund instead of 5.105%, Resident Tax Special only has to cover 79.79% (vs. 84.895%). Dividing the same ¥47,100 cap by a smaller denominator yields a higher limit (~¥61,030 vs. ~¥57,480).',
+          wrong: 'Not quite — counterintuitively, Person B (10% bracket) has the higher limit! Because Income Tax absorbs 10.21% instead of 5.105%, the 20% Resident Tax Special cap covers a smaller fraction (79.79% vs. 84.895%), allowing a larger total donation.'
+        },
+        '2': {
+          correct: 'Exactly right! One-Stop Exception leaves your Income Tax untouched so your full mortgage credit applies first, then deducts Furusato Nozei from your remaining Resident Tax.',
+          wrong: 'Careful! Filing a Final Tax Return lowers Income Tax first, pushing more mortgage credit into Resident Tax—where it is already blocked by the ¥97,500 cap. One-Stop Exception avoids that trap.'
+        }
+      };
+
+      document.querySelectorAll('.quiz-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const qid = opt.dataset.quiz;
+          const isCorrect = opt.dataset.correct === 'true';
+          const card = $('quiz-' + qid);
+          card.querySelectorAll('.quiz-opt').forEach((b) => {
+            b.classList.remove('correct', 'wrong');
+          });
+          opt.classList.add(isCorrect ? 'correct' : 'wrong');
+          const fb = $('quiz-' + qid + '-feedback');
+          fb.textContent = QUIZ_EXPLANATIONS[qid][isCorrect ? 'correct' : 'wrong'];
+          fb.classList.add('visible');
+        });
+      });
+
+      // Copy summary
+      $('copy-summary-btn').addEventListener('click', () => {
+        const { y2026: r26, y2025: r25 } = Engine.calculateAll(state);
+        const text = [
+          '2026 (Reiwa 8) Furusato Nozei Upper Limit Estimate',
+          `Gross Salary: ${fmtYen(r26.salaryStep.salary)}`,
+          `Salary Income: ${fmtYen(r26.salaryIncome)}`,
+          `Resident Tax Levy: ${fmtYen(r26.residentTaxLevy)} (20% Cap: ${fmtYen(r26.specialCap)})`,
+          `Marginal Income Tax Rate: ${Math.round(r26.marginalRate * 100)}% (Special Ratio: ${fmtPct(r26.specialRatio, 3)})`,
+          `Filing Method: ${state.filingMethod === 'onestop' ? 'One-Stop Exception' : 'Final Tax Return'}`,
+          `2026 Estimated Upper Limit: ${fmtYen(r26.effectiveLimit)} (Safe Target: ${fmtYen(r26.safeTarget)})`,
+          `2025 Equivalent Limit: ${fmtYen(r25.effectiveLimit)}`
+        ].join('\n');
+
+        const btn = $('copy-summary-btn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied to Clipboard ✓';
+            setTimeout(() => { btn.textContent = 'Copy Calculation Summary'; }, 1800);
+          });
+        } else {
+          btn.textContent = 'Summary Ready';
+          setTimeout(() => { btn.textContent = 'Copy Calculation Summary'; }, 1800);
+        }
+      });
+
+      // Active chapter highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll('.chapter-nav a'));
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach((s) => io.observe(s));
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
