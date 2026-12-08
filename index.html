@@ -8,14 +8,20 @@
   <meta property="og:title" content="Furusato Nozei Upper Limit — Interactive 2026 Calculation Tutorial">
   <meta property="og:description" content="Learn every step of Japan's Furusato Nozei upper-limit formula interactively with your own numbers, updated for the 2026 (Reiwa 8) tax reform.">
   <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: light dark;
+
       --bg-paper: #FAF8F4;
       --bg-surface: #FFFFFF;
       --bg-tinted: #F3EFE8;
+      --bg-topbar: rgba(250, 248, 244, 0.94);
+      --bg-input: #FFFFFF;
+      --bg-highlight-grad: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
       --bg-indigo-tint: #EEF2F7;
       --bg-sage-tint: #EDF5F0;
       --bg-vermilion-tint: #FDF1EE;
@@ -28,6 +34,7 @@
       --indigo: #1B365D;
       --indigo-light: #2B5187;
       --indigo-soft: #DCE5F2;
+      --indigo-fill: #1B365D;
       --vermilion: #C84B31;
       --vermilion-dark: #A53821;
       --sage: #2D6A4F;
@@ -35,6 +42,14 @@
       --amber: #B4690E;
       --border: #E5DFD5;
       --border-strong: #D2C8B9;
+      --border-sage: #C3DFCE;
+      --border-vermilion: #F0CEC6;
+      --border-amber: #EED5A3;
+
+      --svg-self: #C84B31;
+      --svg-b1: #1B365D;
+      --svg-b2: #3E6B9E;
+      --svg-b3: #2D6A4F;
 
       --shadow-sm: 0 1px 2px rgba(26, 34, 48, 0.04);
       --shadow-md: 0 6px 20px rgba(27, 54, 93, 0.06), 0 1px 3px rgba(26, 34, 48, 0.04);
@@ -49,6 +64,49 @@
       --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 
       --topbar-h: 60px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-paper: #11151B;
+        --bg-surface: #181E27;
+        --bg-tinted: #202733;
+        --bg-topbar: rgba(17, 21, 27, 0.92);
+        --bg-input: #131820;
+        --bg-highlight-grad: linear-gradient(180deg, #1B2330 0%, #161D28 100%);
+        --bg-indigo-tint: #1C2A3E;
+        --bg-sage-tint: #152921;
+        --bg-vermilion-tint: #331D1A;
+        --bg-amber-tint: #2E2312;
+
+        --ink-primary: #F2EFE9;
+        --ink-secondary: #BCC4D0;
+        --ink-muted: #8C96A6;
+
+        --indigo: #8AB4F8;
+        --indigo-light: #A8C7FA;
+        --indigo-soft: #2C4160;
+        --indigo-fill: #1F3A61;
+        --vermilion: #E87A64;
+        --vermilion-dark: #F28B76;
+        --sage: #57B889;
+        --sage-light: #6FC99E;
+        --amber: #F0B45A;
+        --border: #2A3342;
+        --border-strong: #3B4659;
+        --border-sage: #274D3C;
+        --border-vermilion: #592F2A;
+        --border-amber: #57411F;
+
+        --svg-self: #D9624B;
+        --svg-b1: #2F588F;
+        --svg-b2: #4D82BD;
+        --svg-b3: #348562;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.2);
+        --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
+      }
     }
 
     *, *::before, *::after {
@@ -102,7 +160,7 @@
       top: 0;
       z-index: 50;
       height: var(--topbar-h);
-      background: rgba(250, 248, 244, 0.94);
+      background: var(--bg-topbar);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -183,7 +241,7 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
-      background: var(--indigo);
+      background: var(--indigo-fill);
       color: #FFFFFF;
       padding: 6px 14px;
       border-radius: 999px;
@@ -482,12 +540,12 @@
 
     .term.result-sage {
       background: var(--bg-sage-tint);
-      border-color: #C3DFCE;
+      border-color: var(--border-sage);
     }
 
     .term.result-vermilion {
       background: var(--bg-vermilion-tint);
-      border-color: #F0CEC6;
+      border-color: var(--border-vermilion);
     }
 
     .term-label {
@@ -597,12 +655,12 @@
 
     .callout.warn {
       background: var(--bg-vermilion-tint);
-      border-color: #F0CEC6;
+      border-color: var(--border-vermilion);
     }
 
     .callout.good {
       background: var(--bg-sage-tint);
-      border-color: #C3DFCE;
+      border-color: var(--border-sage);
     }
 
     .callout-title {
@@ -665,7 +723,7 @@
     .gensen-cell {
       border-right: 1px solid var(--ink-primary);
       padding: 10px 12px;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       text-align: left;
       cursor: pointer;
       transition: background-color 0.15s;
@@ -691,7 +749,7 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 700;
-      background: var(--indigo);
+      background: var(--indigo-fill);
       color: #FFF;
       width: 18px;
       height: 18px;
@@ -756,7 +814,7 @@
       font-weight: 600;
       color: var(--ink-secondary);
       background: var(--bg-tinted);
-      border-right: 1px solid #FFFFFF;
+      border-right: 1px solid var(--bg-surface);
       transition: background-color 0.2s, color 0.2s;
       position: relative;
     }
@@ -771,7 +829,7 @@
     }
 
     .bracket-seg.current {
-      background: var(--indigo);
+      background: var(--indigo-fill);
       color: #FFFFFF;
     }
 
@@ -931,7 +989,7 @@
 
     .sim-metric.oop-over {
       background: var(--bg-vermilion-tint);
-      border-color: #F0CEC6;
+      border-color: var(--border-vermilion);
     }
 
     .sim-metric.oop-over .sim-metric-val {
@@ -940,7 +998,7 @@
 
     .sim-metric.oop-safe {
       background: var(--bg-sage-tint);
-      border-color: #C3DFCE;
+      border-color: var(--border-sage);
     }
 
     .sim-metric.oop-safe .sim-metric-val {
@@ -964,7 +1022,7 @@
 
     .compare-card.highlight {
       border-color: var(--indigo);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
+      background: var(--bg-highlight-grad);
     }
 
     .compare-card-head {
@@ -1018,7 +1076,7 @@
     }
 
     .inspector-hero {
-      background: var(--indigo);
+      background: var(--indigo-fill);
       color: #FFFFFF;
       padding: 18px 20px;
     }
@@ -1148,7 +1206,7 @@
       font-family: var(--font-mono);
       font-size: 0.9rem;
       color: var(--ink-primary);
-      background: #FFFFFF;
+      background: var(--bg-input);
     }
 
     select {
@@ -1238,7 +1296,7 @@
       height: 26px;
       border-radius: 5px;
       border: 1px solid var(--border-strong);
-      background: #FFF;
+      background: var(--bg-surface);
       font-weight: 700;
       color: var(--ink-primary);
       cursor: pointer;
@@ -1279,7 +1337,7 @@
     }
 
     .seg-btn.active {
-      background: #FFFFFF;
+      background: var(--bg-surface);
       color: var(--indigo);
       box-shadow: var(--shadow-sm);
     }
@@ -1295,7 +1353,7 @@
       padding: 7px 10px;
       border-radius: var(--radius-sm);
       background: var(--bg-amber-tint);
-      border: 1px solid #EED5A3;
+      border: 1px solid var(--border-amber);
       color: var(--amber);
       font-size: 0.76rem;
       line-height: 1.4;
@@ -3104,9 +3162,9 @@
 
         if (limit <= 2000) {
           svg.innerHTML = `
-            <rect x="0" y="20" width="680" height="120" rx="12" fill="#FDF1EE" stroke="#F0CEC6"></rect>
-            <text x="340" y="72" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="15" font-weight="600" fill="#A53821">Your estimated 2026 Furusato Nozei upper limit is ¥0</text>
-            <text x="340" y="98" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="13" fill="#4A5568">With your current salary &amp; deductions, Resident Tax Levy (or available credit room) is too low to recover the ¥2,000 fee.</text>
+            <rect x="0" y="20" width="680" height="120" rx="12" fill="var(--bg-vermilion-tint)" stroke="var(--border-vermilion)"></rect>
+            <text x="340" y="72" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="15" font-weight="600" fill="var(--vermilion-dark)">Your estimated 2026 Furusato Nozei upper limit is ¥0</text>
+            <text x="340" y="98" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="13" fill="var(--ink-secondary)">With your current salary &amp; deductions, Resident Tax Levy (or available credit room) is too low to recover the ¥2,000 fee.</text>
           `;
           return;
         }
@@ -3119,18 +3177,19 @@
         const barH = 44;
 
         const segs = [
-          { label: 'Self-Burden', sub: 'Fixed fee', val: sim.outOfPocket, color: '#C84B31', textColor: '#FFF' },
+          { label: 'Self-Burden', sub: 'Fixed fee', val: sim.outOfPocket, barColor: 'var(--svg-self)', valColor: 'var(--vermilion)', textColor: '#FFFFFF' },
           {
             label: state.filingMethod === 'onestop' ? '① One-Stop (Resident)' : '① National Income Tax',
             sub: state.filingMethod === 'onestop'
               ? fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · via Resident Tax'
               : fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · Cash Refund',
             val: sim.incomeTaxSaved,
-            color: '#1B365D',
-            textColor: '#FFF'
+            barColor: 'var(--svg-b1)',
+            valColor: 'var(--indigo)',
+            textColor: '#FFFFFF'
           },
-          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, color: '#3E6B9E', textColor: '#FFF' },
-          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2) + ' · Local Tax', val: sim.residentSpecial, color: '#2D6A4F', textColor: '#FFF' }
+          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, barColor: 'var(--svg-b2)', valColor: 'var(--indigo-light)', textColor: '#FFFFFF' },
+          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2) + ' · Local Tax', val: sim.residentSpecial, barColor: 'var(--svg-b3)', valColor: 'var(--sage)', textColor: '#FFFFFF' }
         ];
 
         $('hero-machine-note').innerHTML = state.filingMethod === 'onestop'
@@ -3151,7 +3210,7 @@
           const w = widths[i];
           const rx = i === 0 ? 8 : (i === segs.length - 1 ? 8 : 0);
           barsHtml += `
-            <rect x="${curX.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" rx="${rx > 0 ? 6 : 0}" fill="${s.color}"></rect>
+            <rect x="${curX.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" rx="${rx > 0 ? 6 : 0}" fill="${s.barColor}"></rect>
           `;
           if (w > 64) {
             barsHtml += `
@@ -3161,18 +3220,18 @@
           const lx = x0 + i * colW;
           legendHtml += `
             <g transform="translate(${lx}, 116)">
-              <rect x="0" y="2" width="12" height="12" rx="3" fill="${s.color}"></rect>
-              <text x="18" y="12" font-family="Google Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1A2230">${escapeHtml(s.label)}</text>
-              <text x="18" y="30" font-family="Google Sans Code, monospace" font-size="12.5" font-weight="700" fill="${s.color}">${fmtYen(s.val)}</text>
-              <text x="18" y="46" font-family="Google Sans, sans-serif" font-size="10.5" fill="#6B7280">${escapeHtml(s.sub)}</text>
+              <rect x="0" y="2" width="12" height="12" rx="3" fill="${s.barColor}"></rect>
+              <text x="18" y="12" font-family="Google Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">${escapeHtml(s.label)}</text>
+              <text x="18" y="30" font-family="Google Sans Code, monospace" font-size="12.5" font-weight="700" fill="${s.valColor}">${fmtYen(s.val)}</text>
+              <text x="18" y="46" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">${escapeHtml(s.sub)}</text>
             </g>
           `;
           curX += w;
         });
 
         svg.innerHTML = `
-          <text x="${x0}" y="24" font-family="Google Sans, sans-serif" font-size="12" font-weight="600" fill="#4A5568">Total Donation at 2026 Limit: ${fmtYen(limit)}</text>
-          <text x="${x0 + wTotal}" y="24" text-anchor="end" font-family="Google Sans Code, monospace" font-size="12" font-weight="600" fill="#2D6A4F">Tax Recovered: ${fmtYen(sim.totalTaxSaved)}</text>
+          <text x="${x0}" y="24" font-family="Google Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink-secondary)">Total Donation at 2026 Limit: ${fmtYen(limit)}</text>
+          <text x="${x0 + wTotal}" y="24" text-anchor="end" font-family="Google Sans Code, monospace" font-size="12" font-weight="600" fill="var(--sage)">Tax Recovered: ${fmtYen(sim.totalTaxSaved)}</text>
           ${barsHtml}
           ${legendHtml}
         `;
@@ -3263,25 +3322,25 @@
           const val = Math.round((maxY * t) / 4);
           const y = sy(val);
           gridLines += `
-            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + chartW}" y2="${y.toFixed(1)}" stroke="#E5DFD5" stroke-dasharray="${t === 0 ? '' : '3 3'}"></line>
-            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Google Sans Code, monospace" font-size="10" fill="#6B7280">${val === 0 ? '¥0' : '¥' + Math.round(val / 1000) + 'k'}</text>
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + chartW}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${t === 0 ? '' : '3 3'}"></line>
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Google Sans Code, monospace" font-size="10" fill="var(--ink-muted)">${val === 0 ? '¥0' : '¥' + Math.round(val / 1000) + 'k'}</text>
           `;
         }
 
         svg.innerHTML = `
-          <rect x="${padL}" y="${padT}" width="${Math.max(0, limitX - padL).toFixed(1)}" height="${chartH}" fill="#EDF5F0" opacity="0.65"></rect>
-          <rect x="${limitX.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + chartW - limitX).toFixed(1)}" height="${chartH}" fill="#FDF1EE" opacity="0.65"></rect>
+          <rect x="${padL}" y="${padT}" width="${Math.max(0, limitX - padL).toFixed(1)}" height="${chartH}" fill="var(--bg-sage-tint)" opacity="0.7"></rect>
+          <rect x="${limitX.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + chartW - limitX).toFixed(1)}" height="${chartH}" fill="var(--bg-vermilion-tint)" opacity="0.7"></rect>
           ${gridLines}
-          <path d="${areaD}" fill="#1B365D" opacity="0.08"></path>
-          <path d="${pathD}" fill="none" stroke="#1B365D" stroke-width="2.5"></path>
-          <line x1="${limitX.toFixed(1)}" y1="${padT}" x2="${limitX.toFixed(1)}" y2="${padT + chartH}" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="5 4"></line>
-          <text x="${Math.min(padL + chartW - 60, Math.max(padL + 60, limitX)).toFixed(1)}" y="${padT - 6}" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="600" fill="#2D6A4F">20% Cliff (${fmtYen(limit)})</text>
-          <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="${padT + chartH}" stroke="${isOver ? '#C84B31' : '#1B365D'}" stroke-width="1.2" stroke-dasharray="2 2"></line>
-          <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="${isOver ? '#C84B31' : '#2D6A4F'}" stroke="#FFFFFF" stroke-width="2"></circle>
-          <text x="${padL}" y="${padT + chartH + 24}" font-family="Google Sans, sans-serif" font-size="11" fill="#6B7280">¥0</text>
-          <text x="${padL + chartW / 2}" y="${padT + chartH + 24}" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" fill="#4A5568">Annual Furusato Nozei Donation Amount</text>
-          <text x="${padL + chartW}" y="${padT + chartH + 24}" text-anchor="end" font-family="Google Sans Code, monospace" font-size="10.5" fill="#6B7280">${fmtYen(maxD)}</text>
-          <text x="14" y="${padT + chartH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + chartH / 2})" font-family="Google Sans, sans-serif" font-size="11" fill="#4A5568">Out-of-Pocket Cost</text>
+          <path d="${areaD}" fill="var(--indigo)" opacity="0.12"></path>
+          <path d="${pathD}" fill="none" stroke="var(--indigo)" stroke-width="2.5"></path>
+          <line x1="${limitX.toFixed(1)}" y1="${padT}" x2="${limitX.toFixed(1)}" y2="${padT + chartH}" stroke="var(--sage)" stroke-width="1.8" stroke-dasharray="5 4"></line>
+          <text x="${Math.min(padL + chartW - 60, Math.max(padL + 60, limitX)).toFixed(1)}" y="${padT - 6}" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" font-weight="600" fill="var(--sage)">20% Cliff (${fmtYen(limit)})</text>
+          <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="${padT + chartH}" stroke="${isOver ? 'var(--vermilion)' : 'var(--indigo)'}" stroke-width="1.2" stroke-dasharray="2 2"></line>
+          <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="${isOver ? 'var(--vermilion)' : 'var(--sage)'}" stroke="var(--bg-surface)" stroke-width="2"></circle>
+          <text x="${padL}" y="${padT + chartH + 24}" font-family="Google Sans, sans-serif" font-size="11" fill="var(--ink-muted)">¥0</text>
+          <text x="${padL + chartW / 2}" y="${padT + chartH + 24}" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">Annual Furusato Nozei Donation Amount</text>
+          <text x="${padL + chartW}" y="${padT + chartH + 24}" text-anchor="end" font-family="Google Sans Code, monospace" font-size="10.5" fill="var(--ink-muted)">${fmtYen(maxD)}</text>
+          <text x="14" y="${padT + chartH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + chartH / 2})" font-family="Google Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">Out-of-Pocket Cost</text>
         `;
       }
 
