@@ -1284,6 +1284,53 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .seg-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .filing-lock-note {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-amber-tint);
+      border: 1px solid #EED5A3;
+      color: var(--amber);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .filing-lock-note.visible {
+      display: block;
+    }
+
+    .hero-filing-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-filing-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .hero-filing-bar .seg-control {
+      flex: 1 1 240px;
+      min-width: 0;
+      max-width: 340px;
+    }
+
     .inspector-footer {
       border-top: 1px solid var(--border);
       background: var(--bg-paper);
@@ -1597,6 +1644,14 @@
             <h2 class="diagram-title" style="font-size:1.18rem;">The ¥2,000 Out-of-Pocket Machine (At Your Limit)</h2>
             <p class="diagram-subtitle">How a <span class="chip" id="hero-chip-limit">¥57,480</span> donation is paid back by your taxes</p>
           </div>
+          <div class="hero-filing-bar">
+            <span class="hero-filing-label">Filing Method <span class="jp">(申告方法)</span></span>
+            <div class="seg-control" role="group" aria-label="Filing method (Hero)">
+              <button type="button" class="seg-btn active" id="hero-filing-onestop-btn" data-filing="onestop">One-Stop (ワンストップ)</button>
+              <button type="button" class="seg-btn" id="hero-filing-taxreturn-btn" data-filing="taxreturn">Tax Return (確定申告)</button>
+            </div>
+          </div>
+          <div class="filing-lock-note" id="hero-filing-lock-note" style="margin-top:0;margin-bottom:12px;"></div>
           <svg id="hero-machine-svg" class="svg-responsive" viewBox="0 0 680 182" role="img" aria-label="Diagram breaking down a Furusato Nozei donation into 2,000 yen out of pocket and three tax deduction buckets"></svg>
           <p class="formula-note" id="hero-machine-note">
             Every yen above ¥2,000 comes back via <strong>three tax buckets</strong>—until Bucket ③ hits its hard statutory ceiling of <strong>20% of your Resident Tax Income Levy</strong>.
@@ -2097,7 +2152,7 @@
               <span>¥</span>
               <input type="number" id="input-salary" min="0" max="100000000" step="100000" value="5000000">
             </div>
-            <input type="range" id="input-salary-range" min="1500000" max="25000000" step="100000" value="5000000" aria-label="Annual Gross Salary Slider">
+            <input type="range" id="input-salary-range" min="1500000" max="30000000" step="100000" value="5000000" aria-label="Annual Gross Salary Slider">
           </div>
 
           <div class="field">
@@ -2173,12 +2228,18 @@
 
           <div class="field">
             <div class="field-head">
-              <label>Filing Method</label>
+              <label>Filing Method <span class="jp">(申告方法)</span></label>
+              <span class="field-hint">&gt; ¥20M auto-selects Tax Return</span>
             </div>
             <div class="seg-control" role="group" aria-label="Filing method">
               <button type="button" class="seg-btn active" id="filing-onestop-btn" data-filing="onestop">One-Stop (ワンストップ)</button>
               <button type="button" class="seg-btn" id="filing-taxreturn-btn" data-filing="taxreturn">Tax Return (確定申告)</button>
             </div>
+            <label class="toggle-row" style="margin-top:8px;">
+              <input type="checkbox" id="input-has-rsu">
+              <span>RSUs / foreign stock / side income (requires Tax Return; include vested RSU value in Gross Salary)</span>
+            </label>
+            <div class="filing-lock-note" id="filing-lock-note"></div>
           </div>
         </div>
 
@@ -2670,9 +2731,12 @@
           return best <= 2000 ? 0 : best;
         }
 
+        const taxReturnReq = getTaxReturnRequirement(input);
         const oneStopLimit = findEffectiveLimit('onestop');
         const taxReturnLimit = findEffectiveLimit('taxreturn');
-        const activeFiling = input.filingMethod === 'taxreturn' ? 'taxreturn' : 'onestop';
+        const activeFiling = taxReturnReq.required
+          ? 'taxreturn'
+          : (input.filingMethod === 'taxreturn' ? 'taxreturn' : 'onestop');
         const effectiveLimit = activeFiling === 'taxreturn' ? taxReturnLimit : oneStopLimit;
         const safeTarget = effectiveLimit >= 5000
           ? Math.floor((effectiveLimit - Math.min(2500, Math.max(1000, effectiveLimit * 0.03))) / 1000) * 1000
@@ -2698,6 +2762,8 @@
           effectiveIncomeTaxRate,
           specialRatio,
           formulaLimit,
+          taxReturnReq,
+          activeFiling,
           oneStopLimit,
           taxReturnLimit,
           effectiveLimit,
@@ -2714,6 +2780,25 @@
         };
       }
 
+      function getTaxReturnRequirement(input) {
+        const reasons = [];
+        const salary = Math.max(0, Math.floor(Number(input.salary) || 0));
+        const medicalPaid = Math.max(0, Math.floor(Number(input.medicalPaid) || 0));
+        if (salary > 20000000) {
+          reasons.push('Gross salary exceeds ¥20,000,000 (no year-end adjustment)');
+        }
+        if (input.hasRsu) {
+          reasons.push('RSUs / foreign stock / side income require Final Tax Return');
+        }
+        if (medicalPaid > 100000) {
+          reasons.push('Medical expense deduction (> ¥100,000) requires Final Tax Return');
+        }
+        return {
+          required: reasons.length > 0,
+          reasons
+        };
+      }
+
       function calculateAll(input) {
         const y2026 = calculateYear(input, 2026);
         const y2025 = calculateYear(input, 2025);
@@ -2726,6 +2811,7 @@
         calcSalaryIncome,
         calcBasicDeductions,
         calcIncomeTaxWithSurtax,
+        getTaxReturnRequirement,
         calculateYear,
         calculateAll
       };
@@ -2813,6 +2899,8 @@
       };
 
       const state = Object.assign({}, PRESETS.single5m, {
+        hasRsu: false,
+        userPreferredFiling: 'onestop',
         activePreset: 'single5m',
         testDonation: 57000,
         userTouchedDonationSlider: false,
@@ -2835,7 +2923,7 @@
 
       function syncInputsFromState() {
         $('input-salary').value = state.salary;
-        $('input-salary-range').value = Math.min(25000000, Math.max(1500000, state.salary));
+        $('input-salary-range').value = Math.min(30000000, Math.max(1500000, state.salary));
         $('salary-man-hint').textContent = (state.salary / 10000).toLocaleString('en-US') + '万円';
 
         if (state.socialAuto) {
@@ -2858,9 +2946,28 @@
         $('input-eq').value = state.eqInsurance;
         $('input-medical').value = state.medicalPaid;
         $('input-mortgage').value = state.mortgageCredit;
+        $('input-has-rsu').checked = Boolean(state.hasRsu);
 
-        $('filing-onestop-btn').classList.toggle('active', state.filingMethod === 'onestop');
-        $('filing-taxreturn-btn').classList.toggle('active', state.filingMethod === 'taxreturn');
+        const req = Engine.getTaxReturnRequirement(state);
+        state.filingMethod = req.required ? 'taxreturn' : state.userPreferredFiling;
+
+        ['filing-onestop-btn', 'hero-filing-onestop-btn'].forEach((id) => {
+          const el = $(id);
+          el.classList.toggle('active', state.filingMethod === 'onestop');
+          el.disabled = req.required;
+        });
+        ['filing-taxreturn-btn', 'hero-filing-taxreturn-btn'].forEach((id) => {
+          $(id).classList.toggle('active', state.filingMethod === 'taxreturn');
+        });
+
+        const lockMsg = req.required
+          ? 'Final Tax Return (確定申告) auto-selected: ' + req.reasons.join('; ') + '.'
+          : '';
+        ['filing-lock-note', 'hero-filing-lock-note'].forEach((id) => {
+          const el = $(id);
+          el.textContent = lockMsg;
+          el.classList.toggle('visible', req.required);
+        });
 
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
@@ -2891,15 +2998,21 @@
         const segs = [
           { label: 'Self-Burden', sub: 'Fixed fee', val: sim.outOfPocket, color: '#C84B31', textColor: '#FFF' },
           {
-            label: state.filingMethod === 'onestop' ? '① One-Stop Credit' : '① Income Tax Refund',
-            sub: fmtPct(r26.effectiveIncomeTaxRate, 2),
+            label: state.filingMethod === 'onestop' ? '① One-Stop (Resident)' : '① National Income Tax',
+            sub: state.filingMethod === 'onestop'
+              ? fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · via Resident Tax'
+              : fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · Cash Refund',
             val: sim.incomeTaxSaved,
             color: '#1B365D',
             textColor: '#FFF'
           },
-          { label: '② Resident Basic', sub: '10.0%', val: sim.residentBasic, color: '#3E6B9E', textColor: '#FFF' },
-          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2), val: sim.residentSpecial, color: '#2D6A4F', textColor: '#FFF' }
+          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, color: '#3E6B9E', textColor: '#FFF' },
+          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2) + ' · Local Tax', val: sim.residentSpecial, color: '#2D6A4F', textColor: '#FFF' }
         ];
+
+        $('hero-machine-note').innerHTML = state.filingMethod === 'onestop'
+          ? 'Under <strong>One-Stop Exception (ワンストップ特例)</strong>, all 3 buckets come off next year\'s <strong>Local Resident Tax</strong> (no National Income Tax refund)—until Bucket ③ hits <strong>20% of your Resident Tax Income Levy</strong>.'
+          : 'Under <strong>Final Tax Return (確定申告)</strong>, Bucket ① is refunded from <strong>National Income Tax</strong>, while Buckets ② &amp; ③ reduce next year\'s <strong>Local Resident Tax</strong>—until Bucket ③ hits <strong>20% of your Resident Tax Income Levy</strong>.';
 
         // Visual width with min width for readability
         let widths = segs.map((s) => Math.max(s.val > 0 ? 34 : 0, (s.val / total) * wTotal));
@@ -3285,16 +3398,22 @@
         $('input-' + shortKey).addEventListener('input', (e) => {
           clearActivePreset();
           state[map[shortKey]] = Math.max(0, Number(e.target.value) || 0);
-          if (shortKey === 'medical' && state.medicalPaid > 100000) {
-            state.filingMethod = 'taxreturn';
-          }
           state.userTouchedDonationSlider = false;
           renderAll();
         });
       });
 
+      $('input-has-rsu').addEventListener('change', (e) => {
+        clearActivePreset();
+        state.hasRsu = e.target.checked;
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
       document.querySelectorAll('[data-filing]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          state.userPreferredFiling = btn.dataset.filing;
           state.filingMethod = btn.dataset.filing;
           renderAll();
         });
@@ -3305,6 +3424,8 @@
         btn.addEventListener('click', () => {
           const key = btn.dataset.preset;
           Object.assign(state, PRESETS[key], {
+            hasRsu: false,
+            userPreferredFiling: PRESETS[key].filingMethod,
             activePreset: key,
             userTouchedDonationSlider: false
           });

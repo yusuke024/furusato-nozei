@@ -166,4 +166,20 @@ assert.ok(Engine && typeof Engine.calculateAll === 'function', 'FurusatoEngine f
   console.log(`✓ Case 6 passed: Mortgage credit interaction verified (One-Stop ¥${r.oneStopLimit.toLocaleString('en-US')} vs Tax Return ¥${r.taxReturnLimit.toLocaleString('en-US')})`);
 }
 
+// 10. Reference Case 7: Mandatory Final Tax Return (> ¥20M gross salary or RSUs)
+{
+  const at20m = Engine.calculateYear({ salary: 20000000, socialInsurance: Engine.estimateSocialInsurance(20000000), filingMethod: 'onestop' }, 2026);
+  assert.equal(at20m.taxReturnReq.required, false, '¥20,000,000 exactly should still allow One-Stop');
+  assert.equal(at20m.activeFiling, 'onestop');
+
+  const over20m = Engine.calculateYear({ salary: 20100000, socialInsurance: Engine.estimateSocialInsurance(20100000), filingMethod: 'onestop' }, 2026);
+  assert.equal(over20m.taxReturnReq.required, true, '> ¥20,000,000 must auto-require Final Tax Return');
+  assert.equal(over20m.activeFiling, 'taxreturn');
+
+  const withRsu = Engine.calculateYear({ salary: 12000000, socialInsurance: Engine.estimateSocialInsurance(12000000), hasRsu: true, filingMethod: 'onestop' }, 2026);
+  assert.equal(withRsu.taxReturnReq.required, true, 'RSU flag must auto-require Final Tax Return');
+  assert.equal(withRsu.activeFiling, 'taxreturn');
+  console.log(`✓ Case 7 passed: > ¥20M (¥20.1M) and RSU flag auto-select Final Tax Return`);
+}
+
 console.log('\nAll automated tax-math and static-integrity checks passed!');
