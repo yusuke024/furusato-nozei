@@ -182,4 +182,37 @@ assert.ok(Engine && typeof Engine.calculateAll === 'function', 'FurusatoEngine f
   console.log(`✓ Case 7 passed: > ¥20M (¥20.1M) and RSU flag auto-select Final Tax Return`);
 }
 
+// 11. Reference Case 8: Declared Stock Capital Gains (Separate Taxation 15.315% IT + 5% RT)
+{
+  // 8a: Capital gains only (¥0 salary, ¥5.0M stock capital gains) -> flat 15% separate rate (74.685% special ratio)
+  const capOnly = Engine.calculateYear({ salary: 0, capitalGain: 5000000, socialInsurance: 0, filingMethod: 'onestop' }, 2026);
+  assert.equal(capOnly.taxReturnReq.required, true);
+  assert.equal(capOnly.activeFiling, 'taxreturn');
+  assert.equal(capOnly.isSeparateOnlyRate, true);
+  assert.equal(capOnly.marginalRate, 0.15);
+  assert.ok(Math.abs(capOnly.specialRatio - 0.74685) < 1e-9);
+  // RT taxable cap gain = 5M - 430k = 4,570,000 -> 5% = 228,500 - 2,500 adj = 226,000 -> 20% = 45,200 -> / 0.74685 + 2000 = 62,520
+  assert.equal(capOnly.residentTaxLevy, 226000);
+  assert.equal(capOnly.formulaLimit, 62520);
+
+  // 8b: Combined Salary (¥15M) + Declared Capital Gains (¥5M) -> adds +¥250k RT levy (5%) and uses 33% salary bracket
+  const base15m = Engine.calculateYear({ salary: 15000000, socialInsurance: Engine.estimateSocialInsurance(15000000) }, 2026);
+  const combined = Engine.calculateYear({ salary: 15000000, capitalGain: 5000000, socialInsurance: Engine.estimateSocialInsurance(15000000) }, 2026);
+  assert.equal(combined.taxReturnReq.required, true);
+  assert.equal(combined.activeFiling, 'taxreturn');
+  assert.equal(combined.isSeparateOnlyRate, false);
+  assert.equal(combined.marginalRate, 0.33);
+  assert.equal(combined.rtCapGainLevy, 250000);
+  assert.equal(combined.residentTaxLevy - base15m.residentTaxLevy, 250000);
+  assert.ok(combined.effectiveLimit - base15m.effectiveLimit > 88000, 'Expected ~¥88.8k limit boost at 33% bracket');
+
+  // 8c: Total Income > ¥25M (¥22M salary + ¥6M capital gains -> ¥26.05M totalIncome) phases out Basic & Adjustment deductions
+  const highCombined = Engine.calculateYear({ salary: 22000000, capitalGain: 6000000, socialInsurance: Engine.estimateSocialInsurance(22000000) }, 2026);
+  assert.equal(highCombined.totalIncome, 26050000);
+  assert.equal(highCombined.basic.it, 0);
+  assert.equal(highCombined.basic.rt, 0);
+  assert.equal(highCombined.adjustmentDeduction, 0);
+  console.log(`✓ Case 8 passed: Stock capital gains verified (cap-only ¥5M = ¥62,520; ¥15M+¥5M = ¥${combined.effectiveLimit.toLocaleString('en-US')}; >¥25M phaseout verified)`);
+}
+
 console.log('\nAll automated tax-math and static-integrity checks passed!');

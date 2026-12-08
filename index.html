@@ -1825,7 +1825,7 @@
           </div>
           <div class="formula-math">
             <div class="term">
-              <span class="term-label">Resident Taxable Income</span>
+              <span class="term-label">Salary Taxable (総合課税)</span>
               <span class="term-value" id="s3-rt-taxable">¥2,380,000</span>
             </div>
             <span class="op">×</span>
@@ -1833,6 +1833,18 @@
               <span class="term-label">Flat Rate</span>
               <span class="term-value">10%</span>
             </div>
+            <span id="s3-capgain-wrap" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="op">+</span>
+              <div class="term">
+                <span class="term-label">Capital Gains (株式譲渡)</span>
+                <span class="term-value" id="s3-rt-capgain">¥0</span>
+              </div>
+              <span class="op">×</span>
+              <div class="term" style="min-width:62px;">
+                <span class="term-label">Sep. Rate</span>
+                <span class="term-value">5%</span>
+              </div>
+            </span>
             <span class="op">−</span>
             <div class="term">
               <span class="term-label">Adjustment (調整控除)</span>
@@ -2157,6 +2169,18 @@
 
           <div class="field">
             <div class="field-head">
+              <label for="input-capgain">Stock Capital Gains <span class="jp">(株式譲渡所得)</span></label>
+              <span class="field-hint mono" id="capgain-man-hint">0万円</span>
+            </div>
+            <div class="yen-input">
+              <span>¥</span>
+              <input type="number" id="input-capgain" min="0" max="500000000" step="100000" value="0">
+            </div>
+            <span class="field-hint" style="display:block;margin-top:4px;line-height:1.38;">Declared gains only (foreign broker / RSU sales / General Account). Exclude NISA &amp; undeclared 特定口座(源泉徴収あり).</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
               <label for="input-social">Social Insurance <span class="jp">(社会保険料)</span></label>
               <span class="field-hint" id="social-pct-hint">15.0% of salary</span>
             </div>
@@ -2311,6 +2335,10 @@
           <div class="waterfall-row">
             <span>Salary Income (給与所得)</span>
             <strong id="wf-salary-income">¥3,560,000</strong>
+          </div>
+          <div class="waterfall-row" id="wf-capgain-row" style="display:none;">
+            <span>Capital Gains (株式譲渡 · 5% RT)</span>
+            <strong id="wf-capgain">¥0</strong>
           </div>
           <div class="waterfall-row">
             <span>Resident Tax Levy (所得割額)</span>
@@ -2512,21 +2540,30 @@
         return INCOME_TAX_BRACKETS[INCOME_TAX_BRACKETS.length - 1];
       }
 
-      function calcIncomeTaxWithSurtax(taxableIncome) {
-        const ti = floorTo(taxableIncome, 1000);
-        if (ti <= 0) return 0;
-        const b = getIncomeTaxBracket(ti);
-        const baseTax = Math.max(0, Math.floor(ti * b.rate - b.quickDed));
+      function calcIncomeTaxWithSurtax(compTaxable, capGainTaxable = 0) {
+        const compTi = floorTo(compTaxable, 1000);
+        const capTi = floorTo(capGainTaxable, 1000);
+        if (compTi <= 0 && capTi <= 0) return 0;
+        let baseTax = 0;
+        if (compTi > 0) {
+          const b = getIncomeTaxBracket(compTi);
+          baseTax += Math.max(0, Math.floor(compTi * b.rate - b.quickDed));
+        }
+        if (capTi > 0) {
+          baseTax += Math.floor(capTi * 0.15);
+        }
         return Math.floor(baseTax * 1.021);
       }
 
       function calculateYear(input, year) {
         const salaryStep = calcSalaryIncome(input.salary, year);
         const salaryIncome = salaryStep.salaryIncome;
+        const capitalGain = Math.max(0, Math.floor(Number(input.capitalGain) || 0));
+        const totalIncome = salaryIncome + capitalGain;
 
         const social = Math.max(0, Math.floor(Number(input.socialInsurance) || 0));
-        const basic = calcBasicDeductions(salaryIncome, year);
-        const spouse = calcSpouseDeduction(input.spouseType || 'none', salaryIncome);
+        const basic = calcBasicDeductions(totalIncome, year);
+        const spouse = calcSpouseDeduction(input.spouseType || 'none', totalIncome);
 
         const depGeneral = Math.max(0, Math.floor(Number(input.depGeneral) || 0));
         const depSpecific = Math.max(0, Math.floor(Number(input.depSpecific) || 0));
@@ -2547,7 +2584,7 @@
         const eqRt = Math.min(25000, Math.floor(eqIt * 0.5));
 
         const medicalPaid = Math.max(0, Math.floor(Number(input.medicalPaid) || 0));
-        const medicalThreshold = Math.min(100000, Math.floor(salaryIncome * 0.05));
+        const medicalThreshold = Math.min(100000, Math.floor(totalIncome * 0.05));
         const medicalDed = Math.min(2000000, Math.max(0, medicalPaid - medicalThreshold));
 
         const deductionItems = [
@@ -2566,21 +2603,41 @@
         const personalDiffSum = deductionItems.reduce((sum, x) => sum + x.diff, 0);
 
         const rtTaxableIncome = floorTo(Math.max(0, salaryIncome - totalRtDeductions), 1000);
+        const rtLeftoverDed = Math.max(0, totalRtDeductions - salaryIncome);
+        const rtCapGainTaxable = floorTo(Math.max(0, capitalGain - rtLeftoverDed), 1000);
+        const rtTotalTaxable = rtTaxableIncome + rtCapGainTaxable;
+
         const itTaxableIncome = floorTo(Math.max(0, salaryIncome - totalItDeductions), 1000);
+        const itLeftoverDed = Math.max(0, totalItDeductions - salaryIncome);
+        const itCapGainTaxable = floorTo(Math.max(0, capitalGain - itLeftoverDed), 1000);
 
         let adjustmentDeduction = 0;
-        if (salaryIncome <= 25000000 && rtTaxableIncome > 0) {
-          if (rtTaxableIncome <= 2000000) {
-            adjustmentDeduction = Math.floor(Math.min(personalDiffSum, rtTaxableIncome) * 0.05);
+        if (totalIncome <= 25000000 && rtTotalTaxable > 0) {
+          if (rtTotalTaxable <= 2000000) {
+            adjustmentDeduction = Math.floor(Math.min(personalDiffSum, rtTotalTaxable) * 0.05);
           } else {
-            adjustmentDeduction = Math.floor(Math.max(personalDiffSum - (rtTaxableIncome - 2000000), 50000) * 0.05);
+            adjustmentDeduction = Math.floor(Math.max(personalDiffSum - (rtTotalTaxable - 2000000), 50000) * 0.05);
           }
         }
 
-        const residentTaxLevy = Math.max(0, Math.floor(rtTaxableIncome * 0.10) - adjustmentDeduction);
+        const rtCompLevy = Math.floor(rtTaxableIncome * 0.10);
+        const rtCapGainLevy = Math.floor(rtCapGainTaxable * 0.05);
+        const residentTaxLevy = Math.max(0, rtCompLevy + rtCapGainLevy - adjustmentDeduction);
         const specialCap = Math.floor(residentTaxLevy * 0.20);
 
-        const bracket = getIncomeTaxBracket(itTaxableIncome);
+        // Per Local Tax Law (地方税法): when comprehensive taxable income > 0, use comprehensive marginal rate (5%-45%) even alongside separate capital gains;
+        // when only separate stock capital gains are taxable, use the flat 15% stock capital gains rate.
+        let bracket;
+        let isSeparateOnlyRate = false;
+        if (itTaxableIncome > 0) {
+          bracket = getIncomeTaxBracket(itTaxableIncome);
+        } else if (itCapGainTaxable > 0) {
+          bracket = { max: Infinity, rate: 0.15, quickDed: 0, label: 'Separate Stock Gains (15%)' };
+          isSeparateOnlyRate = true;
+        } else {
+          bracket = getIncomeTaxBracket(0);
+        }
+
         const marginalRate = bracket.rate;
         const effectiveIncomeTaxRate = marginalRate * 1.021;
         const specialRatio = 0.90 - effectiveIncomeTaxRate;
@@ -2589,14 +2646,14 @@
         let formulaLimit = 0;
         if (residentTaxLevy > 0 && specialRatio > 0) {
           const rawLimit = Math.floor(specialCap / specialRatio) + 2000;
-          const totalIncomeGuardrail = Math.floor(salaryIncome * 0.30);
+          const totalIncomeGuardrail = Math.floor(totalIncome * 0.30);
           formulaLimit = Math.min(rawLimit, totalIncomeGuardrail);
           if (formulaLimit <= 2000) formulaLimit = 0;
         }
 
         const mortgageCredit = Math.max(0, Math.floor(Number(input.mortgageCredit) || 0));
-        const baseIncomeTax = calcIncomeTaxWithSurtax(itTaxableIncome);
-        const rtMortgageCap0 = Math.min(Math.floor(itTaxableIncome * 0.05), 97500);
+        const baseIncomeTax = calcIncomeTaxWithSurtax(itTaxableIncome, itCapGainTaxable);
+        const rtMortgageCap0 = Math.min(Math.floor((itTaxableIncome + itCapGainTaxable) * 0.05), 97500);
         const itMortgageUsed0 = Math.min(baseIncomeTax, mortgageCredit);
         const itPayable0 = baseIncomeTax - itMortgageUsed0;
         const rtMortgageUsed0 = Math.min(mortgageCredit - itMortgageUsed0, rtMortgageCap0, residentTaxLevy);
@@ -2619,8 +2676,8 @@
             };
           }
 
-          const deductible30 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.30)) - 2000);
-          const deductible40 = Math.max(0, Math.min(D, Math.floor(salaryIncome * 0.40)) - 2000);
+          const deductible30 = Math.max(0, Math.min(D, Math.floor(totalIncome * 0.30)) - 2000);
+          const deductible40 = Math.max(0, Math.min(D, Math.floor(totalIncome * 0.40)) - 2000);
           const exactBasic = deductible30 * 0.10;
           const exactSpecial = deductible30 * specialRatio;
           const isOverSpecialCap = exactSpecial > specialCap + 1e-9;
@@ -2670,13 +2727,16 @@
             };
           }
 
-          // Final Tax Return (確定申告)
-          const itTaxableD = floorTo(Math.max(0, salaryIncome - totalItDeductions - deductible40), 1000);
-          const baseIncomeTaxD = calcIncomeTaxWithSurtax(itTaxableD);
+          // Final Tax Return (確定申告): donation deduction reduces comprehensive income first, then separate capital gains
+          const totalItDedD = totalItDeductions + deductible40;
+          const itCompD = floorTo(Math.max(0, salaryIncome - totalItDedD), 1000);
+          const itLeftoverD = Math.max(0, totalItDedD - salaryIncome);
+          const itCapD = floorTo(Math.max(0, capitalGain - itLeftoverD), 1000);
+          const baseIncomeTaxD = calcIncomeTaxWithSurtax(itCompD, itCapD);
           const itMortgageUsedD = Math.min(baseIncomeTaxD, mortgageCredit);
           const itPayableD = baseIncomeTaxD - itMortgageUsedD;
 
-          const rtMortgageCapD = Math.min(Math.floor(itTaxableD * 0.05), 97500);
+          const rtMortgageCapD = Math.min(Math.floor((itCompD + itCapD) * 0.05), 97500);
           const rtMortgageUsedD = Math.min(mortgageCredit - itMortgageUsedD, rtMortgageCapD, residentTaxLevy);
           const rtAvailableAfterMortgage = Math.max(0, residentTaxLevy - rtMortgageUsedD);
 
@@ -2746,6 +2806,8 @@
           year,
           salaryStep,
           salaryIncome,
+          capitalGain,
+          totalIncome,
           deductionItems,
           basic,
           social,
@@ -2753,11 +2815,17 @@
           totalRtDeductions,
           personalDiffSum,
           rtTaxableIncome,
+          rtCapGainTaxable,
+          rtTotalTaxable,
+          rtCompLevy,
+          rtCapGainLevy,
           itTaxableIncome,
+          itCapGainTaxable,
           adjustmentDeduction,
           residentTaxLevy,
           specialCap,
           bracket,
+          isSeparateOnlyRate,
           marginalRate,
           effectiveIncomeTaxRate,
           specialRatio,
@@ -2783,9 +2851,13 @@
       function getTaxReturnRequirement(input) {
         const reasons = [];
         const salary = Math.max(0, Math.floor(Number(input.salary) || 0));
+        const capitalGain = Math.max(0, Math.floor(Number(input.capitalGain) || 0));
         const medicalPaid = Math.max(0, Math.floor(Number(input.medicalPaid) || 0));
         if (salary > 20000000) {
           reasons.push('Gross salary exceeds ¥20,000,000 (no year-end adjustment)');
+        }
+        if (capitalGain > 0) {
+          reasons.push('Declared stock capital gains require Final Tax Return');
         }
         if (input.hasRsu) {
           reasons.push('RSUs / foreign stock / side income require Final Tax Return');
@@ -2899,6 +2971,7 @@
       };
 
       const state = Object.assign({}, PRESETS.single5m, {
+        capitalGain: 0,
         hasRsu: false,
         userPreferredFiling: 'onestop',
         activePreset: 'single5m',
@@ -2925,6 +2998,9 @@
         $('input-salary').value = state.salary;
         $('input-salary-range').value = Math.min(30000000, Math.max(1500000, state.salary));
         $('salary-man-hint').textContent = (state.salary / 10000).toLocaleString('en-US') + '万円';
+
+        $('input-capgain').value = state.capitalGain;
+        $('capgain-man-hint').textContent = (state.capitalGain / 10000).toLocaleString('en-US') + '万円';
 
         if (state.socialAuto) {
           state.socialInsurance = Engine.estimateSocialInsurance(state.salary);
@@ -3191,8 +3267,12 @@
         $('topbar-limit').textContent = fmtYen(r26.effectiveLimit);
         $('insp-limit').textContent = fmtYen(r26.effectiveLimit);
         $('insp-safe').textContent = fmtYen(r26.safeTarget);
-        $('insp-bracket').textContent = Math.round(r26.marginalRate * 100) + '%';
+        $('insp-bracket').textContent = r26.isSeparateOnlyRate
+          ? '15% (Sep.)'
+          : Math.round(r26.marginalRate * 100) + '%';
         $('wf-salary-income').textContent = fmtYen(r26.salaryIncome);
+        $('wf-capgain-row').style.display = r26.capitalGain > 0 ? 'flex' : 'none';
+        $('wf-capgain').textContent = `${fmtYen(r26.capitalGain)} (+${fmtYen(r26.rtCapGainLevy)})`;
         $('wf-rt-levy').textContent = fmtYen(r26.residentTaxLevy);
         $('wf-special-cap').textContent = fmtYen(r26.specialCap);
 
@@ -3210,7 +3290,9 @@
         $('s1-f-salary').textContent = fmtYen(r26.salaryStep.salary);
         $('s1-f-ded').textContent = fmtYen(r26.salaryStep.deduction);
         $('s1-f-income').textContent = fmtYen(r26.salaryIncome);
-        $('s1-bracket-note').textContent = 'Active 2026 tier: ' + r26.salaryStep.formulaText + '.';
+        $('s1-bracket-note').textContent = r26.capitalGain > 0
+          ? `Active 2026 tier: ${r26.salaryStep.formulaText}. Total Income (合計所得金額) including ${fmtYen(r26.capitalGain)} declared capital gains = ${fmtYen(r26.totalIncome)}.`
+          : 'Active 2026 tier: ' + r26.salaryStep.formulaText + '.';
         document.querySelectorAll('#s1-bracket-tbody tr').forEach((tr) => {
           tr.classList.toggle('active-row', Number(tr.dataset.tier) === r26.salaryStep.tierIndex);
         });
@@ -3247,33 +3329,41 @@
 
         // Step 3
         $('s3-rt-taxable').textContent = fmtYen(r26.rtTaxableIncome);
+        $('s3-capgain-wrap').style.display = r26.capitalGain > 0 ? 'inline-flex' : 'none';
+        $('s3-rt-capgain').textContent = fmtYen(r26.rtCapGainTaxable);
         $('s3-adj').textContent = fmtYen(r26.adjustmentDeduction);
         $('s3-levy').textContent = fmtYen(r26.residentTaxLevy);
-        $('s3-note').innerHTML = `Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>${fmtYen(r26.specialCap)}</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)`;
+        $('s3-note').innerHTML = r26.capitalGain > 0
+          ? `Declared stock capital gains (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5% separate Resident Tax) to your levy. Your 20% Special Deduction ceiling is <strong>${fmtYen(r26.specialCap)}</strong>.`
+          : `Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>${fmtYen(r26.specialCap)}</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)`;
 
         // Step 4
-        $('s4-it-taxable-inline').textContent = fmtYen(r26.itTaxableIncome);
-        $('s4-rate-inline').textContent = Math.round(r26.marginalRate * 100) + '%';
+        $('s4-it-taxable-inline').textContent = r26.isSeparateOnlyRate
+          ? fmtYen(r26.itCapGainTaxable) + ' (separate stock gains)'
+          : fmtYen(r26.itTaxableIncome);
+        $('s4-rate-inline').textContent = r26.isSeparateOnlyRate
+          ? '15% (separate)'
+          : Math.round(r26.marginalRate * 100) + '%';
         $('s4-eff-rate-inline').textContent = fmtPct(r26.effectiveIncomeTaxRate, 3);
         $('s4-spec-ratio-inline').textContent = fmtPct(r26.specialRatio, 3);
 
         document.querySelectorAll('#s4-bracket-bar .bracket-seg').forEach((seg) => {
           const r = Number(seg.dataset.rate);
-          seg.classList.toggle('current', r === r26.marginalRate);
-          seg.classList.toggle('passed', r < r26.marginalRate);
+          seg.classList.toggle('current', !r26.isSeparateOnlyRate && r === r26.marginalRate);
+          seg.classList.toggle('passed', !r26.isSeparateOnlyRate && r < r26.marginalRate);
         });
         document.querySelectorAll('#s4-rates-tbody tr').forEach((tr) => {
-          tr.classList.toggle('active-row', Number(tr.dataset.rate) === r26.marginalRate);
+          tr.classList.toggle('active-row', !r26.isSeparateOnlyRate && Number(tr.dataset.rate) === r26.marginalRate);
         });
 
         // Step 5
         $('s5-cap').textContent = fmtYen(r26.specialCap);
         $('s5-ratio').textContent = fmtPct(r26.specialRatio, 3);
         $('s5-limit').textContent = fmtYen(r26.formulaLimit);
-        const cap30 = Math.floor(r26.salaryIncome * 0.30);
+        const cap30 = Math.floor(r26.totalIncome * 0.30);
         $('s5-guardrail-note').textContent = r26.formulaLimit === cap30 && cap30 > 0
           ? `Statutory 30% total-income guardrail (${fmtYen(cap30)}) is binding for your profile.`
-          : `Statutory 30%/40% total-income guardrails checked (30% of Salary Income = ${fmtYen(cap30)}, so the 20% Special Deduction cap is the binding limit).`;
+          : `Statutory 30%/40% total-income guardrails checked (30% of Total Income = ${fmtYen(cap30)}, so the 20% Special Deduction cap is the binding limit).`;
 
         renderOverDonationChart(r26);
 
@@ -3354,6 +3444,13 @@
         renderAll();
       });
 
+      $('input-capgain').addEventListener('input', (e) => {
+        clearActivePreset();
+        state.capitalGain = Math.max(0, Number(e.target.value) || 0);
+        state.userTouchedDonationSlider = false;
+        renderAll();
+      });
+
       $('input-social').addEventListener('input', (e) => {
         clearActivePreset();
         state.socialAuto = false;
@@ -3424,6 +3521,7 @@
         btn.addEventListener('click', () => {
           const key = btn.dataset.preset;
           Object.assign(state, PRESETS[key], {
+            capitalGain: 0,
             hasRsu: false,
             userPreferredFiling: PRESETS[key].filingMethod,
             activePreset: key,
@@ -3509,8 +3607,9 @@
           '2026 (Reiwa 8) Furusato Nozei Upper Limit Estimate',
           `Gross Salary: ${fmtYen(r26.salaryStep.salary)}`,
           `Salary Income: ${fmtYen(r26.salaryIncome)}`,
+          ...(r26.capitalGain > 0 ? [`Declared Stock Capital Gains: ${fmtYen(r26.capitalGain)} (5% RT Levy: +${fmtYen(r26.rtCapGainLevy)})`] : []),
           `Resident Tax Levy: ${fmtYen(r26.residentTaxLevy)} (20% Cap: ${fmtYen(r26.specialCap)})`,
-          `Marginal Income Tax Rate: ${Math.round(r26.marginalRate * 100)}% (Special Ratio: ${fmtPct(r26.specialRatio, 3)})`,
+          `Marginal Income Tax Rate: ${Math.round(r26.marginalRate * 100)}%${r26.isSeparateOnlyRate ? ' (Separate)' : ''} (Special Ratio: ${fmtPct(r26.specialRatio, 3)})`,
           `Filing Method: ${state.filingMethod === 'onestop' ? 'One-Stop Exception' : 'Final Tax Return'}`,
           `2026 Estimated Upper Limit: ${fmtYen(r26.effectiveLimit)} (Safe Target: ${fmtYen(r26.safeTarget)})`,
           `2025 Equivalent Limit: ${fmtYen(r25.effectiveLimit)}`
