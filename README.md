@@ -15,6 +15,8 @@ A self-contained, static one-page HTML interactive tutorial and calculator expla
   5. The 3-bucket deduction mechanism, the 20% Special Deduction cap, and an interactive **Over-Donation Cliff Simulator**
   6. **2025 vs. 2026 Tax Reform comparison**, **Housing Loan Deduction (*住宅ローン控除*)** interaction, and **One-Stop Exception vs. Final Tax Return** comparison
 
+- **Design System** (`DESIGN.md`) — monochrome editorial tokens, Light & Dark themes, Google Sans / Google Sans Code typography, and flat hairline component specifications.
+
 ## Local Preview & Verification
 
 Open `index.html` directly in any modern browser, or serve locally:
