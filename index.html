@@ -2562,7 +2562,180 @@
       }
     }
 
+    /* Step 4: Progressive Tax-Slice Stack & Per-¥10,000 Bucket Breakdown */
+    .slice-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      margin: 18px 0 26px;
+    }
+
+    .slice-list {
+      display: grid;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .slice-row {
+      display: grid;
+      grid-template-columns: 70px minmax(110px, 145px) 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+    }
+
+    .slice-row:last-child {
+      border-bottom: none;
+    }
+
+    .slice-row.is-top {
+      background: var(--bg-tinted);
+      box-shadow: inset 3px 0 0 0 var(--ink-primary);
+    }
+
+    .slice-rate {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slice-band {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .slice-bar-track {
+      height: 18px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slice-bar-fill {
+      height: 100%;
+      background: var(--light-surface);
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .slice-row.is-top .slice-bar-fill {
+      background: var(--indigo-fill);
+      border-right: none;
+    }
+
+    .slice-nums {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .slice-amt {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+    }
+
+    .slice-tax {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .slice-top-badge {
+      display: inline-block;
+      margin-left: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      background: var(--indigo-fill);
+      color: var(--indigo-on-fill);
+      vertical-align: middle;
+    }
+
+    .per10k-wrap {
+      margin: 14px 0;
+    }
+
+    .per10k-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .per10k-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .per10k-cell {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+    }
+
+    .per10k-cell:last-child {
+      border-right: none;
+      background: var(--bg-tinted);
+    }
+
+    .per10k-kicker {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .per10k-val {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .per10k-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
     @media (max-width: 720px) {
+      .slice-row {
+        grid-template-columns: 56px 1fr auto;
+      }
+      .slice-bar-track {
+        display: none;
+      }
+      .per10k-grid {
+        grid-template-columns: 1fr;
+      }
+      .per10k-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .per10k-cell:last-child {
+        border-bottom: none;
+      }
       .rt-parts-grid {
         grid-template-columns: 1fr;
       }
@@ -2997,6 +3170,39 @@
           With an Income Tax Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your marginal bracket is <span class="chip" id="s4-rate-inline">5%</span>, giving an effective marginal rate of <span class="chip" id="s4-eff-rate-inline">5.105%</span>. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Resident Tax's Special Deduction bucket.
         </p>
 
+        <h3>1. What Is a "Marginal Tax Bracket"? <span class="jp">(限界税率)</span></h3>
+        <p>
+          A common misconception is that being in the 20% or 33% bracket means <em>all</em> of your income is taxed at that rate. In reality, Japan's progressive tax works like <strong>stacked slices</strong>: your first ¥1,950,000 of taxable income is always taxed at <strong>5%</strong>, the next slice up to ¥3,300,000 at <strong>10%</strong>, the next up to ¥6,950,000 at <strong>20%</strong>, and so on.
+        </p>
+        <p>
+          Your <strong>marginal bracket</strong> is simply the tax rate on your <strong>very top slice</strong>—the rate charged on the last yen you earn, and the exact rate saved on the <strong>first yen you deduct</strong>. Because a Furusato Nozei deduction shaves taxable income off the <em>top</em> of your stack first, every deductible yen avoids tax at your marginal rate (× 1.021), not your lower average rate.
+        </p>
+
+        <!-- Live Progressive Tax-Slice Stack -->
+        <div class="slice-card" id="s4-slice-card">
+          <div class="formula-caption">
+            <span>Your Live Progressive Income Tax Slices</span>
+            <span class="jp">累進課税の階層（上から控除される）</span>
+          </div>
+          <div class="slice-list" id="s4-slice-list"></div>
+          <p class="formula-note" id="s4-slice-note">
+            Loading progressive tax slices...
+          </p>
+        </div>
+
+        <h3>2. Why Does Your Marginal Bracket Affect the Special Deduction Bucket?</h3>
+        <p>
+          For every <strong>¥10,000</strong> of deductible donation (<span class="mono">D − ¥2,000</span>), Japan promises a <strong>100% total tax reduction</strong> divided across three buckets that always add up to 100%:
+        </p>
+        <p>
+          • <strong>Bucket ① (Income Tax)</strong> covers your marginal rate (<span class="mono">Rate × 1.021</span>).<br>
+          • <strong>Bucket ② (Resident Tax Basic)</strong> always covers a fixed <strong>10%</strong> (<span class="mono">¥1,000</span> per ¥10,000).<br>
+          • <strong>Bucket ③ (<button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">Resident Tax Special <span class="jp">(特例分)</span></button>)</strong> is the <strong>cleanup / remainder bucket</strong>—it has to cover whatever percentage is left over to reach 100%: <span class="mono">100% − 10% − (Rate × 1.021) = 90% − Rate × 1.021</span>.
+        </p>
+        <p>
+          <strong>Why a higher bracket raises your limit:</strong> Only <strong>Bucket ③</strong> has the hard 20% Resident Tax ceiling. Think of Bucket ③ as a fixed-size container (your 20% Special Cap). When your marginal tax rate is <strong>higher</strong>, Bucket ① carries more of every ¥10,000 donated—leaving a <strong>smaller share</strong> for Bucket ③ so your fixed container fills up much more slowly and supports a larger total donation. <em>(Under One-Stop Exception, Bucket ① simply shifts into a separate Resident Tax credit outside the 20% Special Cap, so the math is identical.)</em>
+        </p>
+
         <div class="bracket-bar" id="s4-bracket-bar" role="group" aria-label="Click any progressive Income Tax bracket to preview its effect on your Special Ratio">
           <button type="button" class="bracket-seg" data-rate="0.05" style="flex:1.2">5%</button>
           <button type="button" class="bracket-seg" data-rate="0.10" style="flex:1.1">10%</button>
@@ -3014,7 +3220,7 @@
             <button type="button" class="whatif-reset-btn" id="whatif-reset-btn">Reset to My Bracket</button>
           </div>
           <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 12px;" id="whatif-desc">
-            Hold your 20% Special Cap constant and click any tax bracket above (e.g. <strong>10%</strong>, <strong>23%</strong>, or <strong>33%</strong>) to see how a higher Income Tax rate shrinks Bucket ③'s share—letting the exact same 20% cap support a larger donation.
+            Hold your 20% Special Cap constant and click any tax bracket above (e.g. <strong>10%</strong>, <strong>20%</strong>, or <strong>33%</strong>) to watch how Bucket ① takes more load off Bucket ③ per ¥10,000 donated—stretching the exact same 20% cap further.
           </p>
           <div class="whatif-bar-wrap">
             <div class="whatif-bar-label">
@@ -3027,6 +3233,31 @@
               <div class="whatif-seg b3" id="whatif-seg-b3" style="width:84.895%">84.9%</div>
             </div>
           </div>
+
+          <div class="per10k-wrap">
+            <div class="per10k-label">
+              <span id="whatif-10k-heading">Per ¥10,000 of Deductible Donation at 5% Bracket</span>
+              <span class="mono">Total = ¥10,000 (100%)</span>
+            </div>
+            <div class="per10k-grid">
+              <div class="per10k-cell">
+                <div class="per10k-kicker">① Income Tax (Marginal)</div>
+                <div class="per10k-val" id="whatif-10k-b1">¥511</div>
+                <div class="per10k-sub" id="whatif-10k-b1-sub">5.105% · uncapped by 20% rule</div>
+              </div>
+              <div class="per10k-cell">
+                <div class="per10k-kicker">② Resident Basic</div>
+                <div class="per10k-val" id="whatif-10k-b2">¥1,000</div>
+                <div class="per10k-sub">10.000% · fixed across all brackets</div>
+              </div>
+              <div class="per10k-cell">
+                <div class="per10k-kicker">③ Resident Special (Capped)</div>
+                <div class="per10k-val" id="whatif-10k-b3">¥8,489</div>
+                <div class="per10k-sub" id="whatif-10k-b3-sub">84.895% · eats into your 20% cap</div>
+              </div>
+            </div>
+          </div>
+
           <div class="whatif-compare">
             <div class="whatif-box">
               <div class="whatif-box-kicker">Your Actual Bracket (<span id="whatif-actual-rate">5%</span>)</div>
@@ -4602,6 +4833,98 @@
           : `<span>Your comprehensive taxable base is currently aligned across both systems.</span><span class="mono" style="font-size:0.8rem;">IT Ded. ${fmtYen(r26.totalItDeductions)} vs. RT Ded. ${fmtYen(r26.totalRtDeductions)}</span>`;
       }
 
+      function renderProgressiveSlices(r26) {
+        const list = $('s4-slice-list');
+        const note = $('s4-slice-note');
+        const ti = r26.itTaxableIncome;
+
+        if (ti <= 0) {
+          if (r26.isSeparateOnlyRate && r26.itCapGainTaxable > 0) {
+            const sepTax = Math.floor(r26.itCapGainTaxable * 0.15);
+            list.innerHTML = `
+              <div class="slice-row is-top">
+                <div class="slice-rate">15%</div>
+                <div class="slice-band">Separate Gains / Div <span class="slice-top-badge">Flat Rate</span></div>
+                <div class="slice-bar-track"><div class="slice-bar-fill" style="width:100%"></div></div>
+                <div class="slice-nums">
+                  <span class="slice-amt">${fmtYen(r26.itCapGainTaxable)}</span>
+                  <span class="slice-tax">IT ${fmtYen(sepTax)}</span>
+                </div>
+              </div>
+            `;
+            note.innerHTML = `Your comprehensive Income Tax Taxable Income is <strong>¥0</strong>, so your separate-taxation stock gains/dividends (${fmtYen(r26.itCapGainTaxable)}) use the flat <strong>15%</strong> rate (<strong>15.315%</strong> with surtax), giving a Special Ratio of <strong>74.685%</strong>.`;
+          } else {
+            list.innerHTML = `
+              <div class="slice-row">
+                <div class="slice-rate">0%</div>
+                <div class="slice-band">Below taxable threshold</div>
+                <div class="slice-bar-track"><div class="slice-bar-fill" style="width:0%"></div></div>
+                <div class="slice-nums">
+                  <span class="slice-amt">¥0</span>
+                  <span class="slice-tax">IT ¥0</span>
+                </div>
+              </div>
+            `;
+            note.innerHTML = 'Your 2026 Income Tax Taxable Income is <strong>¥0</strong> (deductions exceed income), so no progressive Income Tax slices are filled.';
+          }
+          return;
+        }
+
+        const SLICE_TIERS = [
+          { min: 0, max: 1950000, rate: 0.05, label: '¥0 – ¥1.95M' },
+          { min: 1950000, max: 3300000, rate: 0.10, label: '¥1.95M – ¥3.30M' },
+          { min: 3300000, max: 6950000, rate: 0.20, label: '¥3.30M – ¥6.95M' },
+          { min: 6950000, max: 9000000, rate: 0.23, label: '¥6.95M – ¥9.00M' },
+          { min: 9000000, max: 18000000, rate: 0.33, label: '¥9.00M – ¥18.0M' },
+          { min: 18000000, max: 40000000, rate: 0.40, label: '¥18.0M – ¥40.0M' },
+          { min: 40000000, max: Infinity, rate: 0.45, label: 'Over ¥40.0M' }
+        ];
+
+        const slices = [];
+        for (const t of SLICE_TIERS) {
+          if (ti > t.min) {
+            const amt = Math.min(ti, t.max) - t.min;
+            if (amt > 0) {
+              slices.push({
+                rate: t.rate,
+                label: t.label,
+                amt,
+                tax: Math.floor(amt * t.rate)
+              });
+            }
+          }
+        }
+
+        const totalPreSurtaxTax = slices.reduce((sum, s) => sum + s.tax, 0);
+        const avgRate = totalPreSurtaxTax / ti;
+        const topSlice = slices[slices.length - 1];
+
+        list.innerHTML = slices.map((s, idx) => {
+          const isTop = idx === slices.length - 1;
+          const pct = Math.max(3, (s.amt / ti) * 100);
+          return `
+            <div class="slice-row${isTop ? ' is-top' : ''}">
+              <div class="slice-rate">${Math.round(s.rate * 100)}%</div>
+              <div class="slice-band">${s.label}${isTop ? '<span class="slice-top-badge">Top Slice</span>' : ''}</div>
+              <div class="slice-bar-track"><div class="slice-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+              <div class="slice-nums">
+                <span class="slice-amt">${fmtYen(s.amt)}</span>
+                <span class="slice-tax">IT ${fmtYen(s.tax)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (slices.length === 1) {
+          const gapTo10 = Math.max(0, 1950000 - ti);
+          note.innerHTML = gapTo10 > 0
+            ? `All <strong>${fmtYen(ti)}</strong> of your Income Tax Taxable Income sits in the bottom <strong>5%</strong> slice (${fmtYen(gapTo10)} below the 10% bracket). Try <strong>Preset 02 (¥8M)</strong> or <strong>Preset 03 (¥15M)</strong> above to see multi-tier stacking where your marginal rate is much higher than your average rate.`
+            : `Your Income Tax Taxable Income sits right at the ¥1,950,000 boundary between the <strong>5%</strong> and <strong>10%</strong> slices.`;
+        } else {
+          note.innerHTML = `Only your <strong>top slice (${fmtYen(topSlice.amt)})</strong> is taxed at <strong>${Math.round(topSlice.rate * 100)}%</strong>—your average pre-surtax Income Tax rate across all ${slices.length} slices is only <strong>${fmtPct(avgRate, 1)}</strong>. Because Furusato Nozei deducts from the top slice first, it saves your <strong>${Math.round(r26.marginalRate * 100)}%</strong> marginal rate (<strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong> with surtax).`;
+        }
+      }
+
       function renderWhatIfBracket(r26) {
         const actualRate = r26.marginalRate;
         const testRate = state.previewBracketRate !== null ? state.previewBracketRate : actualRate;
@@ -4635,6 +4958,16 @@
         b2.textContent = '10%';
         b3.style.width = (testSpec * 100).toFixed(2) + '%';
         b3.textContent = (testSpec * 100).toFixed(1) + '%';
+
+        const per10kB1 = Math.round(10000 * testEff);
+        const per10kB2 = 1000;
+        const per10kB3 = 10000 - per10kB1 - per10kB2;
+        $('whatif-10k-heading').textContent = `Per ¥10,000 of Deductible Donation at ${Math.round(testRate * 100)}% Bracket`;
+        $('whatif-10k-b1').textContent = fmtYen(per10kB1);
+        $('whatif-10k-b1-sub').textContent = `${fmtPct(testEff, 3)} · uncapped by 20% rule`;
+        $('whatif-10k-b2').textContent = fmtYen(per10kB2);
+        $('whatif-10k-b3').textContent = fmtYen(per10kB3);
+        $('whatif-10k-b3-sub').textContent = `${fmtPct(testSpec, 3)} · ${testRate > actualRate ? 'uses less cap per ¥10k → higher limit' : (testRate < actualRate ? 'uses more cap per ¥10k → lower limit' : 'eats into your 20% cap')}`;
 
         $('whatif-actual-rate').textContent = r26.isSeparateOnlyRate ? '15% Sep.' : Math.round(actualRate * 100) + '%';
         $('whatif-actual-limit').textContent = fmtYen(actualFormulaLimit);
@@ -4820,6 +5153,7 @@
         document.querySelectorAll('#s4-rates-tbody tr').forEach((tr) => {
           tr.classList.toggle('active-row', !r26.isSeparateOnlyRate && Number(tr.dataset.rate) === r26.marginalRate);
         });
+        renderProgressiveSlices(r26);
         renderWhatIfBracket(r26);
 
         // Step 5
