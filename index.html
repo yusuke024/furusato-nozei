@@ -1875,16 +1875,6 @@
       color: var(--ink-muted);
     }
 
-    .pipeline-glossary-link {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--ink-primary);
-      text-decoration: underline;
-      text-decoration-color: var(--border-strong);
-      text-underline-offset: 3px;
-    }
-
     .pipeline-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -2303,129 +2293,246 @@
       color: var(--ink-muted);
     }
 
-    .glossary-details {
-      margin-top: 36px;
-      border: 1px solid var(--border);
+    /* Step 3: Two Parts of Annual Resident Tax Bill */
+    .rt-parts-card {
       background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      margin: 20px 0 24px;
     }
 
-    .glossary-summary {
-      list-style: none;
+    .rt-parts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .rt-part {
+      padding: 15px 16px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rt-part:last-child {
+      border-right: none;
+    }
+
+    .rt-part.is-base {
+      background: var(--bg-tinted);
+      box-shadow: inset 0 0 0 1px var(--ink-primary);
+    }
+
+    .rt-part-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      cursor: pointer;
-      user-select: none;
-      background: var(--bg-surface);
-      transition: background-color 0.15s;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .glossary-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .glossary-summary:hover {
-      background: var(--bg-tinted);
-    }
-
-    .glossary-summary-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .glossary-summary-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--ink-primary);
-    }
-
-    .glossary-summary-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .glossary-toggle-badge {
+    .rt-part-badge {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 4px 10px;
+      font-size: 10.5px;
+      padding: 1px 7px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       border: 1px solid var(--border-strong);
-      color: var(--ink-primary);
+      color: var(--ink-muted);
       background: var(--bg-surface);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .glossary-toggle-badge::before {
-      content: "+ Expand";
+    .rt-part.is-base .rt-part-badge {
+      background: var(--indigo-fill);
+      border-color: var(--indigo-fill);
+      color: var(--indigo-on-fill);
     }
 
-    .glossary-details[open] .glossary-summary {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-tinted);
+    .rt-part-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
     }
 
-    .glossary-details[open] .glossary-toggle-badge::before {
-      content: "− Collapse";
+    .rt-part-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 6px 0 4px;
     }
 
-    .glossary-body {
-      padding: 18px 20px 20px;
+    .rt-part-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      margin: 0;
     }
 
-    .glossary-controls {
+    .rt-parts-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
     }
 
-    .glossary-search {
-      flex: 1 1 240px;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 0;
-      background: var(--bg-input);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-    }
-
-    .glossary-search:focus {
-      border-color: var(--ink-primary);
-      outline: none;
-    }
-
-    .glossary-count {
-      font-family: var(--font-mono);
+    /* Inline Click-to-Unfold Technical Terms */
+    .pipeline-hint {
       font-size: 11.5px;
       color: var(--ink-muted);
-      white-space: nowrap;
+      letter-spacing: 0.02em;
     }
 
-    .glossary-table-wrap {
-      overflow-x: auto;
+    .term-trigger {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dotted var(--border-strong);
+      padding: 0 2px 1px;
+      margin: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: inline;
+      text-align: left;
+      line-height: inherit;
+      letter-spacing: inherit;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .term-trigger::after {
+      content: " +";
+      font-family: var(--font-mono);
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--ink-muted);
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .term-trigger:hover {
+      border-bottom-color: var(--ink-primary);
+      background: var(--bg-tinted);
+    }
+
+    .term-trigger[aria-expanded="true"] {
+      background: var(--indigo-fill);
+      color: var(--indigo-on-fill);
+      border-bottom-color: var(--indigo-fill);
+      padding: 1px 5px;
+    }
+
+    .term-trigger[aria-expanded="true"] .jp,
+    .term-trigger[aria-expanded="true"]::after {
+      color: var(--indigo-on-fill);
+    }
+
+    .term-trigger[aria-expanded="true"]::after {
+      content: " −";
+    }
+
+    .unfold-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin: 0;
+      transition: grid-template-rows 0.24s ease, opacity 0.2s ease, margin 0.24s ease;
+    }
+
+    .unfold-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin: -4px 0 18px;
+    }
+
+    .unfold-drawer-inner {
+      overflow: hidden;
+    }
+
+    .unfold-panel {
+      background: var(--bg-tinted);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--ink-primary);
+      padding: 14px 18px;
     }
 
-    .glossary-table th:nth-child(1) { width: 24%; }
-    .glossary-table th:nth-child(2) { width: 20%; }
-    .glossary-table th:nth-child(3) { width: 56%; }
+    .unfold-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
 
-    .glossary-term {
+    .unfold-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unfold-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+    }
+
+    .unfold-title {
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--ink-primary);
     }
 
-    .glossary-jp {
-      font-size: 0.84rem;
+    .unfold-close {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .unfold-close:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-surface);
+      opacity: 0.78;
+    }
+
+    .unfold-body {
+      font-size: 0.87rem;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .unfold-live {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
       color: var(--ink-secondary);
-      white-space: nowrap;
+    }
+
+    .unfold-live strong {
+      color: var(--ink-primary);
     }
 
     @media (max-width: 900px) {
@@ -2456,6 +2563,16 @@
     }
 
     @media (max-width: 720px) {
+      .rt-parts-grid {
+        grid-template-columns: 1fr;
+      }
+      .rt-part {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .rt-part:last-child {
+        border-bottom: none;
+      }
       .whatif-compare {
         grid-template-columns: 1fr;
       }
@@ -2468,9 +2585,6 @@
       }
       .tl-stage:last-child {
         border-bottom: none;
-      }
-      .glossary-jp {
-        white-space: normal;
       }
     }
   </style>
@@ -2568,7 +2682,7 @@
         <div class="pipeline-wrap">
           <div class="pipeline-head">
             <span class="pipeline-label">Live 6-Step Calculation Flow — Click Any Step to Inspect</span>
-            <a class="pipeline-glossary-link" href="#tax-glossary" id="jump-glossary-link">Tax Glossary (15 terms) ↓</a>
+            <span class="pipeline-hint">Click any dotted term <span class="mono">(+)</span> to unfold its explanation</span>
           </div>
           <nav class="pipeline-grid" aria-label="Live 6-step calculation flow">
             <a class="pipe-node" href="#step-1">
@@ -2613,7 +2727,7 @@
         </div>
 
         <p>
-          Japanese taxes are never calculated directly on your gross annual salary <span class="jp">(給与収入)</span>. First, the National Tax Agency automatically subtracts a standardized work-expense allowance called the <strong>Salary Income Deduction</strong> <span class="jp">(給与所得控除)</span>.
+          Japanese taxes are never calculated directly on your <button type="button" class="term-trigger" data-term="gross-salary" aria-expanded="false">gross annual salary <span class="jp">(給与収入)</span></button>. First, the National Tax Agency automatically subtracts a standardized work-expense allowance called the <button type="button" class="term-trigger" data-term="salary-deduction" aria-expanded="false">Salary Income Deduction <span class="jp">(給与所得控除)</span></button>.
         </p>
         <p>
           Under the <strong>2026 (Reiwa 8) tax reform</strong>, the minimum guaranteed Salary Income Deduction rose from ¥650,000 to <strong>¥740,000</strong> for earners up to ¥2,200,000, while the top cap remains <strong>¥1,950,000</strong> above ¥8,500,000. For your gross salary of <span class="chip" id="s1-salary-inline">¥5,000,000</span>, your deduction is <span class="chip" id="s1-ded-inline">¥1,440,000</span>, leaving a Salary Income of <span class="chip sage" id="s1-income-inline">¥3,560,000</span>.
@@ -2670,7 +2784,7 @@
         </div>
 
         <p>
-          Next, subtract your personal and insurance deductions <span class="jp">(所得控除)</span>—such as Social Insurance, Basic Deduction, Spouse/Dependents, iDeCo, Life Insurance, and Medical Expenses—from your Salary Income.
+          Next, subtract your <button type="button" class="term-trigger" data-term="income-deductions" aria-expanded="false">personal and insurance deductions <span class="jp">(所得控除)</span></button>—such as Social Insurance, <button type="button" class="term-trigger" data-term="basic-deduction" aria-expanded="false">Basic Deduction <span class="jp">(基礎控除)</span></button>, Spouse/Dependents (including <button type="button" class="term-trigger" data-term="non-resident-dep" aria-expanded="false">Non-Resident Dependents <span class="jp">(国外居住親族)</span></button>), iDeCo, Life Insurance, and Medical Expenses—from your Salary Income.
         </p>
         <p>
           Here is the single biggest reason manual estimates go wrong: <strong>Income Tax and Resident Tax use different deduction amounts</strong>. In 2026, your Income Tax Basic Deduction <span class="jp">(所得税の基礎控除)</span> is <span class="chip" id="s2-it-basic-inline">¥1,040,000</span>, while your Resident Tax Basic Deduction <span class="jp">(住民税の基礎控除)</span> remains <span class="chip amber" id="s2-rt-basic-inline">¥430,000</span>. Family and life-insurance deductions are also slightly smaller for Resident Tax.
@@ -2720,14 +2834,14 @@
             </div>
           </div>
           <p class="formula-note">
-            Notice that your <strong>Resident Taxable Income</strong> is usually higher than your <strong>Income Tax Taxable Income</strong>. In Step 3, we use Resident Taxable Income to find your tax levy; in Step 4, we use Income Tax Taxable Income to find your marginal tax rate.
+            Notice that your <button type="button" class="term-trigger" data-term="taxable-income" aria-expanded="false">Taxable Income <span class="jp">(課税所得)</span></button> is usually higher for Resident Tax than for Income Tax. In Step 3, we use Resident Taxable Income to find your local tax levy; in Step 4, we use Income Tax Taxable Income to find your marginal tax rate.
           </p>
         </div>
 
         <!-- Interactive Gensen Choshuhyo Guide -->
         <h3>Where to Find These Numbers on Your <em>Gensen Choshuhyo</em> <span class="jp">(源泉徴収票)</span></h3>
         <p>
-          If you have last year's (or this December's) Withholding Tax Slip from your employer, click any of the four highlighted boxes below to see how it maps into the calculator.
+          If you have last year's (or this December's) <button type="button" class="term-trigger" data-term="gensen" aria-expanded="false">Withholding Tax Slip <span class="jp">(源泉徴収票)</span></button> from your employer, click any of the four highlighted boxes below to see how it maps into the calculator.
         </p>
         <div class="gensen-card">
           <div class="gensen-header">
@@ -2774,7 +2888,48 @@
         </div>
 
         <p>
-          Unlike national Income Tax, Resident Tax <span class="jp">(住民税)</span> has a flat <strong>10%</strong> rate (6% municipal + 4% prefectural) on your Resident Taxable Income. To prevent double-taxation from the statutory gap in personal deductions between national and local taxes, municipalities subtract a small <strong>Adjustment Deduction</strong> <span class="jp">(調整控除)</span>—typically 5% of your personal deduction difference (at least ¥2,500 when Resident Taxable Income exceeds ¥2,000,000).
+          Every June, your city and prefecture bill you for local Resident Tax <span class="jp">(住民税)</span>. That bill is always made of <strong>two separate parts</strong>: a flat ~¥5,000 annual fee (<button type="button" class="term-trigger" data-term="per-capita-levy" aria-expanded="false">Per-Capita Levy <span class="jp">(均等割)</span></button>) that every resident pays equally, plus a percentage of your taxable income (<button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></button>).
+        </p>
+        <p>
+          <strong>Why this distinction matters:</strong> Your Furusato Nozei 20% Special Cap is calculated <em>only</em> from the <strong>income-based part</strong> of local Resident Tax—it excludes the flat ~¥5,000 fee, excludes National Income Tax, and excludes Social Insurance.
+        </p>
+
+        <!-- Two Parts of Your Annual Resident Tax Bill -->
+        <div class="rt-parts-card">
+          <div class="formula-caption">
+            <span>Anatomy of Your Annual Local Resident Tax Bill</span>
+            <span class="jp">住民税 ＝ 均等割（定額）＋ 所得割（所得比例）</span>
+          </div>
+          <div class="rt-parts-grid">
+            <div class="rt-part">
+              <div>
+                <div class="rt-part-top">
+                  <span class="rt-part-name">Part 1 · Flat Fee <span class="jp">(均等割)</span></span>
+                  <span class="rt-part-badge">Excluded</span>
+                </div>
+                <div class="rt-part-val" id="s3-part-flat">~¥5,000 / yr</div>
+              </div>
+              <p class="rt-part-desc">Fixed flat amount everyone pays regardless of income (~¥4,000 municipal/prefectural + ¥1,000 Forest Environment Tax). Ignored by Furusato Nozei.</p>
+            </div>
+            <div class="rt-part is-base">
+              <div>
+                <div class="rt-part-top">
+                  <span class="rt-part-name">Part 2 · Income-Based Part <span class="jp">(所得割額)</span></span>
+                  <span class="rt-part-badge">20% Cap Base</span>
+                </div>
+                <div class="rt-part-val" id="s3-part-levy">¥235,500</div>
+              </div>
+              <p class="rt-part-desc" id="s3-part-levy-desc">10% of taxable salary (+ 5% of declared separate stock gains/dividends), minus the small Adjustment Credit. Your 20% Special Cap = <strong>¥47,100</strong>.</p>
+            </div>
+          </div>
+          <div class="rt-parts-foot">
+            <span>Estimated Local Resident Tax Bill: <strong class="mono" id="s3-part-total">~¥240,500</strong></span>
+            <span>National Income Tax &amp; Social Insurance are <strong>not</strong> part of this 20% cap base.</span>
+          </div>
+        </div>
+
+        <p>
+          To compute Part 2 (the income-based levy), take a flat <strong>10%</strong> (6% municipal + 4% prefectural) of your comprehensive Resident Taxable Income—plus <strong>5%</strong> of any declared <button type="button" class="term-trigger" data-term="separate-tax" aria-expanded="false">separate-taxation stock gains or dividends <span class="jp">(申告分離課税)</span></button>—then subtract a small <button type="button" class="term-trigger" data-term="adjustment-deduction" aria-expanded="false">Adjustment Deduction <span class="jp">(調整控除)</span></button> (typically ¥2,500+).
         </p>
 
         <div class="formula-box">
@@ -2836,7 +2991,7 @@
         </div>
 
         <p>
-          Japan's national Income Tax <span class="jp">(所得税)</span> is progressive across 7 tiers from <strong>5% to 45%</strong>. Until 2037, every tier is also multiplied by <strong>1.021</strong> for the 2.1% Reconstruction Special Income Tax <span class="jp">(復興特別所得税)</span>.
+          Japan's national <button type="button" class="term-trigger" data-term="marginal-rate" aria-expanded="false">Income Tax <span class="jp">(所得税)</span></button> is progressive across 7 tiers from <strong>5% to 45%</strong>. Until 2037, every tier is also multiplied by <strong>1.021</strong> for the 2.1% <button type="button" class="term-trigger" data-term="reconstruction-surtax" aria-expanded="false">Reconstruction Special Income Tax <span class="jp">(復興特別所得税)</span></button>.
         </p>
         <p>
           With an Income Tax Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your marginal bracket is <span class="chip" id="s4-rate-inline">5%</span>, giving an effective marginal rate of <span class="chip" id="s4-eff-rate-inline">5.105%</span>. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Resident Tax's Special Deduction bucket.
@@ -2933,11 +3088,11 @@
         </p>
         <p>
           ① <strong>Income Tax Refund</strong>: <span class="mono">(D − 2,000) × (Rate × 1.021)</span><br>
-          ② <strong>Resident Tax Basic</strong> <span class="jp">(基本分)</span>: <span class="mono">(D − 2,000) × 10%</span><br>
-          ③ <strong>Resident Tax Special</strong> <span class="jp">(特例分)</span>: <span class="mono">(D − 2,000) × (90% − Rate × 1.021)</span>
+          ② <button type="button" class="term-trigger" data-term="rt-basic" aria-expanded="false">Resident Tax Basic <span class="jp">(基本分)</span></button>: <span class="mono">(D − 2,000) × 10%</span><br>
+          ③ <button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">Resident Tax Special <span class="jp">(特例分)</span></button>: <span class="mono">(D − 2,000) × (90% − Rate × 1.021)</span>
         </p>
         <p>
-          Bucket ③ has a hard statutory ceiling: it can never exceed <strong>20% of your Resident Tax Income Levy</strong> <span class="jp">(住民税所得割額の20%)</span>. Solving <span class="mono">(D − 2,000) × Special Ratio = Levy × 20%</span> for <span class="mono">D</span> gives the exact Furusato Nozei upper limit!
+          Bucket ③ has a hard statutory ceiling: it can never exceed <strong>20% of your <button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></button></strong>. Solving <span class="mono">(D − 2,000) × Special Ratio = Levy × 20%</span> for <span class="mono">D</span> gives the exact Furusato Nozei upper limit!
         </p>
 
         <div class="formula-box">
@@ -3068,7 +3223,7 @@
 
         <h3>2. One-Stop Exception <span class="jp">(ワンストップ特例)</span> vs. Final Tax Return <span class="jp">(確定申告)</span> &amp; Mortgage Credit</h3>
         <p>
-          For most salaried employees without a mortgage credit, both filing methods yield virtually the same limit. However, if you claim a <strong>Housing Loan Deduction</strong> <span class="jp">(住宅ローン控除)</span>, filing method matters enormously:
+          For most salaried employees without a mortgage credit, both <button type="button" class="term-trigger" data-term="one-stop" aria-expanded="false">One-Stop Exception <span class="jp">(ワンストップ特例)</span></button> and <button type="button" class="term-trigger" data-term="tax-return" aria-expanded="false">Final Tax Return <span class="jp">(確定申告)</span></button> yield virtually the same limit. However, if you claim a <button type="button" class="term-trigger" data-term="housing-loan" aria-expanded="false">Housing Loan Deduction <span class="jp">(住宅ローン控除)</span></button>, filing method matters enormously:
         </p>
 
         <div class="compare-grid">
@@ -3180,111 +3335,6 @@
           <li><label class="check-label"><input type="checkbox" data-check="2"><span><strong>One-Stop Exception deadline is January 10, 2027:</strong> Must arrive at each municipality (or be submitted online via My Number Card) by Jan 10, and you must donate to <strong>5 or fewer unique municipalities</strong> (multiple donations to the same city count as 1).</span></label></li>
           <li><label class="check-label"><input type="checkbox" data-check="3"><span><strong>If you file a Tax Return for anything else (medical expenses, Year 1 mortgage, side income):</strong> Any One-Stop applications are automatically voided—you must re-include <em>all</em> Furusato Nozei donations on your Final Tax Return by March 15, 2027.</span></label></li>
         </ul>
-
-        <!-- Collapsible Tax Glossary Table -->
-        <details class="glossary-details" id="tax-glossary">
-          <summary class="glossary-summary">
-            <div class="glossary-summary-left">
-              <span class="glossary-summary-title">Tax Terms &amp; Japanese Glossary <span class="jp">(用語集)</span></span>
-              <span class="glossary-summary-sub">Plain-English definitions for 15 terms used in this guide—including Levy, Per-Capita Levy, Adjustment Deduction &amp; Special Cap</span>
-            </div>
-            <span class="glossary-toggle-badge" aria-hidden="true"></span>
-          </summary>
-          <div class="glossary-body">
-            <div class="glossary-controls">
-              <input type="search" class="glossary-search" id="glossary-search" placeholder="Filter terms (e.g. levy, basic, 所得割, remittance)..." aria-label="Filter glossary terms">
-              <span class="glossary-count" id="glossary-count">Showing 15 of 15 terms</span>
-            </div>
-            <div class="glossary-table-wrap">
-              <table class="glossary-table" aria-label="Furusato Nozei and Japanese tax glossary">
-                <thead>
-                  <tr>
-                    <th>Term</th>
-                    <th>Japanese <span class="jp">(日本語)</span></th>
-                    <th>What It Means Here</th>
-                  </tr>
-                </thead>
-                <tbody id="glossary-tbody">
-                  <tr>
-                    <td class="glossary-term">Resident Tax Income Levy</td>
-                    <td class="glossary-jp">住民税所得割額</td>
-                    <td>The <strong>income-based</strong> portion of your local Resident Tax (10% of comprehensive taxable income + 5% of separate stock gains/dividends, minus Adjustment Deduction). Your Furusato Nozei 20% Special Cap is calculated strictly from this figure—not total taxes paid.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Per-Capita Levy</td>
-                    <td class="glossary-jp">均等割</td>
-                    <td>The flat fixed portion of Resident Tax (~¥5,000/year regardless of income, including the ¥1,000 Forest Environment Tax). <strong>Excluded</strong> from Furusato Nozei's 20% cap calculation.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Gross Salary</td>
-                    <td class="glossary-jp">給与収入 / 支払金額</td>
-                    <td>Total pre-tax salary and bonuses received from Jan 1 to Dec 31 before any deductions (Box ① on your <em>Gensen Choshuhyo</em>).</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Salary Income</td>
-                    <td class="glossary-jp">給与所得</td>
-                    <td>Gross Salary minus the automatic Salary Income Deduction (Box ② on your <em>Gensen Choshuhyo</em>). Starting base before personal deductions.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Salary Income Deduction</td>
-                    <td class="glossary-jp">給与所得控除</td>
-                    <td>Automatic work-expense allowance subtracted from Gross Salary (2026 minimum ¥740,000 for salary ≤ ¥2.2M; capped at ¥1,950,000 above ¥8.5M).</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Income Deductions</td>
-                    <td class="glossary-jp">所得控除</td>
-                    <td>Personal and insurance allowances subtracted from income before applying tax rates (Basic, Social Insurance, Spouse, Dependents, iDeCo, Insurance, Medical). National Income Tax and local Resident Tax use <strong>different</strong> amounts for several personal deductions.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Taxable Income</td>
-                    <td class="glossary-jp">課税所得金額</td>
-                    <td>Income remaining after subtracting Income Deductions, floored down to the nearest ¥1,000. You have two separate totals: one for Income Tax (Step 4 rate) and one for Resident Tax (Step 3 levy).</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Adjustment Deduction</td>
-                    <td class="glossary-jp">調整控除</td>
-                    <td>A small Resident Tax credit (usually ¥2,500+) compensating for the statutory personal-deduction gap (<em>人的控除差</em>) between Income Tax and Resident Tax.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Marginal Income Tax Rate</td>
-                    <td class="glossary-jp">所得税率 (×1.021)</td>
-                    <td>The progressive national tax bracket (5%–45%) on your top slice of Income Tax Taxable Income, multiplied by 1.021 for the 2.1% Reconstruction Surtax (<em>復興特別所得税</em>) through 2037.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Special Deduction &amp; 20% Cap</td>
-                    <td class="glossary-jp">特例分・特例控除上限</td>
-                    <td>Bucket ③ of your Furusato Nozei tax credit (<code>90% − Rate × 1.021</code>), hard-capped at <strong>20% of your Resident Tax Income Levy</strong>. Exceeding this cap triggers the over-donation cliff.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">One-Stop Exception</td>
-                    <td class="glossary-jp">ワンストップ特例制度</td>
-                    <td>Simplified paper/My Number Card filing for salaried employees donating to ≤ 5 unique municipalities who do not file a Final Tax Return. Applies 100% of the benefit as next year's Resident Tax reduction.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Final Tax Return</td>
-                    <td class="glossary-jp">確定申告</td>
-                    <td>Annual national tax return (Feb 16–Mar 15). Required if salary &gt; ¥20M, or when declaring RSUs, stock gains/dividends, medical deductions, Year 1 mortgage credit, or &gt; 5 municipalities. Voids any One-Stop forms.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Separate vs. Comprehensive</td>
-                    <td class="glossary-jp">申告分離課税 / 総合課税</td>
-                    <td>Separate taxation taxes declared stock gains/dividends at a flat 20.315% (15.315% IT + 5% RT); Comprehensive combines dividends into progressive salary brackets (5–45% IT + 10% RT).</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Non-Resident Dependent</td>
-                    <td class="glossary-jp">国外居住親族</td>
-                    <td>An eligible dependent living abroad (2026 income ≤ ¥620,000). Ages 30–69 require ≥ ¥380,000/year remittance proof per person (<em>38万円送金要件</em>) to claim the living-apart dependent deduction.</td>
-                  </tr>
-                  <tr>
-                    <td class="glossary-term">Gensen Choshuhyo</td>
-                    <td class="glossary-jp">源泉徴収票</td>
-                    <td>Annual Withholding Tax Slip issued by your employer each Dec/Jan listing Gross Salary, Salary Income, Total IT Deductions, and Social Insurance.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </details>
       </section>
     </main>
 
@@ -4733,6 +4783,16 @@
         renderGensenDetail(r26);
 
         // Step 3
+        const estFlatPerCapita = r26.residentTaxLevy > 0 ? 5000 : 0;
+        $('s3-part-flat').textContent = estFlatPerCapita > 0 ? '~¥5,000 / yr' : '¥0 (exempt)';
+        $('s3-part-levy').textContent = fmtYen(r26.residentTaxLevy);
+        $('s3-part-levy-desc').innerHTML = r26.sepIncome > 0
+          ? `10% of taxable salary (${fmtYen(r26.rtCompLevy)}) + 5% of separate gains/dividends (${fmtYen(r26.rtCapGainLevy)}) − ${fmtYen(r26.adjustmentDeduction)} adjustment credit. Your 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`
+          : `10% of taxable salary (${fmtYen(r26.rtCompLevy)}) − ${fmtYen(r26.adjustmentDeduction)} adjustment credit. Your 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`;
+        $('s3-part-total').textContent = estFlatPerCapita > 0
+          ? '~' + fmtYen(r26.residentTaxLevy + estFlatPerCapita)
+          : '¥0';
+
         $('s3-rt-taxable').textContent = fmtYen(r26.rtTaxableIncome);
         $('s3-capgain-wrap').style.display = r26.sepIncome > 0 ? 'inline-flex' : 'none';
         $('s3-rt-capgain').textContent = fmtYen(r26.rtCapGainTaxable);
@@ -4832,6 +4892,7 @@
 
         renderCashFlowTimeline(r26);
         renderChecklistProgress();
+        refreshOpenUnfoldDrawers(r26);
         saveToStorage();
       }
 
@@ -5095,21 +5156,220 @@
         });
       });
 
-      // Collapsible Tax Glossary (auto-open from jump link + live filter)
-      const glossaryDetails = $('tax-glossary');
-      const glossaryRows = Array.from(document.querySelectorAll('#glossary-tbody tr'));
-      $('jump-glossary-link').addEventListener('click', () => {
-        glossaryDetails.open = true;
-      });
-      $('glossary-search').addEventListener('input', (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        let shown = 0;
-        glossaryRows.forEach((tr) => {
-          const match = !q || tr.textContent.toLowerCase().includes(q);
-          tr.style.display = match ? '' : 'none';
-          if (match) shown += 1;
+      // Inline Click-to-Unfold Technical Term Explanations
+      const TERM_LIBRARY = {
+        'gross-salary': {
+          title: 'Gross Annual Salary',
+          jp: '給与収入 / 支払金額',
+          body: 'Your total pre-tax salary and bonuses paid from Jan 1 to Dec 31 before any income tax, resident tax, or social insurance is withheld. It is the starting number in Box ① (支払金額) of your Gensen Choshuhyo.',
+          live: (r26) => `Your current Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> → after subtracting the Salary Income Deduction, your Salary Income is <strong>${fmtYen(r26.salaryIncome)}</strong>.`
+        },
+        'salary-deduction': {
+          title: 'Salary Income Deduction',
+          jp: '給与所得控除',
+          body: 'An automatic standard allowance for salaried employees (like built-in business expenses—suits, commuting, work tools—without needing receipts). Under 2026 rules, the minimum rose to ¥740,000 for salaries up to ¥2.2M, and caps at ¥1,950,000 above ¥8.5M.',
+          live: (r26) => `Your 2026 deduction: <strong>${fmtYen(r26.salaryStep.deduction)}</strong> (${escapeHtml(r26.salaryStep.formulaText)}).`
+        },
+        'income-deductions': {
+          title: 'Income Deductions',
+          jp: '所得控除',
+          body: 'Personal and insurance allowances subtracted from your income before tax rates are applied—including Basic Deduction, Social Insurance, Spouse, Dependents, iDeCo, Life/Earthquake Insurance, and Medical Expenses. Crucially, National Income Tax and Local Resident Tax allow different amounts for personal deductions.',
+          live: (r26) => `Your totals: <strong>${fmtYen(r26.totalItDeductions)}</strong> (Income Tax) vs. <strong>${fmtYen(r26.totalRtDeductions)}</strong> (Resident Tax).`
+        },
+        'basic-deduction': {
+          title: 'Basic Deduction',
+          jp: '基礎控除',
+          body: 'A baseline tax-free allowance granted to almost all taxpayers. Under the 2026 (Reiwa 8) reform, the National Income Tax Basic Deduction rose to up to ¥1,040,000 (tapering by income), while the Local Resident Tax Basic Deduction stayed at ¥430,000.',
+          live: (r26) => `Your 2026 Basic Deduction: <strong>${fmtYen(r26.basic.it)}</strong> (Income Tax) vs. <strong>${fmtYen(r26.basic.rt)}</strong> (Resident Tax).`
+        },
+        'non-resident-dep': {
+          title: 'Non-Resident Dependents',
+          jp: '国外居住親族',
+          body: 'Eligible relatives living outside Japan whose 2026 total income is ≤ ¥620,000. For ages 30–69, Japan requires proof that you remitted at least ¥380,000/year per person (38万円送金要件) to unlock the standard living-apart deduction (¥380k Income Tax / ¥330k Resident Tax). Ages 70+ abroad get ¥480k IT / ¥380k RT with remittance proof (no ¥380k floor).',
+          live: () => `Claimable via Year-End Adjustment with Certificate of Relatives (親族関係書類) and Remittance Proof (送金関係書類)—no Final Tax Return required.`
+        },
+        'taxable-income': {
+          title: 'Taxable Income',
+          jp: '課税所得金額',
+          body: 'The income left after subtracting all Income Deductions, always rounded down to the nearest ¥1,000. Because Resident Tax has smaller deductions than Income Tax, you actually have two different Taxable Income numbers.',
+          live: (r26) => `Your two bases: <strong>${fmtYen(r26.rtTaxableIncome)}</strong> (Resident Tax, used in Step 3) vs. <strong>${fmtYen(r26.itTaxableIncome)}</strong> (Income Tax, used in Step 4).`
+        },
+        'gensen': {
+          title: 'Withholding Tax Slip (Gensen Choshuhyo)',
+          jp: '給与所得の源泉徴収票',
+          body: 'The one-page annual salary & tax summary your employer gives you each December or January after Year-End Adjustment. Its top row holds the exact four numbers needed to estimate your Furusato Nozei limit accurately.',
+          live: (r26) => `Box ① Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> · Box ② Salary Income: <strong>${fmtYen(r26.salaryIncome)}</strong> · Box ③ IT Deductions: <strong>${fmtYen(r26.totalItDeductions)}</strong>.`
+        },
+        'per-capita-levy': {
+          title: 'Per-Capita Levy (Flat City/Prefecture Fee)',
+          jp: '住民税 均等割',
+          body: 'The fixed flat membership fee part of local Resident Tax—about ¥5,000/year (~¥4,000 municipal/prefectural + ¥1,000 Forest Environment Tax) that every resident pays regardless of whether they earn ¥3M or ¥50M. It is completely excluded from Furusato Nozei\'s 20% Special Cap.',
+          live: (r26) => `Even if your total local Resident Tax bill is ~<strong>${fmtYen(r26.residentTaxLevy + (r26.residentTaxLevy > 0 ? 5000 : 0))}</strong>, this flat ~¥5,000 fee is ignored when computing your Furusato Nozei limit.`
+        },
+        'income-levy': {
+          title: 'Resident Tax Income Levy (Income-Based Part)',
+          jp: '住民税 所得割額',
+          body: 'The income-based portion of your local Resident Tax bill: 10% of your taxable salary (plus 5% of declared separate stock gains/dividends), minus the small Adjustment Credit. Japan caps Furusato Nozei\'s Bucket ③ at 20% of THIS number strictly—not 20% of National Income Tax, Social Insurance, or the flat ¥5,000 city fee.',
+          live: (r26) => `Your Income-Based Part: <strong>${fmtYen(r26.residentTaxLevy)}</strong> → 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`
+        },
+        'separate-tax': {
+          title: 'Separate Taxation for Stocks & Dividends',
+          jp: '申告分離課税',
+          body: 'Instead of stacking stock capital gains or dividends on top of your salary brackets (which can reach 55% combined), Separate Taxation taxes declared stock profits at a flat 20.315% (15.315% National Income Tax + 5% Local Resident Tax). That 5% local portion increases your Resident Tax Income Levy and therefore raises your Furusato Nozei limit.',
+          live: (r26) => r26.sepIncome > 0
+            ? `Your declared separate gains/dividends (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5%) to your Resident Tax Levy.`
+            : 'Currently ¥0 entered. Enter declared foreign-broker/RSU stock gains or dividends in the calculator to see the 5% boost live.'
+        },
+        'adjustment-deduction': {
+          title: 'Adjustment Deduction',
+          jp: '調整控除',
+          body: 'A small automatic discount on your Resident Tax bill (usually ¥2,500 or slightly more if you have dependents/spouse). It exists so you are not over-taxed because Resident Tax uses smaller personal deduction amounts than National Income Tax.',
+          live: (r26) => `Your Adjustment Deduction: <strong>−${fmtYen(r26.adjustmentDeduction)}</strong> (computed from your ${fmtYen(r26.personalDiffSum)} personal deduction difference).`
+        },
+        'marginal-rate': {
+          title: 'Marginal Income Tax Rate',
+          jp: '所得税の限界税率',
+          body: 'Japan\'s national Income Tax is progressive: only the top slice of your Income Tax Taxable Income is taxed at your highest bracket (5% to 45%). Furusato Nozei deductions peel off that top slice first, which is why your top marginal rate determines Bucket ①.',
+          live: (r26) => `Your current bracket: <strong>${r26.isSeparateOnlyRate ? '15% (Separate)' : Math.round(r26.marginalRate * 100) + '%'}</strong> on ${fmtYen(r26.itTaxableIncome)} Income Tax Taxable Income.`
+        },
+        'reconstruction-surtax': {
+          title: 'Reconstruction Special Income Tax (× 1.021)',
+          jp: '復興特別所得税',
+          body: 'A temporary 2.1% surtax added on top of National Income Tax through 2037 to fund 2011 Tohoku earthquake recovery. Because it multiplies your tax rate by 1.021 (e.g. 10% → 10.21%), it slightly increases Bucket ① and slightly reduces Bucket ③\'s Special Ratio.',
+          live: (r26) => `Your rate with surtax: ${Math.round(r26.marginalRate * 100)}% × 1.021 = <strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong>.`
+        },
+        'rt-basic': {
+          title: 'Resident Tax Basic Deduction (Bucket ②)',
+          jp: '住民税 基本分 (10%)',
+          body: 'A flat 10% credit on your deductible donation (D − ¥2,000), deducted from next year\'s Resident Tax. It applies up to 30% of your total income—so even if you over-donate past the 20% Special Cap cliff, Bucket ② still refunds 10% of the excess.',
+          live: (r26) => {
+            const sim = r26.simulateDonation(r26.effectiveLimit, state.filingMethod);
+            return `At your ${fmtYen(r26.effectiveLimit)} limit, Bucket ② covers <strong>${fmtYen(sim.residentBasic)}</strong> (10%).`;
+          }
+        },
+        'rt-special': {
+          title: 'Resident Tax Special Deduction (Bucket ③)',
+          jp: '住民税 特例分 (上限20%)',
+          body: 'The "remainder" bucket unique to Furusato Nozei: it covers whatever percentage is left after Income Tax and the 10% Basic bucket so all three buckets sum to 100%. Because the law hard-caps Bucket ③ at 20% of your Resident Tax Income Levy, hitting this cap is what creates your Furusato Nozei upper limit.',
+          live: (r26) => `Your Special Ratio is <strong>${fmtPct(r26.specialRatio, 3)}</strong>, capped at <strong>${fmtYen(r26.specialCap)}</strong> (20% of ${fmtYen(r26.residentTaxLevy)}).`
+        },
+        'one-stop': {
+          title: 'One-Stop Exception System',
+          jp: 'ワンストップ特例制度',
+          body: 'A simplified filing option for salaried employees who donate to 5 or fewer unique municipalities and have no other reason to file a Final Tax Return. Instead of refunding Bucket ① from National Income Tax, 100% of your tax credit comes off next year\'s monthly Resident Tax payslips.',
+          live: (r26) => `Your One-Stop limit: <strong>${fmtYen(r26.oneStopLimit)}</strong> (submit to each city by Jan 10, 2027).`
+        },
+        'tax-return': {
+          title: 'Final Tax Return (Kakutei Shinkoku)',
+          jp: '確定申告',
+          body: 'Japan\'s annual tax return filed between Feb 16 and Mar 15. Required if your gross salary exceeds ¥20M, or if you declare RSUs, stock gains/dividends, medical expenses, Year 1 mortgage credits, or > 5 municipalities. Filing a Final Tax Return automatically cancels any One-Stop forms—so you must include all Furusato Nozei donations on your return.',
+          live: (r26) => `Your Final Tax Return limit: <strong>${fmtYen(r26.taxReturnLimit)}</strong> (Bucket ① refunded to bank in Apr–May; Buckets ② & ③ reduce payslips Jun–May).`
+        },
+        'housing-loan': {
+          title: 'Housing Loan Deduction (Mortgage Tax Credit)',
+          jp: '住宅ローン控除',
+          body: 'A direct tax credit (0.7% of year-end mortgage balance for eligible homes) subtracted from National Income Tax first, with any unused portion spilling over into Resident Tax up to ¥97,500/year. If your mortgage credit already hits that ¥97,500 Resident Tax cap, filing a Final Tax Return for Furusato Nozei can waste part of your mortgage credit—whereas One-Stop avoids touching Income Tax.',
+          live: (r26) => state.mortgageCredit > 0
+            ? `With your ${fmtYen(state.mortgageCredit)} credit: One-Stop limit = <strong>${fmtYen(r26.oneStopLimit)}</strong> vs. Tax Return limit = <strong>${fmtYen(r26.taxReturnLimit)}</strong>.`
+            : 'Currently ¥0 entered. Enter your mortgage credit in the Detailed tab (or try Preset 04) to test the interaction.'
+        }
+      };
+
+      function buildUnfoldPanelHtml(termKey, r26) {
+        const entry = TERM_LIBRARY[termKey];
+        if (!entry) return '';
+        const liveHtml = typeof entry.live === 'function' ? entry.live(r26) : '';
+        return `
+          <div class="unfold-panel">
+            <div class="unfold-head">
+              <div class="unfold-title-group">
+                <span class="unfold-tag">Term</span>
+                <span class="unfold-title">${escapeHtml(entry.title)} <span class="jp">(${escapeHtml(entry.jp)})</span></span>
+              </div>
+              <button type="button" class="unfold-close" aria-label="Close explanation">× Close</button>
+            </div>
+            <p class="unfold-body">${entry.body}</p>
+            ${liveHtml ? `<div class="unfold-live">${liveHtml}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function closeUnfoldDrawer(drawer, blockEl) {
+        if (!drawer) return;
+        blockEl.querySelectorAll('.term-trigger[aria-expanded="true"]').forEach((b) => {
+          b.setAttribute('aria-expanded', 'false');
         });
-        $('glossary-count').textContent = `Showing ${shown} of ${glossaryRows.length} terms`;
+        drawer.classList.remove('open');
+        const onDone = () => {
+          if (!drawer.classList.contains('open') && drawer.parentNode) {
+            drawer.parentNode.removeChild(drawer);
+          }
+        };
+        drawer.addEventListener('transitionend', onDone, { once: true });
+        setTimeout(onDone, 280);
+      }
+
+      function refreshOpenUnfoldDrawers(r26) {
+        document.querySelectorAll('.unfold-drawer.open').forEach((drawer) => {
+          const termKey = drawer.dataset.activeTerm;
+          const inner = drawer.querySelector('.unfold-drawer-inner');
+          if (termKey && inner && TERM_LIBRARY[termKey]) {
+            inner.innerHTML = buildUnfoldPanelHtml(termKey, r26);
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('.unfold-close');
+        if (closeBtn) {
+          const drawer = closeBtn.closest('.unfold-drawer');
+          const blockEl = drawer ? drawer.previousElementSibling : null;
+          if (drawer && blockEl) closeUnfoldDrawer(drawer, blockEl);
+          return;
+        }
+
+        const trigger = e.target.closest('.term-trigger');
+        if (!trigger) return;
+
+        const termKey = trigger.dataset.term;
+        if (!TERM_LIBRARY[termKey]) return;
+
+        const blockEl = trigger.closest('p, .formula-note, li');
+        if (!blockEl || !blockEl.parentNode) return;
+
+        const nextEl = blockEl.nextElementSibling;
+        const existingDrawer = nextEl && nextEl.classList.contains('unfold-drawer') ? nextEl : null;
+
+        // Clicking the already-open term folds it back up
+        if (existingDrawer && existingDrawer.classList.contains('open') && existingDrawer.dataset.activeTerm === termKey) {
+          closeUnfoldDrawer(existingDrawer, blockEl);
+          return;
+        }
+
+        // Reset triggers in the same paragraph and highlight the clicked one
+        blockEl.querySelectorAll('.term-trigger').forEach((b) => {
+          b.setAttribute('aria-expanded', b === trigger ? 'true' : 'false');
+        });
+
+        const { y2026 } = Engine.calculateAll(state);
+        const panelHtml = buildUnfoldPanelHtml(termKey, y2026);
+
+        if (existingDrawer) {
+          existingDrawer.dataset.activeTerm = termKey;
+          existingDrawer.querySelector('.unfold-drawer-inner').innerHTML = panelHtml;
+          requestAnimationFrame(() => existingDrawer.classList.add('open'));
+        } else {
+          const drawer = document.createElement('div');
+          drawer.className = 'unfold-drawer';
+          drawer.dataset.activeTerm = termKey;
+          drawer.setAttribute('role', 'region');
+          drawer.setAttribute('aria-label', TERM_LIBRARY[termKey].title);
+          drawer.innerHTML = `<div class="unfold-drawer-inner">${panelHtml}</div>`;
+          blockEl.insertAdjacentElement('afterend', drawer);
+          // Trigger layout reflow so CSS grid-template-rows animates cleanly from 0fr -> 1fr
+          void drawer.offsetHeight;
+          drawer.classList.add('open');
+        }
       });
 
       // Active chapter highlight on scroll
