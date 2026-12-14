@@ -24,7 +24,7 @@ The application respects system `prefers-color-scheme` by default (`◐ Auto`) a
 | `--bg-paper` | `#FFFFFF` | `#121212` | Primary page canvas |
 | `--bg-surface` | `#FFFFFF` | `#181818` | Cards, inspector, inputs, tables |
 | `--bg-tinted` | `#F5F5F5` | `#222222` | Table headers, active rows, secondary panels |
-| `--bg-topbar` | `rgba(255, 255, 255, 0.96)` | `rgba(18, 18, 18, 0.96)` | Sticky navigation header |
+| `--bg-topbar` | `#FFFFFF` | `#121212` | Sticky navigation header (opaque) |
 | `--bg-input` | `#FFFFFF` | `#141414` | Number inputs and selects |
 | `--light-surface` | `#EDEDED` | `#262626` | Inline variable chips, passed tax brackets |
 | `--tag-bg` | `#707070` | `#545454` | Rectangular category & step tags (`#FFFFFF` text) |
@@ -121,6 +121,12 @@ The application respects system `prefers-color-scheme` by default (`◐ Auto`) a
 - **Callouts (`.callout`)**: Flat card with `1px solid var(--border)` perimeter and a `3px solid` left accent bar (`--ink-primary` default/info, `--vermilion` warn, `--sage` good).
 - **Data Tables (`.table-wrap`)**: Full-width collapsed-border tables (`1px solid var(--border)`), `--bg-tinted` uppercase `12px` headers, right-aligned tabular numeric columns (`.num`), and bold `--bg-tinted` active tier rows.
 - **Interactive Gensen Choshuhyo (`.gensen-card`)**: 4-column (`2×2` mobile) bordered grid mimicking Japan's withholding slip (`源泉徴収票`) with circular `①–④` badges and a live detail panel underneath.
+- **Live 6-Step Calculation Pipeline (`.pipeline-grid`)**: 6-column (`3×2` ≤ 900px) bordered jump-navigation strip in the Hero displaying live figures from Step 01 through the final solid `--indigo-fill` result block, paired with a quick-jump link to the glossary.
+- **Parallel Tax-World Split Visual (`.split-card`)**: Dual horizontal SVG bars (`#s2-parallel-svg`) comparing Income Tax deductions/taxable base against Resident Tax deductions/taxable base on a shared scale, with a left-ruled gap summary banner.
+- **Interactive What-If Bracket Explorer (`.whatif-card`)**: Clickable progressive bracket buttons (`.bracket-seg`) paired with a 100% proportional refund-split bar (`.whatif-prop-bar`) and side-by-side actual vs. preview limit comparison.
+- **Live 2026–2028 Cash-Flow Timeline (`.timeline-card`)**: 4-column (`2×2` ≤ 900px, stacked ≤ 720px) chronological schedule with an embedded One-Stop vs. Tax Return switcher showing exact upfront payment, April bank refund, and 12 monthly payslip reductions.
+- **Interactive Year-End Checklist (`.checklist.interactive`)**: Clickable checkbox rows with strikethrough completion styling, `3px` progress bar, and `localStorage` persistence.
+- **Collapsible Tax Glossary (`.glossary-details`)**: Native `<details>` accordion collapsed by default with a `+ Expand` / `− Collapse` hairline badge, instant search filter (`#glossary-search`), match counter, and 3-column English/Japanese definition table.
 - **Sticky Calculator Inspector (`.inspector`)**:
   - Top summary banner (`.inspector-hero`) in `--indigo-fill` showing live upper limit, safe target, and marginal tax bracket.
   - 2-tab switcher (`Quick Inputs` / `Detailed & Mortgage`) with bottom `2px` `--ink-logo` indicator.

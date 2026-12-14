@@ -20,7 +20,7 @@
       --bg-paper: #FFFFFF;
       --bg-surface: #FFFFFF;
       --bg-tinted: #F5F5F5;
-      --bg-topbar: rgba(255, 255, 255, 0.96);
+      --bg-topbar: #FFFFFF;
       --bg-input: #FFFFFF;
       --bg-highlight-grad: #FFFFFF;
 
@@ -96,7 +96,7 @@
         --bg-paper: #121212;
         --bg-surface: #181818;
         --bg-tinted: #222222;
-        --bg-topbar: rgba(18, 18, 18, 0.96);
+        --bg-topbar: #121212;
         --bg-input: #141414;
         --bg-highlight-grad: #181818;
         --tag-bg: #545454;
@@ -151,7 +151,7 @@
       --bg-paper: #121212;
       --bg-surface: #181818;
       --bg-tinted: #222222;
-      --bg-topbar: rgba(18, 18, 18, 0.96);
+      --bg-topbar: #121212;
       --bg-input: #141414;
       --bg-highlight-grad: #181818;
       --tag-bg: #545454;
@@ -1853,6 +1853,626 @@
         break-inside: avoid;
       }
     }
+
+    /* Interactive Learning Widgets */
+    .pipeline-wrap {
+      margin-top: 20px;
+    }
+
+    .pipeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pipeline-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .pipeline-glossary-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .pipe-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 11px 10px;
+      border-right: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      transition: background-color 0.15s, opacity 0.15s;
+      min-width: 0;
+    }
+
+    .pipe-node:last-child {
+      border-right: none;
+    }
+
+    .pipe-node:hover {
+      background: var(--bg-tinted);
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    .pipe-node.is-final {
+      background: var(--indigo-fill);
+      color: var(--indigo-on-fill);
+    }
+
+    .pipe-node.is-final:hover {
+      background: var(--indigo-fill);
+      opacity: 0.88;
+    }
+
+    .pipe-step {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .pipe-node.is-final .pipe-step {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .pipe-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pipe-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .split-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      margin: 20px 0 24px;
+    }
+
+    .split-gap-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink-primary);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .split-gap-banner strong {
+      color: var(--ink-primary);
+    }
+
+    .bracket-seg {
+      border: none;
+      border-right: 1px solid var(--bg-surface);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .bracket-seg:hover {
+      background: var(--border);
+      color: var(--ink-logo);
+    }
+
+    .bracket-seg.current:hover {
+      background: var(--indigo-fill);
+      color: var(--indigo-on-fill);
+    }
+
+    .bracket-seg.previewing {
+      box-shadow: inset 0 0 0 2px var(--vermilion);
+      color: var(--ink-logo);
+      font-weight: 700;
+    }
+
+    .bracket-seg.current.previewing {
+      box-shadow: none;
+      color: var(--indigo-on-fill);
+    }
+
+    .whatif-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      margin: 10px 0 22px;
+    }
+
+    .whatif-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .whatif-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+    }
+
+    .whatif-reset-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .whatif-reset-btn.visible {
+      display: inline-block;
+    }
+
+    .whatif-reset-btn:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-tinted);
+    }
+
+    .whatif-bar-wrap {
+      margin: 10px 0 14px;
+    }
+
+    .whatif-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .whatif-prop-bar {
+      display: flex;
+      height: 28px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .whatif-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+
+    .whatif-seg.b1 { background: var(--svg-b1); color: var(--svg-b1-text); }
+    .whatif-seg.b2 { background: var(--svg-b2); color: var(--svg-b2-text); }
+    .whatif-seg.b3 { background: var(--svg-b3); color: var(--svg-b3-text); }
+
+    .whatif-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .whatif-box {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      background: var(--bg-surface);
+    }
+
+    .whatif-box.active-preview {
+      border-color: var(--ink-primary);
+      background: var(--bg-tinted);
+    }
+
+    .whatif-box-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .whatif-box-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .whatif-box-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      margin: 24px 0;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-head .seg-control {
+      width: auto;
+      min-width: 240px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .tl-stage {
+      padding: 14px 13px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+
+    .tl-stage:last-child {
+      border-right: none;
+    }
+
+    .tl-stage.tl-highlight {
+      background: var(--bg-tinted);
+    }
+
+    .tl-stage.tl-muted {
+      opacity: 0.62;
+    }
+
+    .tl-when {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      background: var(--tag-bg);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+      letter-spacing: 0.04em;
+    }
+
+    .tl-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .tl-amount {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 6px 0 4px;
+    }
+
+    .tl-amount.neg { color: var(--vermilion-dark); }
+    .tl-amount.pos { color: var(--sage); }
+
+    .tl-desc {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .tl-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 32px 0 10px;
+    }
+
+    .checklist-header h3 {
+      margin: 0;
+    }
+
+    .checklist-progress-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .checklist-bar {
+      height: 3px;
+      width: 100%;
+      background: var(--light-surface);
+      margin-bottom: 14px;
+    }
+
+    .checklist-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink-primary);
+      transition: width 0.2s ease;
+    }
+
+    .checklist.interactive li {
+      padding: 0;
+    }
+
+    .checklist.interactive li::before {
+      display: none;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .check-label:hover {
+      background: var(--bg-tinted);
+    }
+
+    .check-label input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .check-label.done {
+      background: var(--bg-tinted);
+      color: var(--ink-muted);
+    }
+
+    .check-label.done strong {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .glossary-details {
+      margin-top: 36px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .glossary-summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--bg-surface);
+      transition: background-color 0.15s;
+    }
+
+    .glossary-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .glossary-summary:hover {
+      background: var(--bg-tinted);
+    }
+
+    .glossary-summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .glossary-summary-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+    }
+
+    .glossary-summary-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .glossary-toggle-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .glossary-toggle-badge::before {
+      content: "+ Expand";
+    }
+
+    .glossary-details[open] .glossary-summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-tinted);
+    }
+
+    .glossary-details[open] .glossary-toggle-badge::before {
+      content: "− Collapse";
+    }
+
+    .glossary-body {
+      padding: 18px 20px 20px;
+    }
+
+    .glossary-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .glossary-search {
+      flex: 1 1 240px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--bg-input);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .glossary-search:focus {
+      border-color: var(--ink-primary);
+      outline: none;
+    }
+
+    .glossary-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .glossary-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+
+    .glossary-table th:nth-child(1) { width: 24%; }
+    .glossary-table th:nth-child(2) { width: 20%; }
+    .glossary-table th:nth-child(3) { width: 56%; }
+
+    .glossary-term {
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .glossary-jp {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pipe-node {
+        border-bottom: 1px solid var(--border);
+      }
+      .pipe-node:nth-child(3n) {
+        border-right: none;
+      }
+      .pipe-node:nth-last-child(-n+3) {
+        border-bottom: none;
+      }
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tl-stage {
+        border-bottom: 1px solid var(--border);
+      }
+      .tl-stage:nth-child(2n) {
+        border-right: none;
+      }
+      .tl-stage:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .whatif-compare {
+        grid-template-columns: 1fr;
+      }
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .tl-stage {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .tl-stage:last-child {
+        border-bottom: none;
+      }
+      .glossary-jp {
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1943,6 +2563,46 @@
             Every yen above ¥2,000 comes back via <strong>three tax buckets</strong>—until Bucket ③ hits its hard statutory ceiling of <strong>20% of your Resident Tax Income Levy</strong>.
           </p>
         </div>
+
+        <!-- Live 6-Step Calculation Pipeline -->
+        <div class="pipeline-wrap">
+          <div class="pipeline-head">
+            <span class="pipeline-label">Live 6-Step Calculation Flow — Click Any Step to Inspect</span>
+            <a class="pipeline-glossary-link" href="#tax-glossary" id="jump-glossary-link">Tax Glossary (15 terms) ↓</a>
+          </div>
+          <nav class="pipeline-grid" aria-label="Live 6-step calculation flow">
+            <a class="pipe-node" href="#step-1">
+              <span class="pipe-step">STEP 01</span>
+              <span class="pipe-name">Salary Income</span>
+              <span class="pipe-val" id="pipe-s1">¥3,560,000</span>
+            </a>
+            <a class="pipe-node" href="#step-2">
+              <span class="pipe-step">STEP 02</span>
+              <span class="pipe-name">RT Taxable</span>
+              <span class="pipe-val" id="pipe-s2">¥2,380,000</span>
+            </a>
+            <a class="pipe-node" href="#step-3">
+              <span class="pipe-step">STEP 03</span>
+              <span class="pipe-name">RT Levy</span>
+              <span class="pipe-val" id="pipe-s3">¥235,500</span>
+            </a>
+            <a class="pipe-node" href="#step-4">
+              <span class="pipe-step">STEP 04</span>
+              <span class="pipe-name">IT Bracket</span>
+              <span class="pipe-val" id="pipe-s4">5%</span>
+            </a>
+            <a class="pipe-node" href="#step-5">
+              <span class="pipe-step">STEP 05</span>
+              <span class="pipe-name">20% Cap</span>
+              <span class="pipe-val" id="pipe-s5">¥47,100</span>
+            </a>
+            <a class="pipe-node is-final" href="#step-6">
+              <span class="pipe-step">RESULT</span>
+              <span class="pipe-name">2026 Limit</span>
+              <span class="pipe-val" id="pipe-s6">¥57,480</span>
+            </a>
+          </nav>
+        </div>
       </section>
 
       <!-- STEP 1 -->
@@ -2028,6 +2688,19 @@
             </thead>
             <tbody id="s2-deductions-tbody"></tbody>
           </table>
+        </div>
+
+        <!-- Parallel Tax-World Split Visual -->
+        <div class="split-card">
+          <div class="formula-caption">
+            <span>Visual Comparison: Same Income, Two Tax Worlds</span>
+            <span class="jp">所得税 vs 住民税の課税所得ギャップ</span>
+          </div>
+          <svg id="s2-parallel-svg" class="svg-responsive" viewBox="0 0 680 142" role="img" aria-label="Horizontal bar comparison showing Income Tax deductions and taxable income versus Resident Tax deductions and taxable income"></svg>
+          <div class="split-gap-banner" id="s2-gap-banner">
+            <span>Because Resident Tax allows smaller deductions, your Resident Taxable Income is <strong id="s2-gap-val">+¥610,000</strong> larger.</span>
+            <span class="mono" id="s2-gap-formula" style="font-size:0.8rem;">IT Ded. ¥1,790,000 vs. RT Ded. ¥1,180,000</span>
+          </div>
         </div>
 
         <div class="formula-box">
@@ -2169,14 +2842,48 @@
           With an Income Tax Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your marginal bracket is <span class="chip" id="s4-rate-inline">5%</span>, giving an effective marginal rate of <span class="chip" id="s4-eff-rate-inline">5.105%</span>. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Resident Tax's Special Deduction bucket.
         </p>
 
-        <div class="bracket-bar" id="s4-bracket-bar" aria-label="Progressive Income Tax brackets">
-          <div class="bracket-seg" data-rate="0.05" style="flex:1.2">5%</div>
-          <div class="bracket-seg" data-rate="0.10" style="flex:1.1">10%</div>
-          <div class="bracket-seg" data-rate="0.20" style="flex:1.4">20%</div>
-          <div class="bracket-seg" data-rate="0.23" style="flex:1">23%</div>
-          <div class="bracket-seg" data-rate="0.33" style="flex:1.4">33%</div>
-          <div class="bracket-seg" data-rate="0.40" style="flex:1.2">40%</div>
-          <div class="bracket-seg" data-rate="0.45" style="flex:1">45%</div>
+        <div class="bracket-bar" id="s4-bracket-bar" role="group" aria-label="Click any progressive Income Tax bracket to preview its effect on your Special Ratio">
+          <button type="button" class="bracket-seg" data-rate="0.05" style="flex:1.2">5%</button>
+          <button type="button" class="bracket-seg" data-rate="0.10" style="flex:1.1">10%</button>
+          <button type="button" class="bracket-seg" data-rate="0.20" style="flex:1.4">20%</button>
+          <button type="button" class="bracket-seg" data-rate="0.23" style="flex:1">23%</button>
+          <button type="button" class="bracket-seg" data-rate="0.33" style="flex:1.4">33%</button>
+          <button type="button" class="bracket-seg" data-rate="0.40" style="flex:1.2">40%</button>
+          <button type="button" class="bracket-seg" data-rate="0.45" style="flex:1">45%</button>
+        </div>
+
+        <!-- Interactive What-If Bracket Explorer -->
+        <div class="whatif-card" id="s4-whatif-card">
+          <div class="whatif-head">
+            <span class="whatif-title" id="whatif-title">Interactive Bracket Explorer — Click Any Bracket Above</span>
+            <button type="button" class="whatif-reset-btn" id="whatif-reset-btn">Reset to My Bracket</button>
+          </div>
+          <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 12px;" id="whatif-desc">
+            Hold your 20% Special Cap constant and click any tax bracket above (e.g. <strong>10%</strong>, <strong>23%</strong>, or <strong>33%</strong>) to see how a higher Income Tax rate shrinks Bucket ③'s share—letting the exact same 20% cap support a larger donation.
+          </p>
+          <div class="whatif-bar-wrap">
+            <div class="whatif-bar-label">
+              <span id="whatif-bar-heading">100% Refund Split at 5% Bracket</span>
+              <span class="mono" id="whatif-bar-ratios">IT 5.105% · RT Basic 10% · RT Special 84.895%</span>
+            </div>
+            <div class="whatif-prop-bar" aria-label="100 percent donation refund split across three buckets">
+              <div class="whatif-seg b1" id="whatif-seg-b1" style="width:5.105%">5.1%</div>
+              <div class="whatif-seg b2" id="whatif-seg-b2" style="width:10%">10%</div>
+              <div class="whatif-seg b3" id="whatif-seg-b3" style="width:84.895%">84.9%</div>
+            </div>
+          </div>
+          <div class="whatif-compare">
+            <div class="whatif-box">
+              <div class="whatif-box-kicker">Your Actual Bracket (<span id="whatif-actual-rate">5%</span>)</div>
+              <div class="whatif-box-val" id="whatif-actual-limit">¥57,480</div>
+              <div class="whatif-box-sub" id="whatif-actual-sub">Cap ¥47,100 ÷ 84.895% + ¥2,000</div>
+            </div>
+            <div class="whatif-box" id="whatif-preview-box">
+              <div class="whatif-box-kicker">Exploring Bracket (<span id="whatif-test-rate">5%</span>)</div>
+              <div class="whatif-box-val" id="whatif-test-limit">¥57,480</div>
+              <div class="whatif-box-sub" id="whatif-test-sub">Click a different bracket above to compare</div>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -2390,6 +3097,59 @@
           <p id="mortgage-insight-text">Enter a Housing Loan Deduction in the Detailed tab (or click the "Homeowner ¥7.0M" preset) to see how One-Stop vs. Tax Return affects your effective ceiling.</p>
         </div>
 
+        <!-- Live 2026–2028 Cash-Flow & Payslip Timeline -->
+        <div class="timeline-card" id="s6-timeline-card">
+          <div class="timeline-head">
+            <div>
+              <h3>When Do You Actually Get the Money Back? <span class="jp">(2026–2028 還付・控除スケジュール)</span></h3>
+              <p class="diagram-subtitle" style="margin-top:2px;">Live cash-flow schedule at your <strong class="mono" id="tl-limit-ref">¥57,480</strong> limit</p>
+            </div>
+            <div class="seg-control" role="group" aria-label="Compare cash-flow timeline by filing method">
+              <button type="button" class="seg-btn active" id="tl-btn-onestop" data-tl-mode="onestop">One-Stop</button>
+              <button type="button" class="seg-btn" id="tl-btn-taxreturn" data-tl-mode="taxreturn">Tax Return</button>
+            </div>
+          </div>
+          <div class="timeline-grid">
+            <div class="tl-stage">
+              <div>
+                <span class="tl-when">JAN–DEC 2026</span>
+                <div class="tl-title">1. Donate Upfront</div>
+                <div class="tl-amount neg" id="tl-pay">−¥57,480</div>
+              </div>
+              <div class="tl-desc">Paid to municipalities by Dec 31, 2026 (23:59 JST). Receive regional thank-you gifts.</div>
+            </div>
+            <div class="tl-stage">
+              <div>
+                <span class="tl-when" id="tl-file-when">BY JAN 10, 2027</span>
+                <div class="tl-title" id="tl-file-title">2. Submit One-Stop</div>
+                <div class="tl-amount" id="tl-file-status">≤ 5 Cities</div>
+              </div>
+              <div class="tl-desc" id="tl-file-desc">Mail forms or submit online via My Number Card to each donated municipality.</div>
+            </div>
+            <div class="tl-stage" id="tl-refund-stage">
+              <div>
+                <span class="tl-when">APR–MAY 2027</span>
+                <div class="tl-title">3. Bank Cash Refund</div>
+                <div class="tl-amount pos" id="tl-refund">¥0</div>
+              </div>
+              <div class="tl-desc" id="tl-refund-desc">One-Stop never touches National Income Tax; Bucket ① shifts into Resident Tax.</div>
+            </div>
+            <div class="tl-stage tl-highlight">
+              <div>
+                <span class="tl-when">JUN 2027–MAY 2028</span>
+                <div class="tl-title">4. 12 Monthly Payslips</div>
+                <div class="tl-amount pos" id="tl-monthly">−¥4,623 / mo</div>
+              </div>
+              <div class="tl-desc" id="tl-monthly-desc">All 3 buckets (¥55,480 total) reduce your 12 monthly Resident Tax payroll deductions.</div>
+            </div>
+          </div>
+          <div class="tl-summary">
+            <span>Paid in 2026: <strong class="mono" id="tl-sum-paid">¥57,480</strong></span>
+            <span>Total Tax Recovered (2027–2028): <strong class="mono" id="tl-sum-rec" style="color:var(--sage);">¥55,480</strong></span>
+            <span>Final Net Cost: <strong class="mono" id="tl-sum-net">¥2,000</strong></span>
+          </div>
+        </div>
+
         <!-- Concept-Check Quiz 2 -->
         <div class="quiz-card" id="quiz-2">
           <div class="quiz-tag">Concept Check</div>
@@ -2409,13 +3169,122 @@
           </p>
         </div>
 
-        <h3>Practical Year-End Checklist</h3>
-        <ul class="checklist">
-          <li><strong>Leave a ¥1,000–¥3,000 safety buffer:</strong> Exact municipal rounding, mid-year bonuses, or slight social insurance differences can nudge your final limit. Aim for our <em>Recommended Safe Target</em> (<span class="mono" id="checklist-safe">¥55,000</span>) rather than the last yen.</li>
-          <li><strong>Payment deadline is December 31 (23:59 JST):</strong> Your credit card payment or bank transfer must settle within the 2026 calendar year to count for 2026 taxes.</li>
-          <li><strong>One-Stop Exception deadline is January 10, 2027:</strong> Must arrive at each municipality (or be submitted online via My Number Card) by Jan 10, and you must donate to <strong>5 or fewer unique municipalities</strong> (multiple donations to the same city count as 1).</li>
-          <li><strong>If you file a Tax Return for anything else (medical expenses, Year 1 mortgage, side income):</strong> Any One-Stop applications are automatically voided—you must re-include <em>all</em> Furusato Nozei donations on your Final Tax Return by March 15, 2027.</li>
+        <div class="checklist-header">
+          <h3>Practical Year-End Checklist</h3>
+          <span class="checklist-progress-meta" id="checklist-progress-text">0 / 4 completed</span>
+        </div>
+        <div class="checklist-bar" aria-hidden="true"><div class="checklist-bar-fill" id="checklist-bar-fill"></div></div>
+        <ul class="checklist interactive" id="s6-checklist">
+          <li><label class="check-label"><input type="checkbox" data-check="0"><span><strong>Leave a ¥1,000–¥3,000 safety buffer:</strong> Exact municipal rounding, mid-year bonuses, or slight social insurance differences can nudge your final limit. Aim for our <em>Recommended Safe Target</em> (<span class="mono" id="checklist-safe">¥55,000</span>) rather than the last yen.</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="1"><span><strong>Payment deadline is December 31 (23:59 JST):</strong> Your credit card payment or bank transfer must settle within the 2026 calendar year to count for 2026 taxes.</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="2"><span><strong>One-Stop Exception deadline is January 10, 2027:</strong> Must arrive at each municipality (or be submitted online via My Number Card) by Jan 10, and you must donate to <strong>5 or fewer unique municipalities</strong> (multiple donations to the same city count as 1).</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="3"><span><strong>If you file a Tax Return for anything else (medical expenses, Year 1 mortgage, side income):</strong> Any One-Stop applications are automatically voided—you must re-include <em>all</em> Furusato Nozei donations on your Final Tax Return by March 15, 2027.</span></label></li>
         </ul>
+
+        <!-- Collapsible Tax Glossary Table -->
+        <details class="glossary-details" id="tax-glossary">
+          <summary class="glossary-summary">
+            <div class="glossary-summary-left">
+              <span class="glossary-summary-title">Tax Terms &amp; Japanese Glossary <span class="jp">(用語集)</span></span>
+              <span class="glossary-summary-sub">Plain-English definitions for 15 terms used in this guide—including Levy, Per-Capita Levy, Adjustment Deduction &amp; Special Cap</span>
+            </div>
+            <span class="glossary-toggle-badge" aria-hidden="true"></span>
+          </summary>
+          <div class="glossary-body">
+            <div class="glossary-controls">
+              <input type="search" class="glossary-search" id="glossary-search" placeholder="Filter terms (e.g. levy, basic, 所得割, remittance)..." aria-label="Filter glossary terms">
+              <span class="glossary-count" id="glossary-count">Showing 15 of 15 terms</span>
+            </div>
+            <div class="glossary-table-wrap">
+              <table class="glossary-table" aria-label="Furusato Nozei and Japanese tax glossary">
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>Japanese <span class="jp">(日本語)</span></th>
+                    <th>What It Means Here</th>
+                  </tr>
+                </thead>
+                <tbody id="glossary-tbody">
+                  <tr>
+                    <td class="glossary-term">Resident Tax Income Levy</td>
+                    <td class="glossary-jp">住民税所得割額</td>
+                    <td>The <strong>income-based</strong> portion of your local Resident Tax (10% of comprehensive taxable income + 5% of separate stock gains/dividends, minus Adjustment Deduction). Your Furusato Nozei 20% Special Cap is calculated strictly from this figure—not total taxes paid.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Per-Capita Levy</td>
+                    <td class="glossary-jp">均等割</td>
+                    <td>The flat fixed portion of Resident Tax (~¥5,000/year regardless of income, including the ¥1,000 Forest Environment Tax). <strong>Excluded</strong> from Furusato Nozei's 20% cap calculation.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Gross Salary</td>
+                    <td class="glossary-jp">給与収入 / 支払金額</td>
+                    <td>Total pre-tax salary and bonuses received from Jan 1 to Dec 31 before any deductions (Box ① on your <em>Gensen Choshuhyo</em>).</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Salary Income</td>
+                    <td class="glossary-jp">給与所得</td>
+                    <td>Gross Salary minus the automatic Salary Income Deduction (Box ② on your <em>Gensen Choshuhyo</em>). Starting base before personal deductions.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Salary Income Deduction</td>
+                    <td class="glossary-jp">給与所得控除</td>
+                    <td>Automatic work-expense allowance subtracted from Gross Salary (2026 minimum ¥740,000 for salary ≤ ¥2.2M; capped at ¥1,950,000 above ¥8.5M).</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Income Deductions</td>
+                    <td class="glossary-jp">所得控除</td>
+                    <td>Personal and insurance allowances subtracted from income before applying tax rates (Basic, Social Insurance, Spouse, Dependents, iDeCo, Insurance, Medical). National Income Tax and local Resident Tax use <strong>different</strong> amounts for several personal deductions.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Taxable Income</td>
+                    <td class="glossary-jp">課税所得金額</td>
+                    <td>Income remaining after subtracting Income Deductions, floored down to the nearest ¥1,000. You have two separate totals: one for Income Tax (Step 4 rate) and one for Resident Tax (Step 3 levy).</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Adjustment Deduction</td>
+                    <td class="glossary-jp">調整控除</td>
+                    <td>A small Resident Tax credit (usually ¥2,500+) compensating for the statutory personal-deduction gap (<em>人的控除差</em>) between Income Tax and Resident Tax.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Marginal Income Tax Rate</td>
+                    <td class="glossary-jp">所得税率 (×1.021)</td>
+                    <td>The progressive national tax bracket (5%–45%) on your top slice of Income Tax Taxable Income, multiplied by 1.021 for the 2.1% Reconstruction Surtax (<em>復興特別所得税</em>) through 2037.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Special Deduction &amp; 20% Cap</td>
+                    <td class="glossary-jp">特例分・特例控除上限</td>
+                    <td>Bucket ③ of your Furusato Nozei tax credit (<code>90% − Rate × 1.021</code>), hard-capped at <strong>20% of your Resident Tax Income Levy</strong>. Exceeding this cap triggers the over-donation cliff.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">One-Stop Exception</td>
+                    <td class="glossary-jp">ワンストップ特例制度</td>
+                    <td>Simplified paper/My Number Card filing for salaried employees donating to ≤ 5 unique municipalities who do not file a Final Tax Return. Applies 100% of the benefit as next year's Resident Tax reduction.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Final Tax Return</td>
+                    <td class="glossary-jp">確定申告</td>
+                    <td>Annual national tax return (Feb 16–Mar 15). Required if salary &gt; ¥20M, or when declaring RSUs, stock gains/dividends, medical deductions, Year 1 mortgage credit, or &gt; 5 municipalities. Voids any One-Stop forms.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Separate vs. Comprehensive</td>
+                    <td class="glossary-jp">申告分離課税 / 総合課税</td>
+                    <td>Separate taxation taxes declared stock gains/dividends at a flat 20.315% (15.315% IT + 5% RT); Comprehensive combines dividends into progressive salary brackets (5–45% IT + 10% RT).</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Non-Resident Dependent</td>
+                    <td class="glossary-jp">国外居住親族</td>
+                    <td>An eligible dependent living abroad (2026 income ≤ ¥620,000). Ages 30–69 require ≥ ¥380,000/year remittance proof per person (<em>38万円送金要件</em>) to claim the living-apart dependent deduction.</td>
+                  </tr>
+                  <tr>
+                    <td class="glossary-term">Gensen Choshuhyo</td>
+                    <td class="glossary-jp">源泉徴収票</td>
+                    <td>Annual Withholding Tax Slip issued by your employer each Dec/Jan listing Gross Salary, Salary Income, Total IT Deductions, and Social Insurance.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
     </main>
 
@@ -3349,7 +4218,10 @@
         activePreset: 'single5m',
         testDonation: 57000,
         userTouchedDonationSlider: false,
-        selectedGensenBox: '1'
+        selectedGensenBox: '1',
+        previewBracketRate: null,
+        timelineModeOverride: null,
+        checklistDone: [false, false, false, false]
       });
 
       const fmtYen = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
@@ -3637,6 +4509,149 @@
         $('gensen-detail').innerHTML = explanations[state.selectedGensenBox];
       }
 
+      function renderParallelSplit(r26) {
+        const svg = $('s2-parallel-svg');
+        const base = Math.max(1, r26.compIncome);
+        const x0 = 152;
+        const barW = 508;
+        const barH = 34;
+
+        const itDedClamped = Math.min(base, r26.totalItDeductions);
+        const itTaxClamped = Math.max(0, base - itDedClamped);
+        const rtDedClamped = Math.min(base, r26.totalRtDeductions);
+        const rtTaxClamped = Math.max(0, base - rtDedClamped);
+
+        const itDedW = (itDedClamped / base) * barW;
+        const itTaxW = Math.max(0, barW - itDedW);
+        const rtDedW = (rtDedClamped / base) * barW;
+        const rtTaxW = Math.max(0, barW - rtDedW);
+
+        svg.innerHTML = `
+          <text x="0" y="28" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">Income Tax World</text>
+          <text x="0" y="44" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">所得税 (Step 4 Rate)</text>
+          <rect x="${x0}" y="14" width="${itDedW.toFixed(1)}" height="${barH}" fill="var(--light-surface)" stroke="var(--border)"></rect>
+          <rect x="${(x0 + itDedW).toFixed(1)}" y="14" width="${itTaxW.toFixed(1)}" height="${barH}" fill="var(--svg-b1)"></rect>
+          ${itDedW > 88 ? `<text x="${(x0 + itDedW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Ded ${fmtYen(r26.totalItDeductions)}</text>` : ''}
+          ${itTaxW > 94 ? `<text x="${(x0 + itDedW + itTaxW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b1-text)">Taxable ${fmtYen(r26.itTaxableIncome)}</text>` : ''}
+
+          <text x="0" y="92" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">Resident Tax World</text>
+          <text x="0" y="108" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">住民税 (Step 3 Levy)</text>
+          <rect x="${x0}" y="78" width="${rtDedW.toFixed(1)}" height="${barH}" fill="var(--light-surface)" stroke="var(--border)"></rect>
+          <rect x="${(x0 + rtDedW).toFixed(1)}" y="78" width="${rtTaxW.toFixed(1)}" height="${barH}" fill="var(--svg-b2)"></rect>
+          ${rtDedW > 88 ? `<text x="${(x0 + rtDedW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Ded ${fmtYen(r26.totalRtDeductions)}</text>` : ''}
+          ${rtTaxW > 94 ? `<text x="${(x0 + rtDedW + rtTaxW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b2-text)">Taxable ${fmtYen(r26.rtTaxableIncome)}</text>` : ''}
+
+          <line x1="${(x0 + rtDedW).toFixed(1)}" y1="54" x2="${(x0 + rtDedW).toFixed(1)}" y2="76" stroke="var(--ink-primary)" stroke-dasharray="3 2"></line>
+          <line x1="${(x0 + itDedW).toFixed(1)}" y1="50" x2="${(x0 + itDedW).toFixed(1)}" y2="76" stroke="var(--ink-primary)" stroke-dasharray="3 2"></line>
+          <text x="${x0}" y="132" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">Total bar width = Comprehensive Income (${fmtYen(r26.compIncome)}) · Light gray = Deductions · Dark = Taxable Base</text>
+        `;
+
+        const taxableGap = r26.rtTaxableIncome - r26.itTaxableIncome;
+        $('s2-gap-banner').innerHTML = taxableGap > 0
+          ? `<span>Because Resident Tax allows smaller deductions, your Resident Taxable Income is <strong>+${fmtYen(taxableGap)}</strong> larger than your Income Tax base.</span><span class="mono" style="font-size:0.8rem;">IT Ded. ${fmtYen(r26.totalItDeductions)} vs. RT Ded. ${fmtYen(r26.totalRtDeductions)}</span>`
+          : `<span>Your comprehensive taxable base is currently aligned across both systems.</span><span class="mono" style="font-size:0.8rem;">IT Ded. ${fmtYen(r26.totalItDeductions)} vs. RT Ded. ${fmtYen(r26.totalRtDeductions)}</span>`;
+      }
+
+      function renderWhatIfBracket(r26) {
+        const actualRate = r26.marginalRate;
+        const testRate = state.previewBracketRate !== null ? state.previewBracketRate : actualRate;
+        const isTesting = state.previewBracketRate !== null && testRate !== actualRate;
+
+        document.querySelectorAll('#s4-bracket-bar .bracket-seg').forEach((seg) => {
+          const r = Number(seg.dataset.rate);
+          seg.classList.toggle('previewing', isTesting && r === testRate);
+        });
+
+        const testEff = testRate * 1.021;
+        const testSpec = Math.max(0.01, 0.9 - testEff);
+        const testLimit = r26.specialCap > 0 ? Math.floor(r26.specialCap / testSpec) + 2000 : 0;
+        const actualFormulaLimit = r26.specialCap > 0 ? Math.floor(r26.specialCap / r26.specialRatio) + 2000 : 0;
+        const diff = testLimit - actualFormulaLimit;
+
+        $('whatif-reset-btn').classList.toggle('visible', isTesting);
+        $('whatif-title').textContent = isTesting
+          ? `What-If Comparison: Your ${Math.round(actualRate * 100)}% vs. ${Math.round(testRate * 100)}% Bracket`
+          : 'Interactive Bracket Explorer — Click Any Bracket Above';
+
+        $('whatif-bar-heading').textContent = `100% Refund Split at ${Math.round(testRate * 100)}% Bracket`;
+        $('whatif-bar-ratios').textContent = `IT ${fmtPct(testEff, 2)} · RT Basic 10.00% · RT Special ${fmtPct(testSpec, 2)}`;
+
+        const b1 = $('whatif-seg-b1');
+        const b2 = $('whatif-seg-b2');
+        const b3 = $('whatif-seg-b3');
+        b1.style.width = (testEff * 100).toFixed(2) + '%';
+        b1.textContent = testEff >= 0.08 ? (testEff * 100).toFixed(1) + '%' : '';
+        b2.style.width = '10%';
+        b2.textContent = '10%';
+        b3.style.width = (testSpec * 100).toFixed(2) + '%';
+        b3.textContent = (testSpec * 100).toFixed(1) + '%';
+
+        $('whatif-actual-rate').textContent = r26.isSeparateOnlyRate ? '15% Sep.' : Math.round(actualRate * 100) + '%';
+        $('whatif-actual-limit').textContent = fmtYen(actualFormulaLimit);
+        $('whatif-actual-sub').textContent = `Cap ${fmtYen(r26.specialCap)} ÷ ${fmtPct(r26.specialRatio, 3)} + ¥2,000`;
+
+        $('whatif-preview-box').classList.toggle('active-preview', isTesting);
+        $('whatif-test-rate').textContent = Math.round(testRate * 100) + '%';
+        $('whatif-test-limit').textContent = fmtYen(testLimit);
+        $('whatif-test-sub').innerHTML = isTesting
+          ? `Cap ${fmtYen(r26.specialCap)} ÷ ${fmtPct(testSpec, 3)} + ¥2,000 (<strong>${fmtSignedYen(diff)}</strong> vs. your bracket)`
+          : 'Click another bracket segment above (e.g. 20% or 33%) to compare';
+      }
+
+      function renderCashFlowTimeline(r26) {
+        const mode = state.timelineModeOverride || state.filingMethod;
+        const limit = mode === 'onestop' ? r26.oneStopLimit : r26.taxReturnLimit;
+        const sim = r26.simulateDonation(limit, mode);
+
+        $('tl-btn-onestop').classList.toggle('active', mode === 'onestop');
+        $('tl-btn-taxreturn').classList.toggle('active', mode === 'taxreturn');
+        $('tl-limit-ref').textContent = fmtYen(limit);
+
+        $('tl-pay').textContent = limit > 0 ? '−' + fmtYen(limit) : '¥0';
+
+        if (mode === 'onestop') {
+          $('tl-file-when').textContent = 'BY JAN 10, 2027';
+          $('tl-file-title').textContent = '2. Submit One-Stop';
+          $('tl-file-status').textContent = '≤ 5 Cities';
+          $('tl-file-desc').textContent = 'Mail forms or submit online via My Number Card to each donated municipality.';
+          $('tl-refund-stage').classList.add('tl-muted');
+          $('tl-refund').textContent = '¥0';
+          $('tl-refund-desc').textContent = 'One-Stop never touches National Income Tax; Bucket ① shifts into Resident Tax.';
+          const totalRtCredit = sim.totalTaxSaved;
+          const monthly = Math.round(totalRtCredit / 12);
+          $('tl-monthly').textContent = totalRtCredit > 0 ? `−${fmtYen(monthly)} / mo` : '¥0 / mo';
+          $('tl-monthly-desc').textContent = `All 3 buckets (${fmtYen(totalRtCredit)} total) reduce your 12 monthly Resident Tax payroll deductions.`;
+        } else {
+          $('tl-file-when').textContent = 'FEB 16–MAR 15, 2027';
+          $('tl-file-title').textContent = '2. File Tax Return';
+          $('tl-file-status').textContent = 'e-Tax / Form';
+          $('tl-file-desc').textContent = 'Declare all 2026 donations on your Final Tax Return (確定申告) using XML/receipt certificates.';
+          $('tl-refund-stage').classList.remove('tl-muted');
+          $('tl-refund').textContent = sim.incomeTaxSaved > 0 ? '+' + fmtYen(sim.incomeTaxSaved) : '¥0';
+          $('tl-refund-desc').textContent = 'National Income Tax Bucket ① refunded directly to your registered bank account (~1–2 months after filing).';
+          const rtCredit = sim.residentBasic + sim.residentSpecial;
+          const monthly = Math.round(rtCredit / 12);
+          $('tl-monthly').textContent = rtCredit > 0 ? `−${fmtYen(monthly)} / mo` : '¥0 / mo';
+          $('tl-monthly-desc').textContent = `Resident Tax Buckets ② + ③ (${fmtYen(rtCredit)} total) reduce your 12 monthly payroll deductions.`;
+        }
+
+        $('tl-sum-paid').textContent = fmtYen(limit);
+        $('tl-sum-rec').textContent = fmtYen(sim.totalTaxSaved);
+        $('tl-sum-net').textContent = fmtYen(sim.outOfPocket);
+      }
+
+      function renderChecklistProgress() {
+        const doneCount = state.checklistDone.filter(Boolean).length;
+        $('checklist-progress-text').textContent = `${doneCount} / 4 completed`;
+        $('checklist-bar-fill').style.width = ((doneCount / 4) * 100) + '%';
+        document.querySelectorAll('#s6-checklist input[data-check]').forEach((cb) => {
+          const idx = Number(cb.dataset.check);
+          const checked = Boolean(state.checklistDone[idx]);
+          cb.checked = checked;
+          cb.closest('.check-label').classList.toggle('done', checked);
+        });
+      }
+
       function renderAll() {
         syncInputsFromState();
         const { y2026: r26, y2025: r25 } = Engine.calculateAll(state);
@@ -3660,8 +4675,14 @@
         $('wf-delta').textContent = fmtSignedYen(delta26);
         $('checklist-safe').textContent = fmtYen(r26.safeTarget);
 
-        // Hero Machine
+        // Hero Machine & 6-Step Pipeline
         renderHeroMachine(r26);
+        $('pipe-s1').textContent = fmtYen(r26.salaryIncome);
+        $('pipe-s2').textContent = fmtYen(r26.rtTaxableIncome);
+        $('pipe-s3').textContent = fmtYen(r26.residentTaxLevy);
+        $('pipe-s4').textContent = r26.isSeparateOnlyRate ? '15% Sep.' : Math.round(r26.marginalRate * 100) + '%';
+        $('pipe-s5').textContent = fmtYen(r26.specialCap);
+        $('pipe-s6').textContent = fmtYen(r26.effectiveLimit);
 
         // Step 1
         $('s1-salary-inline').textContent = fmtYen(r26.salaryStep.salary);
@@ -3708,6 +4729,7 @@
 
         $('s2-rt-taxable').textContent = fmtYen(r26.rtTaxableIncome);
         $('s2-it-taxable').textContent = fmtYen(r26.itTaxableIncome);
+        renderParallelSplit(r26);
         renderGensenDetail(r26);
 
         // Step 3
@@ -3738,6 +4760,7 @@
         document.querySelectorAll('#s4-rates-tbody tr').forEach((tr) => {
           tr.classList.toggle('active-row', !r26.isSeparateOnlyRate && Number(tr.dataset.rate) === r26.marginalRate);
         });
+        renderWhatIfBracket(r26);
 
         // Step 5
         $('s5-cap').textContent = fmtYen(r26.specialCap);
@@ -3807,6 +4830,8 @@
           $('mortgage-insight-text').textContent = 'Without a Housing Loan Credit, One-Stop Exception and Final Tax Return produce the same upper limit. Try clicking the "Homeowner ¥7.0M" preset at the top (or entering a mortgage credit in the Detailed tab) to see how the two methods diverge.';
         }
 
+        renderCashFlowTimeline(r26);
+        renderChecklistProgress();
         saveToStorage();
       }
 
@@ -3911,6 +4936,7 @@
           if (btn.disabled) return;
           state.userPreferredFiling = btn.dataset.filing;
           state.filingMethod = btn.dataset.filing;
+          state.timelineModeOverride = null;
           renderAll();
         });
       });
@@ -3926,7 +4952,9 @@
             hasRsu: false,
             userPreferredFiling: PRESETS[key].filingMethod,
             activePreset: key,
-            userTouchedDonationSlider: false
+            userTouchedDonationSlider: false,
+            previewBracketRate: null,
+            timelineModeOverride: null
           });
           renderAll();
         });
@@ -4033,6 +5061,57 @@
         }
       });
 
+      // Clickable Step 4 Tax Brackets (What-If Explorer)
+      document.querySelectorAll('#s4-bracket-bar .bracket-seg').forEach((seg) => {
+        seg.addEventListener('click', () => {
+          state.previewBracketRate = Number(seg.dataset.rate);
+          const { y2026 } = Engine.calculateAll(state);
+          renderWhatIfBracket(y2026);
+        });
+      });
+
+      $('whatif-reset-btn').addEventListener('click', () => {
+        state.previewBracketRate = null;
+        const { y2026 } = Engine.calculateAll(state);
+        renderWhatIfBracket(y2026);
+      });
+
+      // Step 6 Cash-Flow Timeline Mode Switcher
+      document.querySelectorAll('[data-tl-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timelineModeOverride = btn.dataset.tlMode;
+          const { y2026 } = Engine.calculateAll(state);
+          renderCashFlowTimeline(y2026);
+        });
+      });
+
+      // Step 6 Interactive Year-End Checklist
+      document.querySelectorAll('#s6-checklist input[data-check]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const idx = Number(cb.dataset.check);
+          state.checklistDone[idx] = cb.checked;
+          renderChecklistProgress();
+          saveToStorage();
+        });
+      });
+
+      // Collapsible Tax Glossary (auto-open from jump link + live filter)
+      const glossaryDetails = $('tax-glossary');
+      const glossaryRows = Array.from(document.querySelectorAll('#glossary-tbody tr'));
+      $('jump-glossary-link').addEventListener('click', () => {
+        glossaryDetails.open = true;
+      });
+      $('glossary-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        let shown = 0;
+        glossaryRows.forEach((tr) => {
+          const match = !q || tr.textContent.toLowerCase().includes(q);
+          tr.style.display = match ? '' : 'none';
+          if (match) shown += 1;
+        });
+        $('glossary-count').textContent = `Showing ${shown} of ${glossaryRows.length} terms`;
+      });
+
       // Active chapter highlight on scroll
       const navLinks = Array.from(document.querySelectorAll('.chapter-nav a'));
       const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -4082,6 +5161,7 @@
             userPreferredFiling: state.userPreferredFiling,
             filingMethod: state.filingMethod,
             activePreset: state.activePreset,
+            checklistDone: state.checklistDone,
             theme: currentTheme
           };
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -4120,6 +5200,9 @@
           if (saved.activePreset === null || Object.prototype.hasOwnProperty.call(PRESETS, saved.activePreset)) {
             state.activePreset = saved.activePreset;
           }
+          if (Array.isArray(saved.checklistDone) && saved.checklistDone.length === 4) {
+            state.checklistDone = saved.checklistDone.map((v) => Boolean(v));
+          }
           if (THEME_ORDER.includes(saved.theme)) {
             currentTheme = saved.theme;
           }
@@ -4155,7 +5238,10 @@
           hasRsu: false,
           userPreferredFiling: PRESETS.single5m.filingMethod,
           activePreset: 'single5m',
-          userTouchedDonationSlider: false
+          userTouchedDonationSlider: false,
+          previewBracketRate: null,
+          timelineModeOverride: null,
+          checklistDone: [false, false, false, false]
         });
         storageReady = false;
         applyTheme('auto');
