@@ -2802,27 +2802,27 @@
 
       <!-- HERO -->
       <section class="hero">
-        <p class="hero-kicker">Interactive Tax Walkthrough · 2026 / Reiwa 8</p>
-        <h1>How Japan's Furusato Nozei Upper Limit Actually Works</h1>
+        <p class="hero-kicker">Plain-English Tax Guide · 2026 / Reiwa 8</p>
+        <h1>How Your Furusato Nozei Limit Works—Explained Simply</h1>
         <p class="hero-lead">
-          Furusato Nozei <span class="jp">(ふるさと納税)</span> lets you redirect part of your future taxes to Japanese municipalities in exchange for regional gifts—for a flat <strong>¥2,000</strong> out-of-pocket fee. Every formula on this page updates live with your numbers so you can see <em>exactly</em> where your ceiling comes from, why the 2026 tax reform changes it, and what happens if you over-donate.
+          Think of Furusato Nozei <span class="jp">(ふるさと納税)</span> as <strong>prepaying part of next year's taxes</strong> to another town in Japan. You pay upfront today, the town mails you local food or goods as a thank-you, and almost every yen comes back off your future tax bill—leaving a flat <strong>¥2,000</strong> fee. Every number on this page updates live so you can see where your limit comes from, why 2026 rules change it, and what happens if you go over.
         </p>
 
         <!-- Persona Presets -->
         <div class="preset-section">
-          <div class="preset-label">Try a Sample Profile (or customize your numbers in the calculator)</div>
+          <div class="preset-label">Pick an Example Person (or type your own numbers in the calculator)</div>
           <div class="preset-grid" role="group" aria-label="Sample taxpayer profiles">
             <button type="button" class="preset-btn active" id="preset-single5m" data-preset="single5m">
               <span class="preset-name"><span class="preset-num">01</span>Single ¥5.0M</span>
-              <span class="preset-meta">2026 reform benchmark · 5% bracket</span>
+              <span class="preset-meta">2026 reform example · 5% bracket</span>
             </button>
             <button type="button" class="preset-btn" id="preset-family8m" data-preset="family8m">
               <span class="preset-name"><span class="preset-num">02</span>Married + Student</span>
-              <span class="preset-meta">¥8.0M · Spouse &amp; 19–22 dependent</span>
+              <span class="preset-meta">¥8.0M · Spouse &amp; college kid</span>
             </button>
             <button type="button" class="preset-btn" id="preset-high15m" data-preset="high15m">
               <span class="preset-name"><span class="preset-num">03</span>High Earner ¥15M</span>
-              <span class="preset-meta">Max salary deduction · 33% bracket</span>
+              <span class="preset-meta">Top work allowance · 33% bracket</span>
             </button>
             <button type="button" class="preset-btn" id="preset-mortgage7m" data-preset="mortgage7m">
               <span class="preset-name"><span class="preset-num">04</span>Homeowner ¥7.0M</span>
@@ -2834,11 +2834,11 @@
         <!-- Hero Concept Diagram: The ¥2,000 Out-of-Pocket Machine -->
         <div class="diagram-card">
           <div class="diagram-header">
-            <h2 class="diagram-title">The ¥2,000 Out-of-Pocket Machine (At Your Limit)</h2>
-            <p class="diagram-subtitle">How a <span class="chip" id="hero-chip-limit">¥57,480</span> donation is paid back by your taxes</p>
+            <h2 class="diagram-title">Where Your Donation Money Comes Back (At Your Limit)</h2>
+            <p class="diagram-subtitle">How a <span class="chip" id="hero-chip-limit">¥57,480</span> donation turns into a ¥2,000 cost + tax discounts</p>
           </div>
           <div class="hero-filing-bar">
-            <span class="hero-filing-label">Filing Method <span class="jp">(申告方法)</span></span>
+            <span class="hero-filing-label">How You Claim It <span class="jp">(申告方法)</span></span>
             <div class="seg-control" role="group" aria-label="Filing method (Hero)">
               <button type="button" class="seg-btn active" id="hero-filing-onestop-btn" data-filing="onestop">One-Stop (ワンストップ)</button>
               <button type="button" class="seg-btn" id="hero-filing-taxreturn-btn" data-filing="taxreturn">Tax Return (確定申告)</button>
@@ -2847,40 +2847,40 @@
           <div class="filing-lock-note" id="hero-filing-lock-note" style="margin-top:0;margin-bottom:12px;"></div>
           <svg id="hero-machine-svg" class="svg-responsive" viewBox="0 0 680 182" role="img" aria-label="Diagram breaking down a Furusato Nozei donation into 2,000 yen out of pocket and three tax deduction buckets"></svg>
           <p class="formula-note" id="hero-machine-note">
-            Every yen above ¥2,000 comes back via <strong>three tax buckets</strong>—until Bucket ③ hits its hard statutory ceiling of <strong>20% of your Resident Tax Income Levy</strong>.
+            Think of your refund as <strong>three buckets</strong> paying back every yen past ¥2,000. The catch: Bucket ③ has a hard lid at <strong>20% of your city tax income bill</strong>.
           </p>
         </div>
 
         <!-- Live 6-Step Calculation Pipeline -->
         <div class="pipeline-wrap">
           <div class="pipeline-head">
-            <span class="pipeline-label">Live 6-Step Calculation Flow — Click Any Step to Inspect</span>
-            <span class="pipeline-hint">Click any dotted term <span class="mono">(+)</span> to unfold its explanation</span>
+            <span class="pipeline-label">Your 6-Step Math Path — Click Any Box to Jump There</span>
+            <span class="pipeline-hint">Tap any underlined word <span class="mono">(+)</span> for a quick plain-English explanation</span>
           </div>
           <nav class="pipeline-grid" aria-label="Live 6-step calculation flow">
             <a class="pipe-node" href="#step-1">
               <span class="pipe-step">STEP 01</span>
-              <span class="pipe-name">Salary Income</span>
+              <span class="pipe-name">After Work Cut</span>
               <span class="pipe-val" id="pipe-s1">¥3,560,000</span>
             </a>
             <a class="pipe-node" href="#step-2">
               <span class="pipe-step">STEP 02</span>
-              <span class="pipe-name">RT Taxable</span>
+              <span class="pipe-name">City Taxable</span>
               <span class="pipe-val" id="pipe-s2">¥2,380,000</span>
             </a>
             <a class="pipe-node" href="#step-3">
               <span class="pipe-step">STEP 03</span>
-              <span class="pipe-name">RT Levy</span>
+              <span class="pipe-name">City Tax Base</span>
               <span class="pipe-val" id="pipe-s3">¥235,500</span>
             </a>
             <a class="pipe-node" href="#step-4">
               <span class="pipe-step">STEP 04</span>
-              <span class="pipe-name">IT Bracket</span>
+              <span class="pipe-name">Top Tax Tier</span>
               <span class="pipe-val" id="pipe-s4">5%</span>
             </a>
             <a class="pipe-node" href="#step-5">
               <span class="pipe-step">STEP 05</span>
-              <span class="pipe-name">20% Cap</span>
+              <span class="pipe-name">20% Bucket Lid</span>
               <span class="pipe-val" id="pipe-s5">¥47,100</span>
             </a>
             <a class="pipe-node is-final" href="#step-6">
@@ -2896,19 +2896,19 @@
       <section class="chapter" id="step-1">
         <div class="chapter-header">
           <span class="chapter-num">Step 1 of 6</span>
-          <h2>Convert Gross Salary to Salary Income <span class="jp">(給与収入 → 給与所得)</span></h2>
+          <h2>Shrink Your Salary with the Automatic Work Allowance <span class="jp">(給与収入 → 給与所得)</span></h2>
         </div>
 
         <p>
-          Japanese taxes are never calculated directly on your <button type="button" class="term-trigger" data-term="gross-salary" aria-expanded="false">gross annual salary <span class="jp">(給与収入)</span></button>. First, the National Tax Agency automatically subtracts a standardized work-expense allowance called the <button type="button" class="term-trigger" data-term="salary-deduction" aria-expanded="false">Salary Income Deduction <span class="jp">(給与所得控除)</span></button>.
+          Japan never taxes your full <button type="button" class="term-trigger" data-term="gross-salary" aria-expanded="false">gross annual salary <span class="jp">(給与収入)</span></button>. Before doing any tax math, Japan automatically hands every employee a built-in "work-costs allowance"—called the <button type="button" class="term-trigger" data-term="salary-deduction" aria-expanded="false">Salary Income Deduction <span class="jp">(給与所得控除)</span></button>—to cover everyday job costs like clothes and commuting, with zero receipts needed.
         </p>
         <p>
-          Under the <strong>2026 (Reiwa 8) tax reform</strong>, the minimum guaranteed Salary Income Deduction rose from ¥650,000 to <strong>¥740,000</strong> for earners up to ¥2,200,000, while the top cap remains <strong>¥1,950,000</strong> above ¥8,500,000. For your gross salary of <span class="chip" id="s1-salary-inline">¥5,000,000</span>, your deduction is <span class="chip" id="s1-ded-inline">¥1,440,000</span>, leaving a Salary Income of <span class="chip sage" id="s1-income-inline">¥3,560,000</span>.
+          In <strong>2026 (Reiwa 8)</strong>, the smallest automatic allowance jumped from ¥650,000 to <strong>¥740,000</strong> (for salaries up to ¥2,200,000), while the top allowance stays capped at <strong>¥1,950,000</strong> (above ¥8,500,000). On your salary of <span class="chip" id="s1-salary-inline">¥5,000,000</span>, Japan slices off <span class="chip" id="s1-ded-inline">¥1,440,000</span> automatically, leaving <span class="chip sage" id="s1-income-inline">¥3,560,000</span> as your starting income.
         </p>
 
         <div class="formula-box">
           <div class="formula-caption">
-            <span>Step 1 Live Formula</span>
+            <span>Step 1 Live Math</span>
             <span class="jp">給与所得 = 給与収入 − 給与所得控除</span>
           </div>
           <div class="formula-math">
@@ -2918,7 +2918,7 @@
             </div>
             <span class="op">−</span>
             <div class="term">
-              <span class="term-label">Salary Deduction (給与所得控除)</span>
+              <span class="term-label">Work Allowance (給与所得控除)</span>
               <span class="term-value" id="s1-f-ded">¥1,440,000</span>
             </div>
             <span class="op">=</span>
@@ -2935,15 +2935,15 @@
             <thead>
               <tr>
                 <th>Gross Salary Band (2026 / 令和8年分)</th>
-                <th>Salary Income Deduction Formula</th>
+                <th>Automatic Work Allowance Formula</th>
               </tr>
             </thead>
             <tbody id="s1-bracket-tbody">
-              <tr data-tier="0"><td>Up to ¥2,200,000</td><td class="mono">¥740,000 (minimum guarantee; raised from ¥650k)</td></tr>
+              <tr data-tier="0"><td>Up to ¥2,200,000</td><td class="mono">¥740,000 (new 2026 floor; up from ¥650k)</td></tr>
               <tr data-tier="1"><td>¥2,200,001 – ¥3,600,000</td><td class="mono">Salary × 30% + ¥80,000</td></tr>
               <tr data-tier="2"><td>¥3,600,001 – ¥6,600,000</td><td class="mono">Salary × 20% + ¥440,000</td></tr>
               <tr data-tier="3"><td>¥6,600,001 – ¥8,500,000</td><td class="mono">Salary × 10% + ¥1,100,000</td></tr>
-              <tr data-tier="4"><td>Over ¥8,500,000</td><td class="mono">¥1,950,000 (fixed cap)</td></tr>
+              <tr data-tier="4"><td>Over ¥8,500,000</td><td class="mono">¥1,950,000 (maximum cap)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2953,24 +2953,24 @@
       <section class="chapter" id="step-2">
         <div class="chapter-header">
           <span class="chapter-num">Step 2 of 6</span>
-          <h2>Subtract Income Deductions <span class="jp">(所得控除)</span> — Two Parallel Totals</h2>
+          <h2>Subtract Your Tax-Free Cushions <span class="jp">(所得控除)</span> — Two Different Totals</h2>
         </div>
 
         <p>
-          Next, subtract your <button type="button" class="term-trigger" data-term="income-deductions" aria-expanded="false">personal and insurance deductions <span class="jp">(所得控除)</span></button>—such as Social Insurance, <button type="button" class="term-trigger" data-term="basic-deduction" aria-expanded="false">Basic Deduction <span class="jp">(基礎控除)</span></button>, Spouse/Dependents (including <button type="button" class="term-trigger" data-term="non-resident-dep" aria-expanded="false">Non-Resident Dependents <span class="jp">(国外居住親族)</span></button>), iDeCo, Life Insurance, and Medical Expenses—from your Salary Income.
+          Next, Japan lets you subtract your personal <button type="button" class="term-trigger" data-term="income-deductions" aria-expanded="false">tax-free cushions <span class="jp">(所得控除)</span></button>—such as Social Insurance, the <button type="button" class="term-trigger" data-term="basic-deduction" aria-expanded="false">Basic Deduction <span class="jp">(基礎控除)</span></button>, Spouse or Dependents (including <button type="button" class="term-trigger" data-term="non-resident-dep" aria-expanded="false">relatives living abroad <span class="jp">(国外居住親族)</span></button>), iDeCo, insurance, and big medical bills.
         </p>
         <p>
-          Here is the single biggest reason manual estimates go wrong: <strong>Income Tax and Resident Tax use different deduction amounts</strong>. In 2026, your Income Tax Basic Deduction <span class="jp">(所得税の基礎控除)</span> is <span class="chip" id="s2-it-basic-inline">¥1,040,000</span>, while your Resident Tax Basic Deduction <span class="jp">(住民税の基礎控除)</span> remains <span class="chip amber" id="s2-rt-basic-inline">¥430,000</span>. Family and life-insurance deductions are also slightly smaller for Resident Tax.
+          <strong>Why DIY spreadsheets almost always get this wrong:</strong> National Income Tax and Local Resident Tax do <em>not</em> give you the same cushions. In 2026, national tax gives you a <span class="chip" id="s2-it-basic-inline">¥1,040,000</span> Basic Deduction <span class="jp">(所得税の基礎控除)</span>, while your local city still gives only <span class="chip amber" id="s2-rt-basic-inline">¥430,000</span> <span class="jp">(住民税の基礎控除)</span>. Family and life-insurance cushions are also smaller for local tax—so the exact same paycheck creates <strong>two different taxable numbers</strong>.
         </p>
 
         <div class="table-wrap">
           <table aria-label="Comparison of Income Tax and Resident Tax deductions">
             <thead>
               <tr>
-                <th>Deduction Item <span class="jp">(所得控除)</span></th>
-                <th class="num">Income Tax (2026)</th>
-                <th class="num">Resident Tax</th>
-                <th class="num">Personal Diff <span class="jp">(人的控除差)</span></th>
+                <th>Tax-Free Cushion <span class="jp">(所得控除)</span></th>
+                <th class="num">National Tax (2026)</th>
+                <th class="num">Local City Tax</th>
+                <th class="num">Gap <span class="jp">(人的控除差)</span></th>
               </tr>
             </thead>
             <tbody id="s2-deductions-tbody"></tbody>
@@ -2980,46 +2980,46 @@
         <!-- Parallel Tax-World Split Visual -->
         <div class="split-card">
           <div class="formula-caption">
-            <span>Visual Comparison: Same Income, Two Tax Worlds</span>
+            <span>Same Paycheck, Two Different Tax Worlds</span>
             <span class="jp">所得税 vs 住民税の課税所得ギャップ</span>
           </div>
           <svg id="s2-parallel-svg" class="svg-responsive" viewBox="0 0 680 142" role="img" aria-label="Horizontal bar comparison showing Income Tax deductions and taxable income versus Resident Tax deductions and taxable income"></svg>
           <div class="split-gap-banner" id="s2-gap-banner">
-            <span>Because Resident Tax allows smaller deductions, your Resident Taxable Income is <strong id="s2-gap-val">+¥610,000</strong> larger.</span>
-            <span class="mono" id="s2-gap-formula" style="font-size:0.8rem;">IT Ded. ¥1,790,000 vs. RT Ded. ¥1,180,000</span>
+            <span>Because your city gives you smaller tax-free cushions, your Local Taxable Income is <strong id="s2-gap-val">+¥610,000</strong> bigger.</span>
+            <span class="mono" id="s2-gap-formula" style="font-size:0.8rem;">National Ded. ¥1,790,000 vs. City Ded. ¥1,180,000</span>
           </div>
         </div>
 
         <div class="formula-box">
           <div class="formula-caption">
-            <span>Resulting Taxable Incomes (Floored to ¥1,000)</span>
+            <span>What's Left to Tax (Rounded Down to ¥1,000)</span>
             <span class="jp">課税所得金額 (千円未満切捨て)</span>
           </div>
           <div class="formula-math">
             <div class="term result">
-              <span class="term-label">Resident Taxable Income (住民税)</span>
+              <span class="term-label">Local City Taxable (住民税)</span>
               <span class="term-value" id="s2-rt-taxable">¥2,380,000</span>
             </div>
             <span class="op" style="font-size:0.85rem;">vs.</span>
             <div class="term result-sage">
-              <span class="term-label">Income Tax Taxable Income (所得税)</span>
+              <span class="term-label">National Taxable (所得税)</span>
               <span class="term-value" id="s2-it-taxable">¥1,770,000</span>
             </div>
           </div>
           <p class="formula-note">
-            Notice that your <button type="button" class="term-trigger" data-term="taxable-income" aria-expanded="false">Taxable Income <span class="jp">(課税所得)</span></button> is usually higher for Resident Tax than for Income Tax. In Step 3, we use Resident Taxable Income to find your local tax levy; in Step 4, we use Income Tax Taxable Income to find your marginal tax rate.
+            Your <button type="button" class="term-trigger" data-term="taxable-income" aria-expanded="false">Taxable Income <span class="jp">(課税所得)</span></button> is almost always bigger for local city tax than for national tax. Step 3 uses the <strong>Local</strong> number to find your city tax bill; Step 4 uses the <strong>National</strong> number to find your tax bracket.
           </p>
         </div>
 
         <!-- Interactive Gensen Choshuhyo Guide -->
-        <h3>Where to Find These Numbers on Your <em>Gensen Choshuhyo</em> <span class="jp">(源泉徴収票)</span></h3>
+        <h3>Where to Copy These Numbers from Your Year-End Tax Slip <span class="jp">(源泉徴収票)</span></h3>
         <p>
-          If you have last year's (or this December's) <button type="button" class="term-trigger" data-term="gensen" aria-expanded="false">Withholding Tax Slip <span class="jp">(源泉徴収票)</span></button> from your employer, click any of the four highlighted boxes below to see how it maps into the calculator.
+          Have your <button type="button" class="term-trigger" data-term="gensen" aria-expanded="false">Gensen Choshuhyo <span class="jp">(源泉徴収票)</span></button> from work? Tap any of the four numbered boxes below to see what it means and where to type it.
         </p>
         <div class="gensen-card">
           <div class="gensen-header">
-            <span class="gensen-title">令和8年分 給与所得の源泉徴収票 <span class="jp">(Withholding Tax Slip)</span></span>
-            <span class="gensen-hint">Click a box to inspect</span>
+            <span class="gensen-title">令和8年分 給与所得の源泉徴収票 <span class="jp">(Annual Pay &amp; Tax Slip)</span></span>
+            <span class="gensen-hint">Tap a box to see what it is</span>
           </div>
           <div class="gensen-grid" role="tablist" aria-label="Gensen Choshuhyo fields">
             <button type="button" class="gensen-cell selected" data-gensen="1" id="gensen-box-1" role="tab" aria-selected="true">
@@ -3036,7 +3036,7 @@
             </button>
             <button type="button" class="gensen-cell" data-gensen="3" id="gensen-box-3" role="tab" aria-selected="false">
               <span class="gensen-cell-badge">3</span>
-              <span class="gensen-cell-en">Total Deductions</span>
+              <span class="gensen-cell-en">Total Cushions</span>
               <span class="gensen-cell-jp">所得控除の額の合計額</span>
               <span class="gensen-cell-val" id="g-val-3">¥1,790,000</span>
             </button>
@@ -3048,7 +3048,7 @@
             </button>
           </div>
           <div class="gensen-detail" id="gensen-detail" role="tabpanel">
-            <strong>Box ① 支払金額 (Gross Salary):</strong> Your total pre-tax salary and bonuses for Jan–Dec. Enter this directly into the <em>Annual Gross Salary</em> field in the calculator.
+            <strong>Box ① 支払金額 (Gross Salary):</strong> Everything your employer paid you from Jan to Dec before any taxes came out. Type this straight into <em>Annual Gross Salary</em> on the right.
           </div>
         </div>
       </section>
@@ -3057,62 +3057,62 @@
       <section class="chapter" id="step-3">
         <div class="chapter-header">
           <span class="chapter-num">Step 3 of 6</span>
-          <h2>Calculate Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></h2>
+          <h2>Find Your Local City Tax Base <span class="jp">(住民税所得割額)</span></h2>
         </div>
 
         <p>
-          Every June, your city and prefecture bill you for local Resident Tax <span class="jp">(住民税)</span>. That bill is always made of <strong>two separate parts</strong>: a flat ~¥5,000 annual fee (<button type="button" class="term-trigger" data-term="per-capita-levy" aria-expanded="false">Per-Capita Levy <span class="jp">(均等割)</span></button>) that every resident pays equally, plus a percentage of your taxable income (<button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></button>).
+          Every June, your local city and prefecture send you a bill for Resident Tax <span class="jp">(住民税)</span>. Think of that bill as having <strong>two parts</strong>: a flat ~¥5,000 yearly "city membership fee" (<button type="button" class="term-trigger" data-term="per-capita-levy" aria-expanded="false">Per-Capita Levy <span class="jp">(均等割)</span></button>) that every resident pays equally, plus an income-based bill (<button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></button>) that grows with what you earn.
         </p>
         <p>
-          <strong>Why this distinction matters:</strong> Your Furusato Nozei 20% Special Cap is calculated <em>only</em> from the <strong>income-based part</strong> of local Resident Tax—it excludes the flat ~¥5,000 fee, excludes National Income Tax, and excludes Social Insurance.
+          <strong>Why this split matters:</strong> Furusato Nozei's 20% cap looks <em>only</em> at <strong>Part 2 (the income-based part)</strong> of your city tax. It completely ignores the flat ~¥5,000 fee, ignores National Income Tax, and ignores Social Insurance.
         </p>
 
         <!-- Two Parts of Your Annual Resident Tax Bill -->
         <div class="rt-parts-card">
           <div class="formula-caption">
-            <span>Anatomy of Your Annual Local Resident Tax Bill</span>
+            <span>The Two Parts of Your Yearly City Tax Bill</span>
             <span class="jp">住民税 ＝ 均等割（定額）＋ 所得割（所得比例）</span>
           </div>
           <div class="rt-parts-grid">
             <div class="rt-part">
               <div>
                 <div class="rt-part-top">
-                  <span class="rt-part-name">Part 1 · Flat Fee <span class="jp">(均等割)</span></span>
-                  <span class="rt-part-badge">Excluded</span>
+                  <span class="rt-part-name">Part 1 · Flat City Fee <span class="jp">(均等割)</span></span>
+                  <span class="rt-part-badge">Ignored</span>
                 </div>
                 <div class="rt-part-val" id="s3-part-flat">~¥5,000 / yr</div>
               </div>
-              <p class="rt-part-desc">Fixed flat amount everyone pays regardless of income (~¥4,000 municipal/prefectural + ¥1,000 Forest Environment Tax). Ignored by Furusato Nozei.</p>
+              <p class="rt-part-desc">A flat fee everyone pays (~¥4,000 local + ¥1,000 Forest Tax), whether you earn ¥3M or ¥50M. Furusato Nozei ignores this part.</p>
             </div>
             <div class="rt-part is-base">
               <div>
                 <div class="rt-part-top">
-                  <span class="rt-part-name">Part 2 · Income-Based Part <span class="jp">(所得割額)</span></span>
-                  <span class="rt-part-badge">20% Cap Base</span>
+                  <span class="rt-part-name">Part 2 · Income-Based Tax <span class="jp">(所得割額)</span></span>
+                  <span class="rt-part-badge">20% Lid Base</span>
                 </div>
                 <div class="rt-part-val" id="s3-part-levy">¥235,500</div>
               </div>
-              <p class="rt-part-desc" id="s3-part-levy-desc">10% of taxable salary (+ 5% of declared separate stock gains/dividends), minus the small Adjustment Credit. Your 20% Special Cap = <strong>¥47,100</strong>.</p>
+              <p class="rt-part-desc" id="s3-part-levy-desc">10% of your city taxable pay (+ 5% of declared stock gains/dividends), minus a tiny fairness discount. Your 20% Bucket ③ Lid = <strong>¥47,100</strong>.</p>
             </div>
           </div>
           <div class="rt-parts-foot">
-            <span>Estimated Local Resident Tax Bill: <strong class="mono" id="s3-part-total">~¥240,500</strong></span>
-            <span>National Income Tax &amp; Social Insurance are <strong>not</strong> part of this 20% cap base.</span>
+            <span>Estimated Total City Tax Bill: <strong class="mono" id="s3-part-total">~¥240,500</strong></span>
+            <span>National Income Tax &amp; Social Insurance are <strong>never</strong> counted in this 20% lid.</span>
           </div>
         </div>
 
         <p>
-          To compute Part 2 (the income-based levy), take a flat <strong>10%</strong> (6% municipal + 4% prefectural) of your comprehensive Resident Taxable Income—plus <strong>5%</strong> of any declared <button type="button" class="term-trigger" data-term="separate-tax" aria-expanded="false">separate-taxation stock gains or dividends <span class="jp">(申告分離課税)</span></button>—then subtract a small <button type="button" class="term-trigger" data-term="adjustment-deduction" aria-expanded="false">Adjustment Deduction <span class="jp">(調整控除)</span></button> (typically ¥2,500+).
+          Getting Part 2 is easy: take a flat <strong>10%</strong> (6% city + 4% prefecture) of your Local Taxable Income—add <strong>5%</strong> of any declared <button type="button" class="term-trigger" data-term="separate-tax" aria-expanded="false">separate-tax stock gains or dividends <span class="jp">(申告分離課税)</span></button>—then subtract a tiny fairness coupon called the <button type="button" class="term-trigger" data-term="adjustment-deduction" aria-expanded="false">Adjustment Deduction <span class="jp">(調整控除)</span></button> (usually ¥2,500+).
         </p>
 
         <div class="formula-box">
           <div class="formula-caption">
-            <span>Step 3 Live Formula</span>
+            <span>Step 3 Live Math</span>
             <span class="jp">住民税所得割額 = 住民税課税所得 × 10% − 調整控除</span>
           </div>
           <div class="formula-math">
             <div class="term">
-              <span class="term-label">Comprehensive (総合課税)</span>
+              <span class="term-label">City Taxable Pay (総合課税)</span>
               <span class="term-value" id="s3-rt-taxable">¥2,380,000</span>
             </div>
             <span class="op">×</span>
@@ -3123,35 +3123,35 @@
             <span id="s3-capgain-wrap" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="op">+</span>
               <div class="term">
-                <span class="term-label">Sep. Gains/Div (分離課税)</span>
+                <span class="term-label">Stock Gains/Div (分離課税)</span>
                 <span class="term-value" id="s3-rt-capgain">¥0</span>
               </div>
               <span class="op">×</span>
               <div class="term" style="min-width:62px;">
-                <span class="term-label">Sep. Rate</span>
+                <span class="term-label">Stock Rate</span>
                 <span class="term-value">5%</span>
               </div>
             </span>
             <span class="op">−</span>
             <div class="term">
-              <span class="term-label">Adjustment (調整控除)</span>
+              <span class="term-label">Fairness Coupon (調整控除)</span>
               <span class="term-value" id="s3-adj">¥2,500</span>
             </div>
             <span class="op">=</span>
             <div class="term result">
-              <span class="term-label">Resident Tax Levy (所得割額)</span>
+              <span class="term-label">City Income-Based Tax (所得割額)</span>
               <span class="term-value" id="s3-levy">¥235,500</span>
             </div>
           </div>
           <p class="formula-note" id="s3-note">
-            Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>¥47,100</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)
+            Your 20% Bucket ③ lid (used in Step 5) is 20% of this number: <strong>¥47,100</strong>. (The flat ~¥5,000 city fee <em>均等割</em> is left out.)
           </p>
         </div>
 
         <div class="callout info">
-          <div class="callout-title">Why the Adjustment Deduction still uses ¥50,000 for Basic Deduction in 2026</div>
+          <div class="callout-title">Fun quirk: Why the fairness coupon still uses ¥50,000 in 2026</div>
           <p>
-            Even though the 2026 Income Tax Basic Deduction rose to ¥1,040,000 (¥610,000 above Resident Tax's ¥430,000), the statutory <em>Adjustment Deduction (調整控除)</em> was designed for the 2007 tax-source transfer and keeps the Basic Deduction personal difference fixed at <strong>¥50,000</strong>. The extra 2025/2026 Basic Deduction increase is instead applied when determining your <em>marginal Income Tax rate</em> in Step 4.
+            Even though the 2026 Basic Deduction is now ¥610,000 bigger for national tax than for city tax (¥1,040,000 vs. ¥430,000), Japan's law kept the old <em>Adjustment Deduction (調整控除)</em> locked at the original <strong>¥50,000</strong> gap. The extra 2026 jump shows up in Step 4 instead, where it can drop you into a lower national tax bracket.
           </p>
         </div>
       </section>
@@ -3160,47 +3160,47 @@
       <section class="chapter" id="step-4">
         <div class="chapter-header">
           <span class="chapter-num">Step 4 of 6</span>
-          <h2>Find Your Marginal Income Tax Rate <span class="jp">(所得税率 × 1.021)</span></h2>
+          <h2>Find Your Top National Tax Slice <span class="jp">(所得税率 × 1.021)</span></h2>
         </div>
 
         <p>
-          Japan's national <button type="button" class="term-trigger" data-term="marginal-rate" aria-expanded="false">Income Tax <span class="jp">(所得税)</span></button> is progressive across 7 tiers from <strong>5% to 45%</strong>. Until 2037, every tier is also multiplied by <strong>1.021</strong> for the 2.1% <button type="button" class="term-trigger" data-term="reconstruction-surtax" aria-expanded="false">Reconstruction Special Income Tax <span class="jp">(復興特別所得税)</span></button>.
+          Unlike city tax (a flat 10%), Japan's national <button type="button" class="term-trigger" data-term="marginal-rate" aria-expanded="false">Income Tax <span class="jp">(所得税)</span></button> climbs in 7 steps from <strong>5% to 45%</strong>. Until 2037, Japan also adds a tiny 2.1% earthquake-recovery surcharge (<button type="button" class="term-trigger" data-term="reconstruction-surtax" aria-expanded="false">Reconstruction Tax <span class="jp">(復興特別所得税)</span></button>), so every rate gets multiplied by <strong>1.021</strong>.
         </p>
         <p>
-          With an Income Tax Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your marginal bracket is <span class="chip" id="s4-rate-inline">5%</span>, giving an effective marginal rate of <span class="chip" id="s4-eff-rate-inline">5.105%</span>. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Resident Tax's Special Deduction bucket.
+          With a National Taxable Income of <span class="chip sage" id="s4-it-taxable-inline">¥1,770,000</span>, your top slice sits in the <span class="chip" id="s4-rate-inline">5%</span> tier—or <span class="chip" id="s4-eff-rate-inline">5.105%</span> after the 2.1% surcharge. That leaves <span class="chip vermilion" id="s4-spec-ratio-inline">84.895%</span> for Bucket ③ (Resident Tax Special).
         </p>
 
         <h3>1. What Is a "Marginal Tax Bracket"? <span class="jp">(限界税率)</span></h3>
         <p>
-          A common misconception is that being in the 20% or 33% bracket means <em>all</em> of your income is taxed at that rate. In reality, Japan's progressive tax works like <strong>stacked slices</strong>: your first ¥1,950,000 of taxable income is always taxed at <strong>5%</strong>, the next slice up to ¥3,300,000 at <strong>10%</strong>, the next up to ¥6,950,000 at <strong>20%</strong>, and so on.
+          Think of your taxable income as a <strong>layer cake</strong>. Being in the 20% or 33% bracket does <em>not</em> mean Japan taxes your whole paycheck at that rate! Your bottom slice (up to ¥1.95M) is always taxed at <strong>5%</strong>, the next slice (up to ¥3.30M) at <strong>10%</strong>, the next (up to ¥6.95M) at <strong>20%</strong>, and so on.
         </p>
         <p>
-          Your <strong>marginal bracket</strong> is simply the tax rate on your <strong>very top slice</strong>—the rate charged on the last yen you earn, and the exact rate saved on the <strong>first yen you deduct</strong>. Because a Furusato Nozei deduction shaves taxable income off the <em>top</em> of your stack first, every deductible yen avoids tax at your marginal rate (× 1.021), not your lower average rate.
+          Your <strong>marginal bracket</strong> is simply the tax rate on your <strong>very top layer of cake</strong>. When you donate to Furusato Nozei, Japan shaves the deduction off the <em>top</em> layer first—so every yen you deduct saves tax at that top-slice rate (× 1.021), not your lower overall average.
         </p>
 
         <!-- Live Progressive Tax-Slice Stack -->
         <div class="slice-card" id="s4-slice-card">
           <div class="formula-caption">
-            <span>Your Live Progressive Income Tax Slices</span>
+            <span>Your Income Tax Layer Cake (Deductions Shave Off the Top)</span>
             <span class="jp">累進課税の階層（上から控除される）</span>
           </div>
           <div class="slice-list" id="s4-slice-list"></div>
           <p class="formula-note" id="s4-slice-note">
-            Loading progressive tax slices...
+            Loading your income layers...
           </p>
         </div>
 
-        <h3>2. Why Does Your Marginal Bracket Affect the Special Deduction Bucket?</h3>
+        <h3>2. Why Does a Higher Tax Tier Give You a Bigger Limit?</h3>
         <p>
-          For every <strong>¥10,000</strong> of deductible donation (<span class="mono">D − ¥2,000</span>), Japan promises a <strong>100% total tax reduction</strong> divided across three buckets that always add up to 100%:
+          Imagine donating <strong>¥10,000</strong> (after your ¥2,000 fee). Japan promises to pay back <strong>all ¥10,000 (100%)</strong> using three buckets that split the bill:
         </p>
         <p>
-          • <strong>Bucket ① (Income Tax)</strong> covers your marginal rate (<span class="mono">Rate × 1.021</span>).<br>
-          • <strong>Bucket ② (Resident Tax Basic)</strong> always covers a fixed <strong>10%</strong> (<span class="mono">¥1,000</span> per ¥10,000).<br>
-          • <strong>Bucket ③ (<button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">Resident Tax Special <span class="jp">(特例分)</span></button>)</strong> is the <strong>cleanup / remainder bucket</strong>—it has to cover whatever percentage is left over to reach 100%: <span class="mono">100% − 10% − (Rate × 1.021) = 90% − Rate × 1.021</span>.
+          • <strong>Bucket ① (National Income Tax)</strong> pays your top slice rate (<span class="mono">Rate × 1.021</span>).<br>
+          • <strong>Bucket ② (City Basic)</strong> always pays a flat <strong>10%</strong> (<span class="mono">¥1,000</span> out of every ¥10,000).<br>
+          • <strong>Bucket ③ (<button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">City Special <span class="jp">(特例分)</span></button>)</strong> is the <strong>"leftover" bucket</strong>—it pays whatever is still missing to hit 100%: <span class="mono">100% − 10% − (Rate × 1.021) = 90% − Rate × 1.021</span>.
         </p>
         <p>
-          <strong>Why a higher bracket raises your limit:</strong> Only <strong>Bucket ③</strong> has the hard 20% Resident Tax ceiling. Think of Bucket ③ as a fixed-size container (your 20% Special Cap). When your marginal tax rate is <strong>higher</strong>, Bucket ① carries more of every ¥10,000 donated—leaving a <strong>smaller share</strong> for Bucket ③ so your fixed container fills up much more slowly and supports a larger total donation. <em>(Under One-Stop Exception, Bucket ① simply shifts into a separate Resident Tax credit outside the 20% Special Cap, so the math is identical.)</em>
+          <strong>Here's the magic trick:</strong> Only <strong>Bucket ③</strong> has a fixed bucket size (your 20% lid from Step 3). When your national tax bracket is <strong>higher</strong>, Bucket ① carries more of every ¥10,000—so <strong>less pours into Bucket ③</strong>. That means Bucket ③ fills up way slower, letting you donate more before it overflows! <em>(Using One-Stop? Bucket ① just moves onto your city tax bill without touching Bucket ③'s 20% lid, so the math stays identical.)</em>
         </p>
 
         <div class="bracket-bar" id="s4-bracket-bar" role="group" aria-label="Click any progressive Income Tax bracket to preview its effect on your Special Ratio">
@@ -3216,16 +3216,16 @@
         <!-- Interactive What-If Bracket Explorer -->
         <div class="whatif-card" id="s4-whatif-card">
           <div class="whatif-head">
-            <span class="whatif-title" id="whatif-title">Interactive Bracket Explorer — Click Any Bracket Above</span>
-            <button type="button" class="whatif-reset-btn" id="whatif-reset-btn">Reset to My Bracket</button>
+            <span class="whatif-title" id="whatif-title">Try It Yourself — Tap Any Tax Tier Above</span>
+            <button type="button" class="whatif-reset-btn" id="whatif-reset-btn">Back to My Tier</button>
           </div>
           <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 12px;" id="whatif-desc">
-            Hold your 20% Special Cap constant and click any tax bracket above (e.g. <strong>10%</strong>, <strong>20%</strong>, or <strong>33%</strong>) to watch how Bucket ① takes more load off Bucket ③ per ¥10,000 donated—stretching the exact same 20% cap further.
+            Keep your 20% bucket size frozen and tap a higher tier above (like <strong>10%</strong>, <strong>20%</strong>, or <strong>33%</strong>). Watch Bucket ① pick up more of every ¥10,000 so Bucket ③ stretches much further.
           </p>
           <div class="whatif-bar-wrap">
             <div class="whatif-bar-label">
-              <span id="whatif-bar-heading">100% Refund Split at 5% Bracket</span>
-              <span class="mono" id="whatif-bar-ratios">IT 5.105% · RT Basic 10% · RT Special 84.895%</span>
+              <span id="whatif-bar-heading">How Each 100% Refund Splits at 5% Tier</span>
+              <span class="mono" id="whatif-bar-ratios">National 5.105% · City Basic 10% · City Special 84.895%</span>
             </div>
             <div class="whatif-prop-bar" aria-label="100 percent donation refund split across three buckets">
               <div class="whatif-seg b1" id="whatif-seg-b1" style="width:5.105%">5.1%</div>
@@ -3236,38 +3236,38 @@
 
           <div class="per10k-wrap">
             <div class="per10k-label">
-              <span id="whatif-10k-heading">Per ¥10,000 of Deductible Donation at 5% Bracket</span>
-              <span class="mono">Total = ¥10,000 (100%)</span>
+              <span id="whatif-10k-heading">Every ¥10,000 You Donate (Past ¥2,000) at 5% Tier</span>
+              <span class="mono">Total Back = ¥10,000 (100%)</span>
             </div>
             <div class="per10k-grid">
               <div class="per10k-cell">
-                <div class="per10k-kicker">① Income Tax (Marginal)</div>
+                <div class="per10k-kicker">① National Tax (Top Slice)</div>
                 <div class="per10k-val" id="whatif-10k-b1">¥511</div>
-                <div class="per10k-sub" id="whatif-10k-b1-sub">5.105% · uncapped by 20% rule</div>
+                <div class="per10k-sub" id="whatif-10k-b1-sub">5.105% · doesn't touch 20% lid</div>
               </div>
               <div class="per10k-cell">
-                <div class="per10k-kicker">② Resident Basic</div>
+                <div class="per10k-kicker">② City Basic</div>
                 <div class="per10k-val" id="whatif-10k-b2">¥1,000</div>
-                <div class="per10k-sub">10.000% · fixed across all brackets</div>
+                <div class="per10k-sub">10.000% · same for everyone</div>
               </div>
               <div class="per10k-cell">
-                <div class="per10k-kicker">③ Resident Special (Capped)</div>
+                <div class="per10k-kicker">③ City Special (Has 20% Lid)</div>
                 <div class="per10k-val" id="whatif-10k-b3">¥8,489</div>
-                <div class="per10k-sub" id="whatif-10k-b3-sub">84.895% · eats into your 20% cap</div>
+                <div class="per10k-sub" id="whatif-10k-b3-sub">84.895% · fills up your 20% bucket</div>
               </div>
             </div>
           </div>
 
           <div class="whatif-compare">
             <div class="whatif-box">
-              <div class="whatif-box-kicker">Your Actual Bracket (<span id="whatif-actual-rate">5%</span>)</div>
+              <div class="whatif-box-kicker">Your Real Tier (<span id="whatif-actual-rate">5%</span>)</div>
               <div class="whatif-box-val" id="whatif-actual-limit">¥57,480</div>
-              <div class="whatif-box-sub" id="whatif-actual-sub">Cap ¥47,100 ÷ 84.895% + ¥2,000</div>
+              <div class="whatif-box-sub" id="whatif-actual-sub">Lid ¥47,100 ÷ 84.895% + ¥2,000</div>
             </div>
             <div class="whatif-box" id="whatif-preview-box">
-              <div class="whatif-box-kicker">Exploring Bracket (<span id="whatif-test-rate">5%</span>)</div>
+              <div class="whatif-box-kicker">Test Tier (<span id="whatif-test-rate">5%</span>)</div>
               <div class="whatif-box-val" id="whatif-test-limit">¥57,480</div>
-              <div class="whatif-box-sub" id="whatif-test-sub">Click a different bracket above to compare</div>
+              <div class="whatif-box-sub" id="whatif-test-sub">Tap another tier above to compare</div>
             </div>
           </div>
         </div>
@@ -3276,10 +3276,10 @@
           <table aria-label="Income tax rate brackets and Special Deduction ratios">
             <thead>
               <tr>
-                <th>Taxable Income <span class="jp">(課税所得)</span></th>
-                <th class="num">Income Tax Rate</th>
-                <th class="num">With 2.1% Surtax</th>
-                <th class="num">Special Ratio <span class="jp">(90% − Rate×1.021)</span></th>
+                <th>National Taxable Income <span class="jp">(課税所得)</span></th>
+                <th class="num">Tax Tier</th>
+                <th class="num">With 2.1% Extra</th>
+                <th class="num">Bucket ③ Share <span class="jp">(90% − Rate×1.021)</span></th>
               </tr>
             </thead>
             <tbody id="s4-rates-tbody">
@@ -3296,12 +3296,12 @@
 
         <!-- Concept-Check Quiz 1 -->
         <div class="quiz-card" id="quiz-1">
-          <div class="quiz-tag">Concept Check</div>
-          <p class="quiz-q">Suppose two people have the exact same Resident Tax Levy (¥235,500), but Person A is in the 5% Income Tax bracket and Person B is in the 10% bracket. Who has the <em>higher</em> Furusato Nozei upper limit?</p>
+          <div class="quiz-tag">Quick Check</div>
+          <p class="quiz-q">Imagine two neighbors both have the exact same city tax base (¥235,500), so both get the same ¥47,100 lid on Bucket ③. Alex is in the 5% national tax tier, and Sam is in the 10% tier. Who gets the <em>bigger</em> Furusato Nozei limit?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">Person A (5% bracket) — lower income tax leaves more room to donate</button>
-            <button type="button" class="quiz-opt" data-quiz="1" data-correct="true">Person B (10% bracket) — Income Tax absorbs more of the donation, so the 20% Resident Tax cap stretches further</button>
-            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">They have the exact same limit because their Resident Tax Levy is identical</button>
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">Alex (5% tier) — paying less income tax leaves more money to donate</button>
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="true">Sam (10% tier) — Bucket ① carries more of every ¥10,000, so Bucket ③'s ¥47,100 lid fills up slower</button>
+            <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">They get the exact same limit because their city tax base is identical</button>
           </div>
           <div class="quiz-feedback" id="quiz-1-feedback"></div>
         </div>
@@ -3311,57 +3311,57 @@
       <section class="chapter" id="step-5">
         <div class="chapter-header">
           <span class="chapter-num">Step 5 of 6</span>
-          <h2>The 3-Bucket Mechanism &amp; The 20% Special Deduction Cliff</h2>
+          <h2>Put It Together: Your 3 Buckets &amp; The 20% Cliff</h2>
         </div>
 
         <p>
-          When you donate an amount <span class="mono">D</span>, the deductible portion <span class="mono">(D − ¥2,000)</span> is refunded across three buckets whose percentages always add up to exactly <strong>100%</strong>:
+          Now we combine Steps 3 and 4. Whenever you donate an amount <span class="mono">D</span>, you pay the first <strong>¥2,000</strong> yourself, and the rest <span class="mono">(D − ¥2,000)</span> gets paid back <strong>100%</strong> across your three buckets:
         </p>
         <p>
-          ① <strong>Income Tax Refund</strong>: <span class="mono">(D − 2,000) × (Rate × 1.021)</span><br>
-          ② <button type="button" class="term-trigger" data-term="rt-basic" aria-expanded="false">Resident Tax Basic <span class="jp">(基本分)</span></button>: <span class="mono">(D − 2,000) × 10%</span><br>
-          ③ <button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">Resident Tax Special <span class="jp">(特例分)</span></button>: <span class="mono">(D − 2,000) × (90% − Rate × 1.021)</span>
+          ① <strong>National Income Tax</strong>: <span class="mono">(D − 2,000) × (Top Rate × 1.021)</span><br>
+          ② <button type="button" class="term-trigger" data-term="rt-basic" aria-expanded="false">City Basic <span class="jp">(基本分)</span></button>: <span class="mono">(D − 2,000) × 10%</span><br>
+          ③ <button type="button" class="term-trigger" data-term="rt-special" aria-expanded="false">City Special <span class="jp">(特例分)</span></button>: <span class="mono">(D − 2,000) × (90% − Top Rate × 1.021)</span>
         </p>
         <p>
-          Bucket ③ has a hard statutory ceiling: it can never exceed <strong>20% of your <button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">Resident Tax Income Levy <span class="jp">(住民税所得割額)</span></button></strong>. Solving <span class="mono">(D − 2,000) × Special Ratio = Levy × 20%</span> for <span class="mono">D</span> gives the exact Furusato Nozei upper limit!
+          <strong>Where your limit comes from:</strong> Bucket ③ stops accepting money once it hits <strong>20% of your <button type="button" class="term-trigger" data-term="income-levy" aria-expanded="false">City Income-Based Tax <span class="jp">(住民税所得割額)</span></button></strong>. Just ask: <em>"How big can my donation get before Bucket ③ fills right to the brim?"</em> Divide your 20% lid by Bucket ③'s share, add back the ¥2,000 fee—and you have your exact limit!
         </p>
 
         <div class="formula-box">
           <div class="formula-caption">
-            <span>The Master Upper-Limit Formula</span>
+            <span>The Master Limit Formula</span>
             <span class="jp">控除上限額 = (所得割額 × 20%) ÷ 特例控除割合 + 2,000円</span>
           </div>
           <div class="formula-math">
             <div class="term">
-              <span class="term-label">20% Special Cap (所得割×20%)</span>
+              <span class="term-label">20% Bucket ③ Lid (所得割×20%)</span>
               <span class="term-value" id="s5-cap">¥47,100</span>
             </div>
             <span class="op">÷</span>
             <div class="term">
-              <span class="term-label">Special Ratio (特例割合)</span>
+              <span class="term-label">Bucket ③ Share (特例割合)</span>
               <span class="term-value" id="s5-ratio">84.895%</span>
             </div>
             <span class="op">+</span>
             <div class="term" style="min-width:80px;">
-              <span class="term-label">Self-Burden</span>
+              <span class="term-label">Flat Fee</span>
               <span class="term-value">¥2,000</span>
             </div>
             <span class="op">=</span>
             <div class="term result-sage">
-              <span class="term-label">2026 Formula Limit</span>
+              <span class="term-label">2026 Limit</span>
               <span class="term-value" id="s5-limit">¥57,480</span>
             </div>
           </div>
           <p class="formula-note" id="s5-guardrail-note">
-            Statutory 30%/40% total-income guardrails also checked (30% of your Salary Income is ¥1,068,000, so the 20% Special Deduction cap is the binding limit).
+            We also double-check Japan's 30%/40% total-income safety rules (30% of your Salary Income is ¥1,068,000, so the 20% Bucket ③ lid is what sets your limit).
           </p>
         </div>
 
         <!-- Interactive Over-Donation Simulator -->
         <div class="sim-card">
           <div class="diagram-header">
-            <h3 style="margin:0;">Interactive Experiment: What Happens If You Over-Donate?</h3>
-            <p class="diagram-subtitle">Drag the donation slider past your <strong id="sim-limit-ref">¥57,480</strong> ceiling to watch the cliff</p>
+            <h3 style="margin:0;">Try It Yourself: What Happens If You Donate Too Much?</h3>
+            <p class="diagram-subtitle">Slide past your <strong id="sim-limit-ref">¥57,480</strong> limit—watch Bucket ③ shut off and your real cost shoot up</p>
           </div>
 
           <div class="sim-controls">
@@ -3370,7 +3370,7 @@
                 <span style="font-size:0.82rem;color:var(--ink-muted);display:block;">Test Donation Amount <span class="jp">(寄附金額)</span></span>
                 <span class="sim-donation-val" id="sim-donation-display">¥57,000</span>
               </div>
-              <span class="sim-status-badge safe" id="sim-status-badge">Within Limit · ¥2,000 net cost</span>
+              <span class="sim-status-badge safe" id="sim-status-badge">Safe · Only ¥2,000 real cost</span>
             </div>
             <input type="range" id="sim-donation-slider" min="0" max="110000" step="1000" value="57000" aria-label="Test donation amount">
             <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--ink-muted);font-family:var(--font-mono);">
@@ -3385,24 +3385,24 @@
 
           <div class="sim-metrics">
             <div class="sim-metric">
-              <span class="sim-metric-label" id="sim-b1-label">Income Tax Refund</span>
+              <span class="sim-metric-label" id="sim-b1-label">National Tax Back</span>
               <span class="sim-metric-val" id="sim-b1-val">¥2,859</span>
             </div>
             <div class="sim-metric">
-              <span class="sim-metric-label">Resident Basic (10%)</span>
+              <span class="sim-metric-label">City Basic (10%)</span>
               <span class="sim-metric-val" id="sim-b2-val">¥5,500</span>
             </div>
             <div class="sim-metric">
-              <span class="sim-metric-label">Resident Special (Cap 20%)</span>
+              <span class="sim-metric-label">City Special (20% Lid)</span>
               <span class="sim-metric-val" id="sim-b3-val">¥46,692</span>
             </div>
             <div class="sim-metric oop-safe" id="sim-oop-card">
-              <span class="sim-metric-label">Your Net Out-of-Pocket</span>
+              <span class="sim-metric-label">Your Real Out-of-Pocket</span>
               <span class="sim-metric-val" id="sim-oop-val">¥2,000</span>
             </div>
           </div>
           <p class="formula-note" id="sim-filing-note">
-            Currently simulating <strong>One-Stop Exception (ワンストップ特例)</strong>. Notice that past the 20% cliff, One-Stop caps the Income-Tax-equivalent credit too—making over-donation cost ~90% per extra yen!
+            Testing <strong>One-Stop (ワンストップ特例)</strong> right now. Go ¥1 past the cliff and Bucket ③ + the One-Stop bonus both shut off—so every extra ¥1,000 costs you <strong>¥900</strong> from your own pocket!
           </p>
         </div>
       </section>
@@ -3411,12 +3411,12 @@
       <section class="chapter" id="step-6">
         <div class="chapter-header">
           <span class="chapter-num">Step 6 of 6</span>
-          <h2>Real-World Adjustments: 2026 Reform, Mortgage Credit &amp; Filing Choice</h2>
+          <h2>Real-Life Gotchas: 2026 Rules, Mortgages &amp; When Money Comes Back</h2>
         </div>
 
-        <h3>1. How the 2026 (Reiwa 8) Tax Reform Affects Your Limit</h3>
+        <h3>1. Why Did the 2026 Tax Cut Change Some People's Limits?</h3>
         <p>
-          Many taxpayers expect the higher 2026 Basic Deduction (up to <strong>¥1,040,000</strong>) to <em>increase</em> their Furusato Nozei limit. In reality, because Resident Tax's Basic Deduction stayed at ¥430,000, the reform either leaves your limit unchanged—or <strong>reduces it</strong> if the larger deduction drops you into a lower Income Tax bracket (or if your salary is below ¥2.2M where the higher ¥740,000 Salary Income Deduction lowers Resident Tax too).
+          In 2026, Japan raised the national Basic Deduction up to <strong>¥1,040,000</strong> so workers keep more take-home pay. Surprisingly, that tax cut either leaves your Furusato Nozei limit the same—or <strong>shrinks it slightly</strong>! Why? Because your city's Basic Deduction stayed at ¥430,000, so if the bigger national cushion drops you into a <em>lower</em> national tax tier, Bucket ① carries less, Bucket ③ fills up faster, and your limit dips. (If you earn under ¥2.2M, the higher ¥740,000 work allowance lowers your city tax too.)
         </p>
 
         <div class="compare-grid">
@@ -3426,10 +3426,10 @@
             </div>
             <div class="compare-big" id="c2025-limit">¥61,030</div>
             <ul class="compare-list">
-              <li><span>Income Tax Basic Ded.</span><strong class="mono" id="c2025-basic">¥680,000</strong></li>
-              <li><span>Income Tax Rate</span><strong class="mono" id="c2025-rate">10%</strong></li>
-              <li><span>Special Ratio</span><strong class="mono" id="c2025-ratio">79.790%</strong></li>
-              <li><span>Resident Tax Levy</span><strong class="mono" id="c2025-levy">¥235,500</strong></li>
+              <li><span>National Basic Cushion</span><strong class="mono" id="c2025-basic">¥680,000</strong></li>
+              <li><span>National Tax Tier</span><strong class="mono" id="c2025-rate">10%</strong></li>
+              <li><span>Bucket ③ Share</span><strong class="mono" id="c2025-ratio">79.790%</strong></li>
+              <li><span>City Income-Based Tax</span><strong class="mono" id="c2025-levy">¥235,500</strong></li>
             </ul>
           </div>
           <div class="compare-card highlight">
@@ -3439,56 +3439,56 @@
             </div>
             <div class="compare-big" id="c2026-limit">¥57,480</div>
             <ul class="compare-list">
-              <li><span>Income Tax Basic Ded.</span><strong class="mono" id="c2026-basic">¥1,040,000</strong></li>
-              <li><span>Income Tax Rate</span><strong class="mono" id="c2026-rate">5%</strong></li>
-              <li><span>Special Ratio</span><strong class="mono" id="c2026-ratio">84.895%</strong></li>
-              <li><span>Resident Tax Levy</span><strong class="mono" id="c2026-levy">¥235,500</strong></li>
+              <li><span>National Basic Cushion</span><strong class="mono" id="c2026-basic">¥1,040,000</strong></li>
+              <li><span>National Tax Tier</span><strong class="mono" id="c2026-rate">5%</strong></li>
+              <li><span>Bucket ③ Share</span><strong class="mono" id="c2026-ratio">84.895%</strong></li>
+              <li><span>City Income-Based Tax</span><strong class="mono" id="c2026-levy">¥235,500</strong></li>
             </ul>
           </div>
         </div>
 
         <div class="callout" id="reform-insight-box">
-          <div class="callout-title" id="reform-insight-title">Your 2026 Impact</div>
+          <div class="callout-title" id="reform-insight-title">What 2026 Rules Mean for You</div>
           <p id="reform-insight-text">Loading comparison...</p>
         </div>
 
-        <h3>2. One-Stop Exception <span class="jp">(ワンストップ特例)</span> vs. Final Tax Return <span class="jp">(確定申告)</span> &amp; Mortgage Credit</h3>
+        <h3>2. One-Stop <span class="jp">(ワンストップ特例)</span> vs. Tax Return <span class="jp">(確定申告)</span> — And the Mortgage Trap</h3>
         <p>
-          For most salaried employees without a mortgage credit, both <button type="button" class="term-trigger" data-term="one-stop" aria-expanded="false">One-Stop Exception <span class="jp">(ワンストップ特例)</span></button> and <button type="button" class="term-trigger" data-term="tax-return" aria-expanded="false">Final Tax Return <span class="jp">(確定申告)</span></button> yield virtually the same limit. However, if you claim a <button type="button" class="term-trigger" data-term="housing-loan" aria-expanded="false">Housing Loan Deduction <span class="jp">(住宅ローン控除)</span></button>, filing method matters enormously:
+          Without a home mortgage credit, <button type="button" class="term-trigger" data-term="one-stop" aria-expanded="false">One-Stop <span class="jp">(ワンストップ特例)</span></button> and a <button type="button" class="term-trigger" data-term="tax-return" aria-expanded="false">Tax Return <span class="jp">(確定申告)</span></button> give you almost the exact same limit. Add a <button type="button" class="term-trigger" data-term="housing-loan" aria-expanded="false">Housing Loan Credit <span class="jp">(住宅ローン控除)</span></button>, though, and the <strong>order of discounts</strong> suddenly matters a lot:
         </p>
 
         <div class="compare-grid">
           <div class="compare-card" id="filing-card-onestop">
             <div class="compare-card-head">
-              <span class="compare-year">One-Stop Exception <span class="jp">(ワンストップ特例)</span></span>
+              <span class="compare-year">One-Stop <span class="jp">(ワンストップ特例)</span></span>
             </div>
             <div class="compare-big" id="filing-onestop-limit">¥57,480</div>
             <p style="font-size:0.84rem;margin:0;">
-              100% deducted from next year's Resident Tax. Does <strong>not</strong> touch your Income Tax, so it preserves your full Housing Loan Income Tax credit. Requires ≤ 5 municipalities and no other Tax Return.
+              Takes 100% off next year's city tax and <strong>never touches National Income Tax</strong>—so your mortgage credit uses every yen of your national tax safely. Works if you pick ≤ 5 cities and don't file a Tax Return.
             </p>
           </div>
           <div class="compare-card" id="filing-card-taxreturn">
             <div class="compare-card-head">
-              <span class="compare-year">Final Tax Return <span class="jp">(確定申告)</span></span>
+              <span class="compare-year">Tax Return <span class="jp">(確定申告)</span></span>
             </div>
             <div class="compare-big" id="filing-taxreturn-limit">¥57,480</div>
             <p style="font-size:0.84rem;margin:0;">
-              Deducted from Income Tax first, then Resident Tax. If your Housing Loan Credit already spills over into Resident Tax and hits the <strong>¥97,500</strong> Resident Tax cap, extra Income Tax deductions can be wasted.
+              Shrinks National Income Tax <em>before</em> your mortgage credit runs. If your leftover mortgage credit is already stuck at the <strong>¥97,500</strong> city-tax spillover limit, part of your mortgage discount gets wasted!
             </p>
           </div>
         </div>
 
         <div class="callout info" id="mortgage-insight-box">
-          <div class="callout-title" id="mortgage-insight-title">Housing Loan Deduction Status</div>
-          <p id="mortgage-insight-text">Enter a Housing Loan Deduction in the Detailed tab (or click the "Homeowner ¥7.0M" preset) to see how One-Stop vs. Tax Return affects your effective ceiling.</p>
+          <div class="callout-title" id="mortgage-insight-title">Your Mortgage Credit Check</div>
+          <p id="mortgage-insight-text">Add a Housing Loan Credit in the Detailed tab (or tap "Homeowner ¥7.0M" at the top) to see how One-Stop vs. Tax Return compares.</p>
         </div>
 
         <!-- Live 2026–2028 Cash-Flow & Payslip Timeline -->
         <div class="timeline-card" id="s6-timeline-card">
           <div class="timeline-head">
             <div>
-              <h3>When Do You Actually Get the Money Back? <span class="jp">(2026–2028 還付・控除スケジュール)</span></h3>
-              <p class="diagram-subtitle" style="margin-top:2px;">Live cash-flow schedule at your <strong class="mono" id="tl-limit-ref">¥57,480</strong> limit</p>
+              <h3>When Does the Money Actually Come Back? <span class="jp">(2026–2028 還付・控除スケジュール)</span></h3>
+              <p class="diagram-subtitle" style="margin-top:2px;">Follow your <strong class="mono" id="tl-limit-ref">¥57,480</strong> from today's checkout to next year's payslips</p>
             </div>
             <div class="seg-control" role="group" aria-label="Compare cash-flow timeline by filing method">
               <button type="button" class="seg-btn active" id="tl-btn-onestop" data-tl-mode="onestop">One-Stop</button>
@@ -3499,72 +3499,72 @@
             <div class="tl-stage">
               <div>
                 <span class="tl-when">JAN–DEC 2026</span>
-                <div class="tl-title">1. Donate Upfront</div>
+                <div class="tl-title">1. Donate Now</div>
                 <div class="tl-amount neg" id="tl-pay">−¥57,480</div>
               </div>
-              <div class="tl-desc">Paid to municipalities by Dec 31, 2026 (23:59 JST). Receive regional thank-you gifts.</div>
+              <div class="tl-desc">Pay towns by Dec 31, 2026 (23:59 JST). Enjoy the local thank-you gifts they ship you!</div>
             </div>
             <div class="tl-stage">
               <div>
                 <span class="tl-when" id="tl-file-when">BY JAN 10, 2027</span>
-                <div class="tl-title" id="tl-file-title">2. Submit One-Stop</div>
+                <div class="tl-title" id="tl-file-title">2. Send One-Stop</div>
                 <div class="tl-amount" id="tl-file-status">≤ 5 Cities</div>
               </div>
-              <div class="tl-desc" id="tl-file-desc">Mail forms or submit online via My Number Card to each donated municipality.</div>
+              <div class="tl-desc" id="tl-file-desc">Tap your My Number Card online (or mail the short form) to each town you picked.</div>
             </div>
             <div class="tl-stage" id="tl-refund-stage">
               <div>
                 <span class="tl-when">APR–MAY 2027</span>
-                <div class="tl-title">3. Bank Cash Refund</div>
+                <div class="tl-title">3. Cash to Bank</div>
                 <div class="tl-amount pos" id="tl-refund">¥0</div>
               </div>
-              <div class="tl-desc" id="tl-refund-desc">One-Stop never touches National Income Tax; Bucket ① shifts into Resident Tax.</div>
+              <div class="tl-desc" id="tl-refund-desc">One-Stop skips bank refunds—Bucket ① rolls straight into your monthly city tax discount.</div>
             </div>
             <div class="tl-stage tl-highlight">
               <div>
                 <span class="tl-when">JUN 2027–MAY 2028</span>
-                <div class="tl-title">4. 12 Monthly Payslips</div>
+                <div class="tl-title">4. Cheaper Payslips</div>
                 <div class="tl-amount pos" id="tl-monthly">−¥4,623 / mo</div>
               </div>
-              <div class="tl-desc" id="tl-monthly-desc">All 3 buckets (¥55,480 total) reduce your 12 monthly Resident Tax payroll deductions.</div>
+              <div class="tl-desc" id="tl-monthly-desc">All 3 buckets (¥55,480 total) shrink your monthly city tax bill for 12 paychecks in a row.</div>
             </div>
           </div>
           <div class="tl-summary">
-            <span>Paid in 2026: <strong class="mono" id="tl-sum-paid">¥57,480</strong></span>
-            <span>Total Tax Recovered (2027–2028): <strong class="mono" id="tl-sum-rec" style="color:var(--sage);">¥55,480</strong></span>
-            <span>Final Net Cost: <strong class="mono" id="tl-sum-net">¥2,000</strong></span>
+            <span>Paid Upfront (2026): <strong class="mono" id="tl-sum-paid">¥57,480</strong></span>
+            <span>Got Back in Tax Cuts (2027–2028): <strong class="mono" id="tl-sum-rec" style="color:var(--sage);">¥55,480</strong></span>
+            <span>Real Final Cost: <strong class="mono" id="tl-sum-net">¥2,000</strong></span>
           </div>
         </div>
 
         <!-- Concept-Check Quiz 2 -->
         <div class="quiz-card" id="quiz-2">
-          <div class="quiz-tag">Concept Check</div>
-          <p class="quiz-q">You are in Year 2 of a Housing Loan Deduction (handled via year-end adjustment), have a ¥200,000 mortgage credit that already maxes out the ¥97,500 Resident Tax spillover cap, and plan to donate to 3 municipalities. Which filing method protects your Furusato Nozei limit?</p>
+          <div class="quiz-tag">Quick Check</div>
+          <p class="quiz-q">You're in Year 2 of a home mortgage credit (already handled by your HR department). Your ¥200,000 mortgage credit already hits the ¥97,500 city-tax spillover cap, and you donate to 3 towns. Which way of claiming protects your Furusato Nozei limit?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">One-Stop Exception (ワンストップ特例) — because it avoids reducing Income Tax before the mortgage credit is applied</button>
-            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Final Tax Return (確定申告) — because getting an Income Tax refund always maximizes total savings</button>
-            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Neither works — homeowners with a mortgage cannot use Furusato Nozei</button>
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">One-Stop (ワンストップ特例) — it leaves National Income Tax alone so your mortgage credit gets first dibs</button>
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Tax Return (確定申告) — getting a cash bank refund always gives you more money back</button>
+            <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Neither — you can't use Furusato Nozei if you have a home mortgage</button>
           </div>
           <div class="quiz-feedback" id="quiz-2-feedback"></div>
         </div>
 
         <div class="callout" style="margin-top:24px;">
-          <div class="callout-title">Heads-Up for Ultra-High Earners: Upcoming 2027 (令和9年分) Cap</div>
+          <div class="callout-title">Heads-Up for Ultra-High Earners: New 2027 (令和9年分) Cap</div>
           <p>
-            Starting with donations made in <strong>2027</strong> (FY2028 Resident Tax), the Reiwa 8 tax reform introduces a fixed <strong>¥1,930,000 cap on the Resident Tax Special Deduction</strong> <span class="jp">(特例控除額上限)</span>, capping effective Furusato Nozei donations around ~¥4.2M–¥4.4M (affecting annual incomes roughly above ¥100M). It does <em>not</em> apply to 2026 donations.
+            Starting with <strong>2027</strong> donations, Japan is adding a hard <strong>¥1,930,000 cap on Bucket ③</strong> <span class="jp">(特例控除額上限)</span>, which tops out donations around ~¥4.2M–¥4.4M (mostly affecting people earning over ~¥100M/year). It does <em>not</em> affect 2026 donations.
           </p>
         </div>
 
         <div class="checklist-header">
-          <h3>Practical Year-End Checklist</h3>
+          <h3>Your 4-Step Year-End Checklist</h3>
           <span class="checklist-progress-meta" id="checklist-progress-text">0 / 4 completed</span>
         </div>
         <div class="checklist-bar" aria-hidden="true"><div class="checklist-bar-fill" id="checklist-bar-fill"></div></div>
         <ul class="checklist interactive" id="s6-checklist">
-          <li><label class="check-label"><input type="checkbox" data-check="0"><span><strong>Leave a ¥1,000–¥3,000 safety buffer:</strong> Exact municipal rounding, mid-year bonuses, or slight social insurance differences can nudge your final limit. Aim for our <em>Recommended Safe Target</em> (<span class="mono" id="checklist-safe">¥55,000</span>) rather than the last yen.</span></label></li>
-          <li><label class="check-label"><input type="checkbox" data-check="1"><span><strong>Payment deadline is December 31 (23:59 JST):</strong> Your credit card payment or bank transfer must settle within the 2026 calendar year to count for 2026 taxes.</span></label></li>
-          <li><label class="check-label"><input type="checkbox" data-check="2"><span><strong>One-Stop Exception deadline is January 10, 2027:</strong> Must arrive at each municipality (or be submitted online via My Number Card) by Jan 10, and you must donate to <strong>5 or fewer unique municipalities</strong> (multiple donations to the same city count as 1).</span></label></li>
-          <li><label class="check-label"><input type="checkbox" data-check="3"><span><strong>If you file a Tax Return for anything else (medical expenses, Year 1 mortgage, side income):</strong> Any One-Stop applications are automatically voided—you must re-include <em>all</em> Furusato Nozei donations on your Final Tax Return by March 15, 2027.</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="0"><span><strong>Stay ¥1,000–¥3,000 under your max:</strong> Tiny year-end bonus changes or rounding can nudge your real limit. Aim for your <em>Safe Target</em> (<span class="mono" id="checklist-safe">¥55,000</span>) so you never slip over the cliff.</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="1"><span><strong>Pay before Dec 31 (23:59 JST):</strong> Your card payment or bank transfer must finish inside 2026 to count for 2026 taxes.</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="2"><span><strong>One-Stop due by Jan 10, 2027:</strong> Submit online with your My Number Card (or mail forms so they arrive by Jan 10), and stick to <strong>5 or fewer different towns</strong> (donating twice to the same town still counts as 1).</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-check="3"><span><strong>Filing a Tax Return for anything else?</strong> Filing for RSUs, stocks, medical bills, or Year 1 of a mortgage automatically cancels all One-Stop forms—so re-enter <em>every</em> Furusato Nozei donation on your Tax Return by March 15, 2027.</span></label></li>
         </ul>
       </section>
     </main>
@@ -4589,8 +4589,8 @@
         if (limit <= 2000) {
           svg.innerHTML = `
             <rect x="0" y="20" width="680" height="120" rx="0" fill="var(--bg-vermilion-tint)" stroke="var(--border-vermilion)"></rect>
-            <text x="340" y="72" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="15" font-weight="600" fill="var(--vermilion-dark)">Your estimated 2026 Furusato Nozei upper limit is ¥0</text>
-            <text x="340" y="98" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="13" fill="var(--ink-secondary)">With your current salary &amp; deductions, Resident Tax Levy (or available credit room) is too low to recover the ¥2,000 fee.</text>
+            <text x="340" y="72" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="15" font-weight="600" fill="var(--vermilion-dark)">Your estimated 2026 Furusato Nozei limit is ¥0</text>
+            <text x="340" y="98" text-anchor="middle" font-family="Google Sans, sans-serif" font-size="13" fill="var(--ink-secondary)">With your current pay &amp; cushions, your city tax bill is too small to cover the ¥2,000 flat fee.</text>
           `;
           return;
         }
@@ -4603,24 +4603,24 @@
         const barH = 44;
 
         const segs = [
-          { label: 'Self-Burden', sub: 'Fixed fee', val: sim.outOfPocket, barColor: 'var(--svg-self)', valColor: 'var(--vermilion)', textColor: 'var(--svg-self-text)' },
+          { label: 'Flat Fee', sub: 'Your real cost', val: sim.outOfPocket, barColor: 'var(--svg-self)', valColor: 'var(--vermilion)', textColor: 'var(--svg-self-text)' },
           {
-            label: state.filingMethod === 'onestop' ? '① One-Stop (Resident)' : '① National Income Tax',
+            label: state.filingMethod === 'onestop' ? '① One-Stop (City)' : '① National Tax',
             sub: state.filingMethod === 'onestop'
-              ? fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · via Resident Tax'
-              : fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · Cash Refund',
+              ? fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · off city bill'
+              : fmtPct(r26.effectiveIncomeTaxRate, 2) + ' · cash to bank',
             val: sim.incomeTaxSaved,
             barColor: 'var(--svg-b1)',
             valColor: 'var(--ink-primary)',
             textColor: 'var(--svg-b1-text)'
           },
-          { label: '② Resident Basic', sub: '10.0% · Local Tax', val: sim.residentBasic, barColor: 'var(--svg-b2)', valColor: 'var(--ink-primary)', textColor: 'var(--svg-b2-text)' },
-          { label: '③ Resident Special', sub: fmtPct(r26.specialRatio, 2) + ' · Local Tax', val: sim.residentSpecial, barColor: 'var(--svg-b3)', valColor: 'var(--ink-primary)', textColor: 'var(--svg-b3-text)' }
+          { label: '② City Basic', sub: '10.0% · off city bill', val: sim.residentBasic, barColor: 'var(--svg-b2)', valColor: 'var(--ink-primary)', textColor: 'var(--svg-b2-text)' },
+          { label: '③ City Special', sub: fmtPct(r26.specialRatio, 2) + ' · 20% lid', val: sim.residentSpecial, barColor: 'var(--svg-b3)', valColor: 'var(--ink-primary)', textColor: 'var(--svg-b3-text)' }
         ];
 
         $('hero-machine-note').innerHTML = state.filingMethod === 'onestop'
-          ? 'Under <strong>One-Stop Exception (ワンストップ特例)</strong>, all 3 buckets come off next year\'s <strong>Local Resident Tax</strong> (no National Income Tax refund)—until Bucket ③ hits <strong>20% of your Resident Tax Income Levy</strong>.'
-          : 'Under <strong>Final Tax Return (確定申告)</strong>, Bucket ① is refunded from <strong>National Income Tax</strong>, while Buckets ② &amp; ③ reduce next year\'s <strong>Local Resident Tax</strong>—until Bucket ③ hits <strong>20% of your Resident Tax Income Levy</strong>.';
+          ? 'With <strong>One-Stop (ワンストップ特例)</strong>, all 3 buckets come off next year\'s <strong>local city tax</strong> (no bank cash refund)—until Bucket ③ hits its hard lid of <strong>20% of your city income-based tax</strong>.'
+          : 'With a <strong>Tax Return (確定申告)</strong>, Bucket ① lands as cash in your bank from <strong>National Income Tax</strong>, and Buckets ② &amp; ③ shrink next year\'s <strong>local city tax</strong>—until Bucket ③ hits its hard lid of <strong>20% of your city income-based tax</strong>.';
 
         // Visual width with min width for readability
         let widths = segs.map((s) => Math.max(s.val > 0 ? 34 : 0, (s.val / total) * wTotal));
@@ -4689,14 +4689,14 @@
         const badge = $('sim-status-badge');
         badge.className = 'sim-status-badge ' + (isOver ? 'over' : 'safe');
         if (state.testDonation <= 2000) {
-          badge.textContent = 'Below ¥2,000 minimum threshold';
+          badge.textContent = 'Under ¥2,000 minimum fee';
         } else if (isOver) {
-          badge.textContent = 'Over Limit by ' + fmtYen(state.testDonation - limit) + ' · Paying extra out of pocket!';
+          badge.textContent = 'Over Limit by ' + fmtYen(state.testDonation - limit) + ' · Paying extra from your own wallet!';
         } else {
-          badge.textContent = 'Within Limit · ~¥2,000 net cost';
+          badge.textContent = 'Safe · Only ~¥2,000 real cost';
         }
 
-        $('sim-b1-label').textContent = state.filingMethod === 'onestop' ? 'One-Stop IT-Equiv.' : 'Income Tax Refund';
+        $('sim-b1-label').textContent = state.filingMethod === 'onestop' ? 'One-Stop (City Tax)' : 'National Tax Back';
         $('sim-b1-val').textContent = fmtYen(sim.incomeTaxSaved);
         $('sim-b2-val').textContent = fmtYen(sim.residentBasic);
         $('sim-b3-val').textContent = fmtYen(sim.residentSpecial);
@@ -4707,8 +4707,8 @@
         oopCard.classList.toggle('oop-safe', !(isOver || sim.outOfPocket > 2400));
 
         $('sim-filing-note').innerHTML = state.filingMethod === 'onestop'
-          ? 'Currently simulating <strong>One-Stop Exception (ワンストップ特例)</strong>. Past the 20% cliff, both the Special Deduction and the Income-Tax-equivalent credit freeze—so every extra ¥1,000 costs <strong>¥900</strong> out of pocket.'
-          : 'Currently simulating <strong>Final Tax Return (確定申告)</strong>. Past the 20% cliff, Resident Tax Special freezes at 20%, so every extra ¥1,000 costs <strong>' + fmtYen(1000 * r26.specialRatio) + '</strong> out of pocket (only Income Tax + 10% Basic continue).';
+          ? 'Testing <strong>One-Stop (ワンストップ特例)</strong> right now. Past the 20% cliff, Bucket ③ and the One-Stop bonus both shut off—so every extra ¥1,000 costs you <strong>¥900</strong> out of pocket!'
+          : 'Testing a <strong>Tax Return (確定申告)</strong> right now. Past the 20% cliff, Bucket ③ shuts off completely—so every extra ¥1,000 costs you <strong>' + fmtYen(1000 * r26.specialRatio) + '</strong> out of pocket (only Buckets ① + ② keep paying back).';
 
         // Build SVG line chart of Out-of-Pocket vs Donation
         const padL = 62, padR = 24, padT = 22, padB = 38;
@@ -4776,10 +4776,10 @@
         $('g-val-4').textContent = fmtYen(r26.social);
 
         const explanations = {
-          '1': `<strong>Box ① 支払金額 (Gross Salary = ${fmtYen(r26.salaryStep.salary)}):</strong> Your total pre-tax salary and bonuses for Jan–Dec. Enter this directly into <em>Annual Gross Salary</em> in the calculator.`,
-          '2': `<strong>Box ② 給与所得控除後の金額 (Salary Income = ${fmtYen(r26.salaryIncome)}):</strong> Your salary after subtracting the automatic Salary Income Deduction (${fmtYen(r26.salaryStep.deduction)}). This is the Step 1 output.`,
-          '3': `<strong>Box ③ 所得控除の額の合計額 (Total Income Tax Deductions = ${fmtYen(r26.totalItDeductions)}):</strong> Sum of your Income Tax deductions (Social Insurance, Basic Deduction ${fmtYen(r26.basic.it)}, Spouse, Dependents, iDeCo, Insurance). Remember: Resident Tax deductions (${fmtYen(r26.totalRtDeductions)}) are smaller!`,
-          '4': `<strong>Box ④ 社会保険料等の金額 (Social Insurance = ${fmtYen(r26.social)}):</strong> Total Health Insurance, Pension, and Employment Insurance withheld—plus any iDeCo paid via salary deduction. Uncheck Auto-estimate in the calculator to enter this exact number.`
+          '1': `<strong>Box ① 支払金額 (Gross Salary = ${fmtYen(r26.salaryStep.salary)}):</strong> Everything your employer paid you from Jan to Dec before any taxes came out. Type this straight into <em>Annual Gross Salary</em> on the right.`,
+          '2': `<strong>Box ② 給与所得控除後の金額 (Salary Income = ${fmtYen(r26.salaryIncome)}):</strong> Your pay after Japan's automatic work allowance (${fmtYen(r26.salaryStep.deduction)}) is sliced off. That's the exact answer from Step 1!`,
+          '3': `<strong>Box ③ 所得控除の額の合計額 (Total National Cushions = ${fmtYen(r26.totalItDeductions)}):</strong> All your National Tax cushions added together (Social Insurance, Basic Deduction ${fmtYen(r26.basic.it)}, Spouse, Dependents, iDeCo, Insurance). Watch out: your local city only gives ${fmtYen(r26.totalRtDeductions)}!`,
+          '4': `<strong>Box ④ 社会保険料等の金額 (Social Insurance = ${fmtYen(r26.social)}):</strong> Total Health Insurance, Pension, and Employment Insurance taken from your pay (plus payroll iDeCo). Uncheck Auto-estimate on the right to type your exact number.`
         };
 
         document.querySelectorAll('.gensen-cell').forEach((cell) => {
@@ -4808,29 +4808,29 @@
         const rtTaxW = Math.max(0, barW - rtDedW);
 
         svg.innerHTML = `
-          <text x="0" y="28" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">Income Tax World</text>
-          <text x="0" y="44" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">所得税 (Step 4 Rate)</text>
+          <text x="0" y="28" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">National Tax World</text>
+          <text x="0" y="44" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">所得税 (Step 4 Tier)</text>
           <rect x="${x0}" y="14" width="${itDedW.toFixed(1)}" height="${barH}" fill="var(--light-surface)" stroke="var(--border)"></rect>
           <rect x="${(x0 + itDedW).toFixed(1)}" y="14" width="${itTaxW.toFixed(1)}" height="${barH}" fill="var(--svg-b1)"></rect>
-          ${itDedW > 88 ? `<text x="${(x0 + itDedW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Ded ${fmtYen(r26.totalItDeductions)}</text>` : ''}
-          ${itTaxW > 94 ? `<text x="${(x0 + itDedW + itTaxW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b1-text)">Taxable ${fmtYen(r26.itTaxableIncome)}</text>` : ''}
+          ${itDedW > 88 ? `<text x="${(x0 + itDedW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Cushion ${fmtYen(r26.totalItDeductions)}</text>` : ''}
+          ${itTaxW > 94 ? `<text x="${(x0 + itDedW + itTaxW / 2).toFixed(1)}" y="35" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b1-text)">Taxed ${fmtYen(r26.itTaxableIncome)}</text>` : ''}
 
-          <text x="0" y="92" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">Resident Tax World</text>
-          <text x="0" y="108" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">住民税 (Step 3 Levy)</text>
+          <text x="0" y="92" font-family="Google Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink-primary)">Local City World</text>
+          <text x="0" y="108" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">住民税 (Step 3 Bill)</text>
           <rect x="${x0}" y="78" width="${rtDedW.toFixed(1)}" height="${barH}" fill="var(--light-surface)" stroke="var(--border)"></rect>
           <rect x="${(x0 + rtDedW).toFixed(1)}" y="78" width="${rtTaxW.toFixed(1)}" height="${barH}" fill="var(--svg-b2)"></rect>
-          ${rtDedW > 88 ? `<text x="${(x0 + rtDedW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Ded ${fmtYen(r26.totalRtDeductions)}</text>` : ''}
-          ${rtTaxW > 94 ? `<text x="${(x0 + rtDedW + rtTaxW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b2-text)">Taxable ${fmtYen(r26.rtTaxableIncome)}</text>` : ''}
+          ${rtDedW > 88 ? `<text x="${(x0 + rtDedW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Cushion ${fmtYen(r26.totalRtDeductions)}</text>` : ''}
+          ${rtTaxW > 94 ? `<text x="${(x0 + rtDedW + rtTaxW / 2).toFixed(1)}" y="99" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="600" fill="var(--svg-b2-text)">Taxed ${fmtYen(r26.rtTaxableIncome)}</text>` : ''}
 
           <line x1="${(x0 + rtDedW).toFixed(1)}" y1="54" x2="${(x0 + rtDedW).toFixed(1)}" y2="76" stroke="var(--ink-primary)" stroke-dasharray="3 2"></line>
           <line x1="${(x0 + itDedW).toFixed(1)}" y1="50" x2="${(x0 + itDedW).toFixed(1)}" y2="76" stroke="var(--ink-primary)" stroke-dasharray="3 2"></line>
-          <text x="${x0}" y="132" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">Total bar width = Comprehensive Income (${fmtYen(r26.compIncome)}) · Light gray = Deductions · Dark = Taxable Base</text>
+          <text x="${x0}" y="132" font-family="Google Sans, sans-serif" font-size="10.5" fill="var(--ink-muted)">Full bar = Starting Income (${fmtYen(r26.compIncome)}) · Light = Tax-Free Cushion · Dark = Taxed Part</text>
         `;
 
         const taxableGap = r26.rtTaxableIncome - r26.itTaxableIncome;
         $('s2-gap-banner').innerHTML = taxableGap > 0
-          ? `<span>Because Resident Tax allows smaller deductions, your Resident Taxable Income is <strong>+${fmtYen(taxableGap)}</strong> larger than your Income Tax base.</span><span class="mono" style="font-size:0.8rem;">IT Ded. ${fmtYen(r26.totalItDeductions)} vs. RT Ded. ${fmtYen(r26.totalRtDeductions)}</span>`
-          : `<span>Your comprehensive taxable base is currently aligned across both systems.</span><span class="mono" style="font-size:0.8rem;">IT Ded. ${fmtYen(r26.totalItDeductions)} vs. RT Ded. ${fmtYen(r26.totalRtDeductions)}</span>`;
+          ? `<span>Because your city gives you smaller tax-free cushions, your Local Taxable Income is <strong>+${fmtYen(taxableGap)}</strong> bigger than your National one.</span><span class="mono" style="font-size:0.8rem;">National Ded. ${fmtYen(r26.totalItDeductions)} vs. City Ded. ${fmtYen(r26.totalRtDeductions)}</span>`
+          : `<span>Your taxed amount happens to match in both tax worlds right now.</span><span class="mono" style="font-size:0.8rem;">National Ded. ${fmtYen(r26.totalItDeductions)} vs. City Ded. ${fmtYen(r26.totalRtDeductions)}</span>`;
       }
 
       function renderProgressiveSlices(r26) {
@@ -4852,20 +4852,20 @@
                 </div>
               </div>
             `;
-            note.innerHTML = `Your comprehensive Income Tax Taxable Income is <strong>¥0</strong>, so your separate-taxation stock gains/dividends (${fmtYen(r26.itCapGainTaxable)}) use the flat <strong>15%</strong> rate (<strong>15.315%</strong> with surtax), giving a Special Ratio of <strong>74.685%</strong>.`;
+            note.innerHTML = `Your regular National Taxable Income is <strong>¥0</strong>, so your stock gains/dividends (${fmtYen(r26.itCapGainTaxable)}) use the flat <strong>15%</strong> rate (<strong>15.315%</strong> with the 2.1% extra), leaving a <strong>74.685%</strong> share for Bucket ③.`;
           } else {
             list.innerHTML = `
               <div class="slice-row">
                 <div class="slice-rate">0%</div>
-                <div class="slice-band">Below taxable threshold</div>
+                <div class="slice-band">No taxable layer yet</div>
                 <div class="slice-bar-track"><div class="slice-bar-fill" style="width:0%"></div></div>
                 <div class="slice-nums">
                   <span class="slice-amt">¥0</span>
-                  <span class="slice-tax">IT ¥0</span>
+                  <span class="slice-tax">Tax ¥0</span>
                 </div>
               </div>
             `;
-            note.innerHTML = 'Your 2026 Income Tax Taxable Income is <strong>¥0</strong> (deductions exceed income), so no progressive Income Tax slices are filled.';
+            note.innerHTML = 'Your 2026 National Taxable Income is <strong>¥0</strong> (your tax-free cushions cover all your income), so no national tax layers are filled yet.';
           }
           return;
         }
@@ -4905,11 +4905,11 @@
           return `
             <div class="slice-row${isTop ? ' is-top' : ''}">
               <div class="slice-rate">${Math.round(s.rate * 100)}%</div>
-              <div class="slice-band">${s.label}${isTop ? '<span class="slice-top-badge">Top Slice</span>' : ''}</div>
+              <div class="slice-band">${s.label}${isTop ? '<span class="slice-top-badge">Top Layer</span>' : ''}</div>
               <div class="slice-bar-track"><div class="slice-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
               <div class="slice-nums">
                 <span class="slice-amt">${fmtYen(s.amt)}</span>
-                <span class="slice-tax">IT ${fmtYen(s.tax)}</span>
+                <span class="slice-tax">Tax ${fmtYen(s.tax)}</span>
               </div>
             </div>
           `;
@@ -4918,10 +4918,10 @@
         if (slices.length === 1) {
           const gapTo10 = Math.max(0, 1950000 - ti);
           note.innerHTML = gapTo10 > 0
-            ? `All <strong>${fmtYen(ti)}</strong> of your Income Tax Taxable Income sits in the bottom <strong>5%</strong> slice (${fmtYen(gapTo10)} below the 10% bracket). Try <strong>Preset 02 (¥8M)</strong> or <strong>Preset 03 (¥15M)</strong> above to see multi-tier stacking where your marginal rate is much higher than your average rate.`
-            : `Your Income Tax Taxable Income sits right at the ¥1,950,000 boundary between the <strong>5%</strong> and <strong>10%</strong> slices.`;
+            ? `All <strong>${fmtYen(ti)}</strong> of your National Taxable Income sits in the bottom <strong>5%</strong> layer (${fmtYen(gapTo10)} below the 10% layer). Tap <strong>02 Married + Student (¥8M)</strong> or <strong>03 High Earner (¥15M)</strong> at the top to see a taller multi-layer cake!`
+            : `Your National Taxable Income sits right on the ¥1,950,000 line between the <strong>5%</strong> and <strong>10%</strong> layers.`;
         } else {
-          note.innerHTML = `Only your <strong>top slice (${fmtYen(topSlice.amt)})</strong> is taxed at <strong>${Math.round(topSlice.rate * 100)}%</strong>—your average pre-surtax Income Tax rate across all ${slices.length} slices is only <strong>${fmtPct(avgRate, 1)}</strong>. Because Furusato Nozei deducts from the top slice first, it saves your <strong>${Math.round(r26.marginalRate * 100)}%</strong> marginal rate (<strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong> with surtax).`;
+          note.innerHTML = `Only your <strong>top layer (${fmtYen(topSlice.amt)})</strong> is taxed at <strong>${Math.round(topSlice.rate * 100)}%</strong>—your average rate across all ${slices.length} layers is just <strong>${fmtPct(avgRate, 1)}</strong>. Because Furusato Nozei shaves off the top layer first, it saves your <strong>${Math.round(r26.marginalRate * 100)}%</strong> rate (<strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong> with the 2.1% extra).`;
         }
       }
 
@@ -4943,11 +4943,11 @@
 
         $('whatif-reset-btn').classList.toggle('visible', isTesting);
         $('whatif-title').textContent = isTesting
-          ? `What-If Comparison: Your ${Math.round(actualRate * 100)}% vs. ${Math.round(testRate * 100)}% Bracket`
-          : 'Interactive Bracket Explorer — Click Any Bracket Above';
+          ? `What-If Test: Your ${Math.round(actualRate * 100)}% Tier vs. ${Math.round(testRate * 100)}% Tier`
+          : 'Try It Yourself — Tap Any Tax Tier Above';
 
-        $('whatif-bar-heading').textContent = `100% Refund Split at ${Math.round(testRate * 100)}% Bracket`;
-        $('whatif-bar-ratios').textContent = `IT ${fmtPct(testEff, 2)} · RT Basic 10.00% · RT Special ${fmtPct(testSpec, 2)}`;
+        $('whatif-bar-heading').textContent = `How Each 100% Refund Splits at ${Math.round(testRate * 100)}% Tier`;
+        $('whatif-bar-ratios').textContent = `National ${fmtPct(testEff, 2)} · City Basic 10.00% · City Special ${fmtPct(testSpec, 2)}`;
 
         const b1 = $('whatif-seg-b1');
         const b2 = $('whatif-seg-b2');
@@ -4962,23 +4962,23 @@
         const per10kB1 = Math.round(10000 * testEff);
         const per10kB2 = 1000;
         const per10kB3 = 10000 - per10kB1 - per10kB2;
-        $('whatif-10k-heading').textContent = `Per ¥10,000 of Deductible Donation at ${Math.round(testRate * 100)}% Bracket`;
+        $('whatif-10k-heading').textContent = `Every ¥10,000 You Donate (Past ¥2,000) at ${Math.round(testRate * 100)}% Tier`;
         $('whatif-10k-b1').textContent = fmtYen(per10kB1);
-        $('whatif-10k-b1-sub').textContent = `${fmtPct(testEff, 3)} · uncapped by 20% rule`;
+        $('whatif-10k-b1-sub').textContent = `${fmtPct(testEff, 3)} · doesn't touch 20% lid`;
         $('whatif-10k-b2').textContent = fmtYen(per10kB2);
         $('whatif-10k-b3').textContent = fmtYen(per10kB3);
-        $('whatif-10k-b3-sub').textContent = `${fmtPct(testSpec, 3)} · ${testRate > actualRate ? 'uses less cap per ¥10k → higher limit' : (testRate < actualRate ? 'uses more cap per ¥10k → lower limit' : 'eats into your 20% cap')}`;
+        $('whatif-10k-b3-sub').textContent = `${fmtPct(testSpec, 3)} · ${testRate > actualRate ? 'uses less lid per ¥10k → bigger limit' : (testRate < actualRate ? 'fills lid faster per ¥10k → smaller limit' : 'fills up your 20% bucket')}`;
 
-        $('whatif-actual-rate').textContent = r26.isSeparateOnlyRate ? '15% Sep.' : Math.round(actualRate * 100) + '%';
+        $('whatif-actual-rate').textContent = r26.isSeparateOnlyRate ? '15% Stock' : Math.round(actualRate * 100) + '%';
         $('whatif-actual-limit').textContent = fmtYen(actualFormulaLimit);
-        $('whatif-actual-sub').textContent = `Cap ${fmtYen(r26.specialCap)} ÷ ${fmtPct(r26.specialRatio, 3)} + ¥2,000`;
+        $('whatif-actual-sub').textContent = `Lid ${fmtYen(r26.specialCap)} ÷ ${fmtPct(r26.specialRatio, 3)} + ¥2,000`;
 
         $('whatif-preview-box').classList.toggle('active-preview', isTesting);
         $('whatif-test-rate').textContent = Math.round(testRate * 100) + '%';
         $('whatif-test-limit').textContent = fmtYen(testLimit);
         $('whatif-test-sub').innerHTML = isTesting
-          ? `Cap ${fmtYen(r26.specialCap)} ÷ ${fmtPct(testSpec, 3)} + ¥2,000 (<strong>${fmtSignedYen(diff)}</strong> vs. your bracket)`
-          : 'Click another bracket segment above (e.g. 20% or 33%) to compare';
+          ? `Lid ${fmtYen(r26.specialCap)} ÷ ${fmtPct(testSpec, 3)} + ¥2,000 (<strong>${fmtSignedYen(diff)}</strong> vs. your tier)`
+          : 'Tap another tier above (like 20% or 33%) to see the difference';
       }
 
       function renderCashFlowTimeline(r26) {
@@ -4994,28 +4994,28 @@
 
         if (mode === 'onestop') {
           $('tl-file-when').textContent = 'BY JAN 10, 2027';
-          $('tl-file-title').textContent = '2. Submit One-Stop';
+          $('tl-file-title').textContent = '2. Send One-Stop';
           $('tl-file-status').textContent = '≤ 5 Cities';
-          $('tl-file-desc').textContent = 'Mail forms or submit online via My Number Card to each donated municipality.';
+          $('tl-file-desc').textContent = 'Tap your My Number Card online (or mail the short form) to each town you picked.';
           $('tl-refund-stage').classList.add('tl-muted');
           $('tl-refund').textContent = '¥0';
-          $('tl-refund-desc').textContent = 'One-Stop never touches National Income Tax; Bucket ① shifts into Resident Tax.';
+          $('tl-refund-desc').textContent = 'One-Stop skips bank refunds—Bucket ① rolls straight into your monthly city tax discount.';
           const totalRtCredit = sim.totalTaxSaved;
           const monthly = Math.round(totalRtCredit / 12);
           $('tl-monthly').textContent = totalRtCredit > 0 ? `−${fmtYen(monthly)} / mo` : '¥0 / mo';
-          $('tl-monthly-desc').textContent = `All 3 buckets (${fmtYen(totalRtCredit)} total) reduce your 12 monthly Resident Tax payroll deductions.`;
+          $('tl-monthly-desc').textContent = `All 3 buckets (${fmtYen(totalRtCredit)} total) shrink your monthly city tax bill for 12 paychecks in a row.`;
         } else {
           $('tl-file-when').textContent = 'FEB 16–MAR 15, 2027';
           $('tl-file-title').textContent = '2. File Tax Return';
           $('tl-file-status').textContent = 'e-Tax / Form';
-          $('tl-file-desc').textContent = 'Declare all 2026 donations on your Final Tax Return (確定申告) using XML/receipt certificates.';
+          $('tl-file-desc').textContent = 'List all 2026 donations on your Tax Return (確定申告) using the XML file or paper receipts.';
           $('tl-refund-stage').classList.remove('tl-muted');
           $('tl-refund').textContent = sim.incomeTaxSaved > 0 ? '+' + fmtYen(sim.incomeTaxSaved) : '¥0';
-          $('tl-refund-desc').textContent = 'National Income Tax Bucket ① refunded directly to your registered bank account (~1–2 months after filing).';
+          $('tl-refund-desc').textContent = 'Bucket ① lands as cash in your bank account (~1–2 months after you file).';
           const rtCredit = sim.residentBasic + sim.residentSpecial;
           const monthly = Math.round(rtCredit / 12);
           $('tl-monthly').textContent = rtCredit > 0 ? `−${fmtYen(monthly)} / mo` : '¥0 / mo';
-          $('tl-monthly-desc').textContent = `Resident Tax Buckets ② + ③ (${fmtYen(rtCredit)} total) reduce your 12 monthly payroll deductions.`;
+          $('tl-monthly-desc').textContent = `Buckets ② + ③ (${fmtYen(rtCredit)} total) shrink your monthly city tax bill for 12 paychecks in a row.`;
         }
 
         $('tl-sum-paid').textContent = fmtYen(limit);
@@ -5120,8 +5120,8 @@
         $('s3-part-flat').textContent = estFlatPerCapita > 0 ? '~¥5,000 / yr' : '¥0 (exempt)';
         $('s3-part-levy').textContent = fmtYen(r26.residentTaxLevy);
         $('s3-part-levy-desc').innerHTML = r26.sepIncome > 0
-          ? `10% of taxable salary (${fmtYen(r26.rtCompLevy)}) + 5% of separate gains/dividends (${fmtYen(r26.rtCapGainLevy)}) − ${fmtYen(r26.adjustmentDeduction)} adjustment credit. Your 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`
-          : `10% of taxable salary (${fmtYen(r26.rtCompLevy)}) − ${fmtYen(r26.adjustmentDeduction)} adjustment credit. Your 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`;
+          ? `10% of your city taxable pay (${fmtYen(r26.rtCompLevy)}) + 5% of declared stock gains/dividends (${fmtYen(r26.rtCapGainLevy)}) − ${fmtYen(r26.adjustmentDeduction)} fairness coupon. Your 20% Bucket ③ Lid = <strong>${fmtYen(r26.specialCap)}</strong>.`
+          : `10% of your city taxable pay (${fmtYen(r26.rtCompLevy)}) − ${fmtYen(r26.adjustmentDeduction)} fairness coupon. Your 20% Bucket ③ Lid = <strong>${fmtYen(r26.specialCap)}</strong>.`;
         $('s3-part-total').textContent = estFlatPerCapita > 0
           ? '~' + fmtYen(r26.residentTaxLevy + estFlatPerCapita)
           : '¥0';
@@ -5132,15 +5132,15 @@
         $('s3-adj').textContent = fmtYen(r26.adjustmentDeduction);
         $('s3-levy').textContent = fmtYen(r26.residentTaxLevy);
         $('s3-note').innerHTML = r26.sepIncome > 0
-          ? `Separate-taxation stock gains/dividends (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5% Resident Tax) to your levy. Your 20% Special Deduction ceiling is <strong>${fmtYen(r26.specialCap)}</strong>.`
-          : `Your 20% Special Deduction ceiling (used in Step 5) is 20% of this levy: <strong>${fmtYen(r26.specialCap)}</strong>. (Note: the fixed ~¥5,000 per-capita levy <em>均等割</em> is excluded.)`;
+          ? `Declared stock gains/dividends (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5% city tax) to your base. Your 20% Bucket ③ lid is <strong>${fmtYen(r26.specialCap)}</strong>.`
+          : `Your 20% Bucket ③ lid (used in Step 5) is 20% of this number: <strong>${fmtYen(r26.specialCap)}</strong>. (The flat ~¥5,000 city fee <em>均等割</em> is left out.)`;
 
         // Step 4
         $('s4-it-taxable-inline').textContent = r26.isSeparateOnlyRate
-          ? fmtYen(r26.itCapGainTaxable) + ' (separate gains/dividends)'
+          ? fmtYen(r26.itCapGainTaxable) + ' (stock gains/dividends)'
           : fmtYen(r26.itTaxableIncome);
         $('s4-rate-inline').textContent = r26.isSeparateOnlyRate
-          ? '15% (separate)'
+          ? '15% (flat stock)'
           : Math.round(r26.marginalRate * 100) + '%';
         $('s4-eff-rate-inline').textContent = fmtPct(r26.effectiveIncomeTaxRate, 3);
         $('s4-spec-ratio-inline').textContent = fmtPct(r26.specialRatio, 3);
@@ -5162,8 +5162,8 @@
         $('s5-limit').textContent = fmtYen(r26.formulaLimit);
         const cap30 = Math.floor(r26.totalIncome * 0.30);
         $('s5-guardrail-note').textContent = r26.formulaLimit === cap30 && cap30 > 0
-          ? `Statutory 30% total-income guardrail (${fmtYen(cap30)}) is binding for your profile.`
-          : `Statutory 30%/40% total-income guardrails checked (30% of Total Income = ${fmtYen(cap30)}, so the 20% Special Deduction cap is the binding limit).`;
+          ? `Japan's 30% total-income safety limit (${fmtYen(cap30)}) kicks in first for your numbers.`
+          : `We also check Japan's 30%/40% total-income safety rules (30% of Total Income = ${fmtYen(cap30)}, so the 20% Bucket ③ lid is what sets your limit).`;
 
         renderOverDonationChart(r26);
 
@@ -5187,16 +5187,16 @@
         const reformBox = $('reform-insight-box');
         if (delta26 < 0 && r26.marginalRate < r25.marginalRate) {
           reformBox.className = 'callout warn';
-          $('reform-insight-title').textContent = `2026 Reform Lowered Your Limit by ${fmtYen(Math.abs(delta26))}`;
-          $('reform-insight-text').textContent = `Because the 2026 Basic Deduction expanded from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, your Income Tax bracket dropped from ${Math.round(r25.marginalRate * 100)}% to ${Math.round(r26.marginalRate * 100)}%. You pay less Income Tax overall (higher take-home pay!), but your Resident Tax Special Ratio rose from ${fmtPct(r25.specialRatio, 3)} to ${fmtPct(r26.specialRatio, 3)}, shrinking your Furusato Nozei ceiling.`;
+          $('reform-insight-title').textContent = `2026 Rules Trimmed Your Limit by ${fmtYen(Math.abs(delta26))}`;
+          $('reform-insight-text').textContent = `Good news first: Japan raised your National Basic Cushion from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, dropping your tax tier from ${Math.round(r25.marginalRate * 100)}% to ${Math.round(r26.marginalRate * 100)}% so you keep more take-home pay! The side effect: Bucket ③ now has to carry a bigger share (${fmtPct(r26.specialRatio, 3)} vs. ${fmtPct(r25.specialRatio, 3)}), so it fills up slightly sooner.`;
         } else if (delta26 < 0) {
           reformBox.className = 'callout warn';
-          $('reform-insight-title').textContent = `2026 Reform Lowered Your Limit by ${fmtYen(Math.abs(delta26))}`;
-          $('reform-insight-text').textContent = `For gross salaries under ¥2,200,000, the higher ¥740,000 Salary Income Deduction lowers both Income Tax and Resident Tax, reducing your Resident Tax Levy and Furusato Nozei limit.`;
+          $('reform-insight-title').textContent = `2026 Rules Trimmed Your Limit by ${fmtYen(Math.abs(delta26))}`;
+          $('reform-insight-text').textContent = `For salaries under ¥2,200,000, the bigger ¥740,000 work allowance cuts both National and Local city tax—meaning you pay less tax overall, and your smaller city tax bill lowers your 20% Bucket ③ lid.`;
         } else {
           reformBox.className = 'callout good';
-          $('reform-insight-title').textContent = 'Your 2026 Limit Is Unchanged from 2025';
-          $('reform-insight-text').textContent = `Although the 2026 Income Tax Basic Deduction rose from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, your marginal Income Tax bracket stayed at ${Math.round(r26.marginalRate * 100)}% and your Resident Tax Levy stayed at ${fmtYen(r26.residentTaxLevy)}, so your Furusato Nozei ceiling didn't drop.`;
+          $('reform-insight-title').textContent = 'Your 2026 Limit Stayed the Exact Same as 2025';
+          $('reform-insight-text').textContent = `Even though your National Basic Cushion grew from ${fmtYen(r25.basic.it)} to ${fmtYen(r26.basic.it)}, your top tax tier stayed at ${Math.round(r26.marginalRate * 100)}% and your city tax base stayed at ${fmtYen(r26.residentTaxLevy)}—so your Furusato Nozei limit didn't shrink.`;
         }
 
         // Step 6: Filing Method & Mortgage Credit
@@ -5211,17 +5211,17 @@
           const diff = r26.oneStopLimit - r26.taxReturnLimit;
           if (diff > 1000) {
             mortBox.className = 'callout warn';
-            $('mortgage-insight-title').textContent = `Mortgage Credit Alert: One-Stop Saves ${fmtYen(diff)} More Limit Than Tax Return`;
-            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} Housing Loan Credit already wipes out your ${fmtYen(m.baseIncomeTax)} Income Tax and spills ${fmtYen(m.rtMortgageUsed0)} into Resident Tax (cap ${fmtYen(m.rtMortgageCap0)}). Filing a Final Tax Return reduces Income Tax first, wasting mortgage credit and shrinking your limit to ${fmtYen(r26.taxReturnLimit)}. Using One-Stop Exception keeps your full ${fmtYen(r26.oneStopLimit)} limit!`;
+            $('mortgage-insight-title').textContent = `Mortgage Trap Alert: One-Stop Gives You ${fmtYen(diff)} More Room`;
+            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} mortgage credit already wipes out your ${fmtYen(m.baseIncomeTax)} national tax and spills ${fmtYen(m.rtMortgageUsed0)} onto your city bill (cap ${fmtYen(m.rtMortgageCap0)}). Filing a Tax Return lets Furusato Nozei shrink your national tax first, wasting part of your mortgage discount and dropping your limit to ${fmtYen(r26.taxReturnLimit)}. Pick One-Stop instead to keep your full ${fmtYen(r26.oneStopLimit)} limit!`;
           } else {
             mortBox.className = 'callout good';
-            $('mortgage-insight-title').textContent = 'Mortgage Credit Compatible with Both Filing Methods';
-            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} Housing Loan Credit (${fmtYen(m.itMortgageUsed0)} on Income Tax, ${fmtYen(m.rtMortgageUsed0)} spillover to Resident Tax vs. ${fmtYen(m.rtMortgageCap0)} cap) still leaves enough tax room for your full ${fmtYen(r26.effectiveLimit)} Furusato Nozei limit.`;
+            $('mortgage-insight-title').textContent = 'Both Filing Methods Work Great with Your Mortgage';
+            $('mortgage-insight-text').textContent = `Your ${fmtYen(m.credit)} mortgage credit (${fmtYen(m.itMortgageUsed0)} off national tax + ${fmtYen(m.rtMortgageUsed0)} off city tax vs. ${fmtYen(m.rtMortgageCap0)} cap) still leaves plenty of tax room for your full ${fmtYen(r26.effectiveLimit)} Furusato Nozei limit.`;
           }
         } else {
           mortBox.className = 'callout info';
-          $('mortgage-insight-title').textContent = 'No Housing Loan Deduction Entered';
-          $('mortgage-insight-text').textContent = 'Without a Housing Loan Credit, One-Stop Exception and Final Tax Return produce the same upper limit. Try clicking the "Homeowner ¥7.0M" preset at the top (or entering a mortgage credit in the Detailed tab) to see how the two methods diverge.';
+          $('mortgage-insight-title').textContent = 'No Mortgage Credit Added Yet';
+          $('mortgage-insight-text').textContent = 'Without a home mortgage credit, One-Stop and a Tax Return give you the exact same limit. Tap "04 Homeowner ¥7.0M" at the top (or type a mortgage credit in the Detailed tab) to watch how the two diverge.';
         }
 
         renderCashFlowTimeline(r26);
@@ -5400,12 +5400,12 @@
       // Quizzes
       const QUIZ_EXPLANATIONS = {
         '1': {
-          correct: 'Spot on! Because Person B gets a 10.21% Income Tax refund instead of 5.105%, Resident Tax Special only has to cover 79.79% (vs. 84.895%). Dividing the same ¥47,100 cap by a smaller denominator yields a higher limit (~¥61,030 vs. ~¥57,480).',
-          wrong: 'Not quite — counterintuitively, Person B (10% bracket) has the higher limit! Because Income Tax absorbs 10.21% instead of 5.105%, the 20% Resident Tax Special cap covers a smaller fraction (79.79% vs. 84.895%), allowing a larger total donation.'
+          correct: 'Spot on! Because Sam gets 10.21% back from Bucket ① (instead of 5.105%), Bucket ③ only has to cover 79.79% of each ¥10,000 (instead of 84.895%). That means Sam\'s ¥47,100 bucket fills up slower—giving a bigger limit (~¥61,030 vs. ~¥57,480)!',
+          wrong: 'Surprise—Sam (10% tier) actually gets the bigger limit! Because Sam\'s Bucket ① carries 10.21% instead of 5.105%, less money pours into Bucket ③ (79.79% vs. 84.895%), so the exact same ¥47,100 lid holds a larger total donation.'
         },
         '2': {
-          correct: 'Exactly right! One-Stop Exception leaves your Income Tax untouched so your full mortgage credit applies first, then deducts Furusato Nozei from your remaining Resident Tax.',
-          wrong: 'Careful! Filing a Final Tax Return lowers Income Tax first, pushing more mortgage credit into Resident Tax—where it is already blocked by the ¥97,500 cap. One-Stop Exception avoids that trap.'
+          correct: 'Nailed it! One-Stop leaves your National Income Tax completely untouched so your mortgage credit goes first, then takes Furusato Nozei straight off your city tax.',
+          wrong: 'Watch out for the order of discounts! A Tax Return shrinks your National Income Tax first, pushing extra mortgage credit into your city tax—where it hits the ¥97,500 wall and gets wasted. One-Stop skips that trap completely.'
         }
       };
 
@@ -5495,117 +5495,117 @@
         'gross-salary': {
           title: 'Gross Annual Salary',
           jp: '給与収入 / 支払金額',
-          body: 'Your total pre-tax salary and bonuses paid from Jan 1 to Dec 31 before any income tax, resident tax, or social insurance is withheld. It is the starting number in Box ① (支払金額) of your Gensen Choshuhyo.',
-          live: (r26) => `Your current Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> → after subtracting the Salary Income Deduction, your Salary Income is <strong>${fmtYen(r26.salaryIncome)}</strong>.`
+          body: 'Every yen your employer paid you from Jan 1 to Dec 31 (base pay + bonuses) before any taxes or social insurance were taken out. Look for Box ① (支払金額) at the top of your year-end pay slip.',
+          live: (r26) => `Your Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> → after Japan's automatic work allowance, your starting income is <strong>${fmtYen(r26.salaryIncome)}</strong>.`
         },
         'salary-deduction': {
-          title: 'Salary Income Deduction',
+          title: 'Salary Income Deduction (Automatic Work Allowance)',
           jp: '給与所得控除',
-          body: 'An automatic standard allowance for salaried employees (like built-in business expenses—suits, commuting, work tools—without needing receipts). Under 2026 rules, the minimum rose to ¥740,000 for salaries up to ¥2.2M, and caps at ¥1,950,000 above ¥8.5M.',
-          live: (r26) => `Your 2026 deduction: <strong>${fmtYen(r26.salaryStep.deduction)}</strong> (${escapeHtml(r26.salaryStep.formulaText)}).`
+          body: 'Think of this as Japan handing every employee an automatic "job-expenses discount" for work clothes, shoes, and commuting—no receipts needed! In 2026, the minimum jumped to ¥740,000 (salaries up to ¥2.2M) and tops out at ¥1,950,000 (above ¥8.5M).',
+          live: (r26) => `Your 2026 automatic work allowance: <strong>${fmtYen(r26.salaryStep.deduction)}</strong> (${escapeHtml(r26.salaryStep.formulaText)}).`
         },
         'income-deductions': {
-          title: 'Income Deductions',
+          title: 'Income Deductions (Tax-Free Cushions)',
           jp: '所得控除',
-          body: 'Personal and insurance allowances subtracted from your income before tax rates are applied—including Basic Deduction, Social Insurance, Spouse, Dependents, iDeCo, Life/Earthquake Insurance, and Medical Expenses. Crucially, National Income Tax and Local Resident Tax allow different amounts for personal deductions.',
-          live: (r26) => `Your totals: <strong>${fmtYen(r26.totalItDeductions)}</strong> (Income Tax) vs. <strong>${fmtYen(r26.totalRtDeductions)}</strong> (Resident Tax).`
+          body: 'Chunks of your pay that Japan agrees not to tax—for everyday living (Basic Deduction), Social Insurance, supporting family, iDeCo retirement savings, insurance, or big medical bills. Important catch: National tax gives you bigger cushions than your local city does.',
+          live: (r26) => `Your cushions: <strong>${fmtYen(r26.totalItDeductions)}</strong> (National Tax) vs. <strong>${fmtYen(r26.totalRtDeductions)}</strong> (Local City Tax).`
         },
         'basic-deduction': {
-          title: 'Basic Deduction',
+          title: 'Basic Deduction (Everyone\'s Base Cushion)',
           jp: '基礎控除',
-          body: 'A baseline tax-free allowance granted to almost all taxpayers. Under the 2026 (Reiwa 8) reform, the National Income Tax Basic Deduction rose to up to ¥1,040,000 (tapering by income), while the Local Resident Tax Basic Deduction stayed at ¥430,000.',
-          live: (r26) => `Your 2026 Basic Deduction: <strong>${fmtYen(r26.basic.it)}</strong> (Income Tax) vs. <strong>${fmtYen(r26.basic.rt)}</strong> (Resident Tax).`
+          body: 'A built-in tax-free cushion almost everyone in Japan gets just for living expenses. In 2026, Japan boosted the National version up to ¥1,040,000 (smaller at higher incomes), while your local city kept its version at ¥430,000.',
+          live: (r26) => `Your 2026 Basic Cushion: <strong>${fmtYen(r26.basic.it)}</strong> (National Tax) vs. <strong>${fmtYen(r26.basic.rt)}</strong> (Local City Tax).`
         },
         'non-resident-dep': {
-          title: 'Non-Resident Dependents',
+          title: 'Non-Resident Dependents (Relatives Living Abroad)',
           jp: '国外居住親族',
-          body: 'Eligible relatives living outside Japan whose 2026 total income is ≤ ¥620,000. For ages 30–69, Japan requires proof that you remitted at least ¥380,000/year per person (38万円送金要件) to unlock the standard living-apart deduction (¥380k Income Tax / ¥330k Resident Tax). Ages 70+ abroad get ¥480k IT / ¥380k RT with remittance proof (no ¥380k floor).',
-          live: () => `Claimable via Year-End Adjustment with Certificate of Relatives (親族関係書類) and Remittance Proof (送金関係書類)—no Final Tax Return required.`
+          body: 'Family members living outside Japan who earn ¥620,000 or less in 2026 and whom you help support. If they\'re aged 30–69, Japan asks for proof you sent at least ¥380,000/year per person (38万円送金要件) to unlock the ¥380k National / ¥330k City cushion. Ages 70+ abroad get ¥480k National / ¥380k City with remittance proof (no ¥380k minimum).',
+          live: () => `You can claim this right through your company's Year-End Adjustment with proof of relationship (親族関係書類) and money transfers (送金関係書類)—no Tax Return needed.`
         },
         'taxable-income': {
-          title: 'Taxable Income',
+          title: 'Taxable Income (What\'s Left After Cushions)',
           jp: '課税所得金額',
-          body: 'The income left after subtracting all Income Deductions, always rounded down to the nearest ¥1,000. Because Resident Tax has smaller deductions than Income Tax, you actually have two different Taxable Income numbers.',
-          live: (r26) => `Your two bases: <strong>${fmtYen(r26.rtTaxableIncome)}</strong> (Resident Tax, used in Step 3) vs. <strong>${fmtYen(r26.itTaxableIncome)}</strong> (Income Tax, used in Step 4).`
+          body: 'The leftover slice of your pay that actually gets taxed, always rounded down to the nearest ¥1,000. Because your city gives smaller cushions than national tax, you end up with two different Taxable Income numbers.',
+          live: (r26) => `Your two numbers: <strong>${fmtYen(r26.rtTaxableIncome)}</strong> (Local City Tax, Step 3) vs. <strong>${fmtYen(r26.itTaxableIncome)}</strong> (National Tax, Step 4).`
         },
         'gensen': {
           title: 'Withholding Tax Slip (Gensen Choshuhyo)',
           jp: '給与所得の源泉徴収票',
-          body: 'The one-page annual salary & tax summary your employer gives you each December or January after Year-End Adjustment. Its top row holds the exact four numbers needed to estimate your Furusato Nozei limit accurately.',
-          live: (r26) => `Box ① Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> · Box ② Salary Income: <strong>${fmtYen(r26.salaryIncome)}</strong> · Box ③ IT Deductions: <strong>${fmtYen(r26.totalItDeductions)}</strong>.`
+          body: 'That one-page summary sheet your employer hands you every December or January showing how much you earned and paid in taxes all year. The top row has the exact 4 numbers you need for this calculator.',
+          live: (r26) => `Box ① Gross Salary: <strong>${fmtYen(r26.salaryStep.salary)}</strong> · Box ② Salary Income: <strong>${fmtYen(r26.salaryIncome)}</strong> · Box ③ National Cushions: <strong>${fmtYen(r26.totalItDeductions)}</strong>.`
         },
         'per-capita-levy': {
-          title: 'Per-Capita Levy (Flat City/Prefecture Fee)',
+          title: 'Per-Capita Levy (Flat City Membership Fee)',
           jp: '住民税 均等割',
-          body: 'The fixed flat membership fee part of local Resident Tax—about ¥5,000/year (~¥4,000 municipal/prefectural + ¥1,000 Forest Environment Tax) that every resident pays regardless of whether they earn ¥3M or ¥50M. It is completely excluded from Furusato Nozei\'s 20% Special Cap.',
-          live: (r26) => `Even if your total local Resident Tax bill is ~<strong>${fmtYen(r26.residentTaxLevy + (r26.residentTaxLevy > 0 ? 5000 : 0))}</strong>, this flat ~¥5,000 fee is ignored when computing your Furusato Nozei limit.`
+          body: 'A flat ~¥5,000/year "membership fee" (~¥4,000 local + ¥1,000 Forest Tax) that everyone in town pays equally, whether you make ¥3M or ¥50M. Furusato Nozei completely ignores this flat fee when calculating your 20% Bucket ③ lid.',
+          live: (r26) => `Even if your full city tax bill is ~<strong>${fmtYen(r26.residentTaxLevy + (r26.residentTaxLevy > 0 ? 5000 : 0))}</strong>, this flat ~¥5,000 fee is left out of your Furusato Nozei math.`
         },
         'income-levy': {
-          title: 'Resident Tax Income Levy (Income-Based Part)',
+          title: 'Resident Tax Income Levy (Income-Based City Tax)',
           jp: '住民税 所得割額',
-          body: 'The income-based portion of your local Resident Tax bill: 10% of your taxable salary (plus 5% of declared separate stock gains/dividends), minus the small Adjustment Credit. Japan caps Furusato Nozei\'s Bucket ③ at 20% of THIS number strictly—not 20% of National Income Tax, Social Insurance, or the flat ¥5,000 city fee.',
-          live: (r26) => `Your Income-Based Part: <strong>${fmtYen(r26.residentTaxLevy)}</strong> → 20% Special Cap = <strong>${fmtYen(r26.specialCap)}</strong>.`
+          body: 'The main, income-based part of your yearly city tax bill: 10% of your city taxable pay (+ 5% of declared stock gains/dividends), minus a tiny fairness coupon. Bucket ③\'s 20% lid is strictly 20% of THIS number—never National Income Tax, Social Insurance, or the flat ¥5,000 fee.',
+          live: (r26) => `Your Income-Based City Tax: <strong>${fmtYen(r26.residentTaxLevy)}</strong> → 20% Bucket ③ Lid = <strong>${fmtYen(r26.specialCap)}</strong>.`
         },
         'separate-tax': {
           title: 'Separate Taxation for Stocks & Dividends',
           jp: '申告分離課税',
-          body: 'Instead of stacking stock capital gains or dividends on top of your salary brackets (which can reach 55% combined), Separate Taxation taxes declared stock profits at a flat 20.315% (15.315% National Income Tax + 5% Local Resident Tax). That 5% local portion increases your Resident Tax Income Levy and therefore raises your Furusato Nozei limit.',
+          body: 'Instead of piling stock profits onto your salary layer cake (where tax rates can climb up to 55%), Separate Taxation puts them in their own flat 20.315% box (15.315% National + 5% Local City). That extra 5% local city tax enlarges your Part 2 city base—which raises your Furusato Nozei limit!',
           live: (r26) => r26.sepIncome > 0
-            ? `Your declared separate gains/dividends (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5%) to your Resident Tax Levy.`
-            : 'Currently ¥0 entered. Enter declared foreign-broker/RSU stock gains or dividends in the calculator to see the 5% boost live.'
+            ? `Your declared stock gains/dividends (${fmtYen(r26.rtCapGainTaxable)} taxable) add <strong>+${fmtYen(r26.rtCapGainLevy)}</strong> (5%) to your city tax base.`
+            : 'Currently ¥0 entered. Add declared stock gains (like RSU sales) or dividends on the right to see the 5% boost live.'
         },
         'adjustment-deduction': {
-          title: 'Adjustment Deduction',
+          title: 'Adjustment Deduction (Small Fairness Coupon)',
           jp: '調整控除',
-          body: 'A small automatic discount on your Resident Tax bill (usually ¥2,500 or slightly more if you have dependents/spouse). It exists so you are not over-taxed because Resident Tax uses smaller personal deduction amounts than National Income Tax.',
-          live: (r26) => `Your Adjustment Deduction: <strong>−${fmtYen(r26.adjustmentDeduction)}</strong> (computed from your ${fmtYen(r26.personalDiffSum)} personal deduction difference).`
+          body: 'A tiny automatic discount on your city tax bill (usually ¥2,500, or slightly more with a spouse/dependents). Japan adds it so you aren\'t punished just because your local city gives slightly smaller personal cushions than national tax.',
+          live: (r26) => `Your fairness coupon: <strong>−${fmtYen(r26.adjustmentDeduction)}</strong> (based on your ${fmtYen(r26.personalDiffSum)} personal cushion gap).`
         },
         'marginal-rate': {
-          title: 'Marginal Income Tax Rate',
+          title: 'Marginal Income Tax Rate (Your Top Layer)',
           jp: '所得税の限界税率',
-          body: 'Japan\'s national Income Tax is progressive: only the top slice of your Income Tax Taxable Income is taxed at your highest bracket (5% to 45%). Furusato Nozei deductions peel off that top slice first, which is why your top marginal rate determines Bucket ①.',
-          live: (r26) => `Your current bracket: <strong>${r26.isSeparateOnlyRate ? '15% (Separate)' : Math.round(r26.marginalRate * 100) + '%'}</strong> on ${fmtYen(r26.itTaxableIncome)} Income Tax Taxable Income.`
+          body: 'National Income Tax works like a layer cake from 5% to 45%—only the top layer of your taxable income gets your highest rate. Because a Furusato Nozei deduction shaves off that top layer first, your top rate decides how big Bucket ① is.',
+          live: (r26) => `Your top layer: <strong>${r26.isSeparateOnlyRate ? '15% (Flat Stock)' : Math.round(r26.marginalRate * 100) + '%'}</strong> on ${fmtYen(r26.itTaxableIncome)} of National Taxable Income.`
         },
         'reconstruction-surtax': {
-          title: 'Reconstruction Special Income Tax (× 1.021)',
+          title: 'Reconstruction Tax (The × 1.021 Extra)',
           jp: '復興特別所得税',
-          body: 'A temporary 2.1% surtax added on top of National Income Tax through 2037 to fund 2011 Tohoku earthquake recovery. Because it multiplies your tax rate by 1.021 (e.g. 10% → 10.21%), it slightly increases Bucket ① and slightly reduces Bucket ③\'s Special Ratio.',
-          live: (r26) => `Your rate with surtax: ${Math.round(r26.marginalRate * 100)}% × 1.021 = <strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong>.`
+          body: 'A temporary 2.1% add-on on top of National Income Tax (running until 2037) to help pay for 2011 Tohoku earthquake recovery. It multiplies every tier by 1.021 (turning 10% into 10.21%), making Bucket ① a tiny bit bigger and Bucket ③\'s share a tiny bit smaller.',
+          live: (r26) => `Your top tier with the 2.1% add-on: ${Math.round(r26.marginalRate * 100)}% × 1.021 = <strong>${fmtPct(r26.effectiveIncomeTaxRate, 3)}</strong>.`
         },
         'rt-basic': {
-          title: 'Resident Tax Basic Deduction (Bucket ②)',
+          title: 'Resident Tax Basic (Bucket ② — Flat 10%)',
           jp: '住民税 基本分 (10%)',
-          body: 'A flat 10% credit on your deductible donation (D − ¥2,000), deducted from next year\'s Resident Tax. It applies up to 30% of your total income—so even if you over-donate past the 20% Special Cap cliff, Bucket ② still refunds 10% of the excess.',
+          body: 'Bucket ② always gives you a flat 10% off next year\'s city tax on everything you donate past ¥2,000. Unlike Bucket ③, it doesn\'t stop at the 20% cliff—so even if you accidentally over-donate, Bucket ② still pays back 10% of the extra.',
           live: (r26) => {
             const sim = r26.simulateDonation(r26.effectiveLimit, state.filingMethod);
-            return `At your ${fmtYen(r26.effectiveLimit)} limit, Bucket ② covers <strong>${fmtYen(sim.residentBasic)}</strong> (10%).`;
+            return `At your ${fmtYen(r26.effectiveLimit)} limit, Bucket ② pays back <strong>${fmtYen(sim.residentBasic)}</strong> (10%).`;
           }
         },
         'rt-special': {
-          title: 'Resident Tax Special Deduction (Bucket ③)',
+          title: 'Resident Tax Special (Bucket ③ — The 20% Lid)',
           jp: '住民税 特例分 (上限20%)',
-          body: 'The "remainder" bucket unique to Furusato Nozei: it covers whatever percentage is left after Income Tax and the 10% Basic bucket so all three buckets sum to 100%. Because the law hard-caps Bucket ③ at 20% of your Resident Tax Income Levy, hitting this cap is what creates your Furusato Nozei upper limit.',
-          live: (r26) => `Your Special Ratio is <strong>${fmtPct(r26.specialRatio, 3)}</strong>, capped at <strong>${fmtYen(r26.specialCap)}</strong> (20% of ${fmtYen(r26.residentTaxLevy)}).`
+          body: 'Bucket ③ is the "leftover" bucket that makes Furusato Nozei special: it covers whatever share is left after Bucket ① and Bucket ② so you get 100% back (past ¥2,000). Because Bucket ③ has a hard lid at 20% of your income-based city tax, filling it up is what creates your donation limit.',
+          live: (r26) => `Your Bucket ③ share is <strong>${fmtPct(r26.specialRatio, 3)}</strong>, with a lid of <strong>${fmtYen(r26.specialCap)}</strong> (20% of ${fmtYen(r26.residentTaxLevy)}).`
         },
         'one-stop': {
-          title: 'One-Stop Exception System',
+          title: 'One-Stop Exception (The No-Tax-Return Shortcut)',
           jp: 'ワンストップ特例制度',
-          body: 'A simplified filing option for salaried employees who donate to 5 or fewer unique municipalities and have no other reason to file a Final Tax Return. Instead of refunding Bucket ① from National Income Tax, 100% of your tax credit comes off next year\'s monthly Resident Tax payslips.',
-          live: (r26) => `Your One-Stop limit: <strong>${fmtYen(r26.oneStopLimit)}</strong> (submit to each city by Jan 10, 2027).`
+          body: 'The easy shortcut for employees who donate to 5 or fewer different towns and don\'t need to file a Tax Return for anything else. You just confirm with your My Number Card (or mail a short form) by Jan 10, and 100% of your tax discount comes off next year\'s monthly city tax payslips.',
+          live: (r26) => `Your One-Stop limit: <strong>${fmtYen(r26.oneStopLimit)}</strong> (send to each town by Jan 10, 2027).`
         },
         'tax-return': {
           title: 'Final Tax Return (Kakutei Shinkoku)',
           jp: '確定申告',
-          body: 'Japan\'s annual tax return filed between Feb 16 and Mar 15. Required if your gross salary exceeds ¥20M, or if you declare RSUs, stock gains/dividends, medical expenses, Year 1 mortgage credits, or > 5 municipalities. Filing a Final Tax Return automatically cancels any One-Stop forms—so you must include all Furusato Nozei donations on your return.',
-          live: (r26) => `Your Final Tax Return limit: <strong>${fmtYen(r26.taxReturnLimit)}</strong> (Bucket ① refunded to bank in Apr–May; Buckets ② & ③ reduce payslips Jun–May).`
+          body: 'Japan\'s yearly tax filing window (Feb 16 – Mar 15). You must use this if you earn over ¥20M, sell RSUs or declare stock gains/dividends, claim medical bills or Year 1 of a mortgage, or donate to 6+ towns. Filing a Tax Return automatically cancels all One-Stop forms—so include every donation on your return.',
+          live: (r26) => `Your Tax Return limit: <strong>${fmtYen(r26.taxReturnLimit)}</strong> (Bucket ① lands as bank cash in Apr–May; Buckets ② & ③ shrink payslips Jun–May).`
         },
         'housing-loan': {
-          title: 'Housing Loan Deduction (Mortgage Tax Credit)',
+          title: 'Housing Loan Credit (Mortgage Tax Discount)',
           jp: '住宅ローン控除',
-          body: 'A direct tax credit (0.7% of year-end mortgage balance for eligible homes) subtracted from National Income Tax first, with any unused portion spilling over into Resident Tax up to ¥97,500/year. If your mortgage credit already hits that ¥97,500 Resident Tax cap, filing a Final Tax Return for Furusato Nozei can waste part of your mortgage credit—whereas One-Stop avoids touching Income Tax.',
+          body: 'A direct tax discount for eligible home mortgages (0.7% of your year-end loan balance). It knocks down National Income Tax first, and any leftover spills over to your city tax up to ¥97,500/year. If you\'re already bumping into that ¥97,500 wall, using One-Stop keeps Furusato Nozei from colliding with your mortgage credit.',
           live: (r26) => state.mortgageCredit > 0
-            ? `With your ${fmtYen(state.mortgageCredit)} credit: One-Stop limit = <strong>${fmtYen(r26.oneStopLimit)}</strong> vs. Tax Return limit = <strong>${fmtYen(r26.taxReturnLimit)}</strong>.`
-            : 'Currently ¥0 entered. Enter your mortgage credit in the Detailed tab (or try Preset 04) to test the interaction.'
+            ? `With your ${fmtYen(state.mortgageCredit)} mortgage credit: One-Stop limit = <strong>${fmtYen(r26.oneStopLimit)}</strong> vs. Tax Return limit = <strong>${fmtYen(r26.taxReturnLimit)}</strong>.`
+            : 'Currently ¥0 entered. Add your mortgage credit in the Detailed tab (or tap Preset 04) to see the two methods compared.'
         }
       };
 
