@@ -955,6 +955,16 @@
       margin-top: 6px;
     }
 
+    .gensen-cell-uchi {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 4px;
+      margin-bottom: -4px;
+    }
+
     .gensen-detail {
       background: var(--bg-tinted);
       border: 1px solid var(--border);
@@ -3044,6 +3054,7 @@
               <span class="gensen-cell-badge">4</span>
               <span class="gensen-cell-en">Social Insurance</span>
               <span class="gensen-cell-jp">社会保険料等の金額</span>
+              <span class="gensen-cell-uchi" id="g-val-4-uchi" style="display:none;">内 ¥0</span>
               <span class="gensen-cell-val" id="g-val-4">¥750,000</span>
             </button>
           </div>
@@ -3748,13 +3759,14 @@
         <div class="tab-pane" id="pane-detail" role="tabpanel">
           <div class="field">
             <div class="field-head">
-              <label for="input-ideco">iDeCo / Mutual Aid <span class="jp">(小規模企業共済等)</span></label>
+              <label for="input-ideco">iDeCo / DC Matching <span class="jp">(小規模企業共済等 · 内)</span></label>
               <span class="field-hint">Annual total</span>
             </div>
             <div class="yen-input">
               <span>¥</span>
               <input type="number" id="input-ideco" min="0" max="816000" step="12000" value="0">
             </div>
+            <span class="field-hint" style="display:block;margin-top:4px;line-height:1.38;">Matches the <span class="jp">内</span> row inside <span class="jp">社会保険料等の金額</span> on your <span class="jp">源泉徴収票</span>. Enter here only if Social Insurance uses Auto-estimate or excludes <span class="jp">内</span>.</span>
           </div>
 
           <div class="field">
@@ -4773,13 +4785,25 @@
         $('g-val-1').textContent = fmtYen(r26.salaryStep.salary);
         $('g-val-2').textContent = fmtYen(r26.salaryIncome);
         $('g-val-3').textContent = fmtYen(r26.totalItDeductions);
-        $('g-val-4').textContent = fmtYen(r26.social);
+        const box4Total = r26.social + r26.ideco;
+        const uchiEl = $('g-val-4-uchi');
+        if (r26.ideco > 0) {
+          uchiEl.style.display = 'block';
+          uchiEl.textContent = `内 ${fmtYen(r26.ideco)}`;
+        } else {
+          uchiEl.style.display = 'none';
+        }
+        $('g-val-4').textContent = fmtYen(box4Total);
+
+        const box4Note = r26.ideco > 0
+          ? `<strong>Box ④ 社会保険料等の金額 (Total = ${fmtYen(box4Total)}, 内 ${fmtYen(r26.ideco)}):</strong> The bottom number is your <em>combined</em> total of Social Insurance (${fmtYen(r26.social)}) + the <strong>内 (uchigaki)</strong> line (${fmtYen(r26.ideco)} for iDeCo / Corporate DC matching). When copying your real slip: either type the bottom total into <em>Social Insurance</em> and leave <em>iDeCo</em> at ¥0, <strong>or</strong> split them (${fmtYen(r26.social)} + ${fmtYen(r26.ideco)}). Never enter both the full bottom total and the 内 number, or you'll double-count it!`
+          : `<strong>Box ④ 社会保険料等の金額 (Social Insurance = ${fmtYen(box4Total)}):</strong> Total Health Insurance, Pension, and Employment Insurance taken from your pay. See a smaller <strong>内 (uchigaki)</strong> number on top? That's your iDeCo / Corporate DC matching—and it is <em>already included</em> in the bottom total! Copy the bottom total into <em>Social Insurance</em> (and leave <em>iDeCo</em> at ¥0), or subtract 内 to enter them separately.`;
 
         const explanations = {
           '1': `<strong>Box ① 支払金額 (Gross Salary = ${fmtYen(r26.salaryStep.salary)}):</strong> Everything your employer paid you from Jan to Dec before any taxes came out. Type this straight into <em>Annual Gross Salary</em> on the right.`,
           '2': `<strong>Box ② 給与所得控除後の金額 (Salary Income = ${fmtYen(r26.salaryIncome)}):</strong> Your pay after Japan's automatic work allowance (${fmtYen(r26.salaryStep.deduction)}) is sliced off. That's the exact answer from Step 1!`,
           '3': `<strong>Box ③ 所得控除の額の合計額 (Total National Cushions = ${fmtYen(r26.totalItDeductions)}):</strong> All your National Tax cushions added together (Social Insurance, Basic Deduction ${fmtYen(r26.basic.it)}, Spouse, Dependents, iDeCo, Insurance). Watch out: your local city only gives ${fmtYen(r26.totalRtDeductions)}!`,
-          '4': `<strong>Box ④ 社会保険料等の金額 (Social Insurance = ${fmtYen(r26.social)}):</strong> Total Health Insurance, Pension, and Employment Insurance taken from your pay (plus payroll iDeCo). Uncheck Auto-estimate on the right to type your exact number.`
+          '4': box4Note
         };
 
         document.querySelectorAll('.gensen-cell').forEach((cell) => {
